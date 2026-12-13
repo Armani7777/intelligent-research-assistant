@@ -3,8 +3,15 @@
 Desktop-first research workspace for master's students, doctoral students and researchers:
 research question → discovery → library → reading → synthesis → writing → experiments.
 
-**Status:** Phase 0 (repository and feasibility audit) complete, awaiting owner approval.
-No application code exists yet. See [`docs/STATUS.md`](docs/STATUS.md).
+**Status:** Phase 2 (foundation and identity) complete, awaiting owner approval. See [`docs/STATUS.md`](docs/STATUS.md).
+
+## Quick start
+
+```bash
+cp .env.example .env            # set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
+docker compose -f infra/compose.yaml --env-file .env up --build -d   # Postgres + API on :8000
+cd frontend && npm ci && npm run dev                                 # app on http://localhost:5173
+```
 
 | Document | Purpose |
 |---|---|

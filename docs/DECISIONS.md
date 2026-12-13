@@ -24,3 +24,8 @@ Status: **Approved** = owner approved in the master plan; **Proposed** = Claude'
 | D-018 | 2026-12-13 | Sidebar becomes a drawer below **1024 px** (spec said ≤768) | Proposed | At 768 px a 248 px sidebar left too little width for Discover/Library (see Phase 1 screenshots). |
 | D-019 | 2026-12-13 | TypeScript 6.0.3 + vue-tsc 3.4.1 verified working together | Approved by test | `vue-tsc -b` passes in Phase 1. TS 7 still not used. |
 | D-016 | 2026-12-13 | Code repository: private `Armani7777/intelligent-research-assistant` | **Approved** (owner, decision card) | Phase 0 on `main`; Phase 1 on branch `phase-1-prototype`. |
+| D-020 | 2026-12-13 | Phase 2 auth uses Django's own auth + session via small DRF views, not django-allauth | Proposed | Fewer moving parts for email+password; allauth (MIT) can be added when password reset / email verification are needed. |
+| D-021 | 2026-12-13 | Dev proxy keeps the browser `Host` (`changeOrigin: false`) so Django's CSRF Origin check passes without trusting extra origins | Approved by test | Default Vite shorthand rewrote Host and every POST failed CSRF (caught by e2e). |
+| D-022 | 2026-12-13 | `openapi-typescript` installed with an npm override to accept TypeScript 6 (its peer range says ^5) | Proposed | Generator works with TS 6 (verified); revisit when upstream widens the range. |
+| D-023 | 2026-12-13 | No project DELETE endpoint; archive/restore only | Approved (plan: no accidental deletion) | Hard deletion arrives with account/data deletion (privacy requirement). |
+| D-024 | 2026-12-13 | Passwords: min 10 chars + Django common/numeric/similarity validators; login throttled 10/min per client | Proposed | NFR security baseline. |

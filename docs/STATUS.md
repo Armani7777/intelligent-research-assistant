@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 1 — Design prototype and shell: complete** |
-| Gate | **STOP — awaiting owner visual approval** before Phase 2 (backend foundation) |
+| Current phase | **Phase 2 — Foundation and identity: complete** |
+| Gate | **STOP — awaiting owner approval** before Phase 3 (metadata and search) |
 | Last updated | 2026-12-13 |
-| Application code | Frontend prototype only (`frontend/`), fixture data, no backend |
-| Repository | `Armani7777/intelligent-research-assistant` (private); Phase 1 on branch `phase-1-prototype` |
+| Application code | Django API (`backend/`) with auth + projects; Vue app (`frontend/`): auth and projects are real, Discover/Library/Reader/Documents still labelled prototypes |
+| Repository | `Armani7777/intelligent-research-assistant` (private); Phase 1 on `phase-1-prototype`, Phase 2 on `phase-2-foundation` |
 
 ## 1. What exists (inspected 2026-12-13)
 
@@ -65,7 +65,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | Date | Phase | Result |
 |---|---|---|
 | 2026-12-13 | Phase 0 | Audit + docs complete. Approved by owner (decision card), private repo chosen. |
-| 2026-12-13 | Phase 1 | Prototype complete, checks pass (see handoff below). **STOP for visual approval.** |
+| 2026-12-13 | Phase 1 | Prototype complete; approved by owner (decision card). |
+| 2026-12-13 | Phase 2 | Foundation complete, checks pass (see Phase 2 handoff). **STOP for approval.** |
 
 ---
 
@@ -103,3 +104,45 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 - Manual screen-reader pass (NVDA/VoiceOver) not done; only automated axe + keyboard checks.
 
 **Next phase proposal (Phase 2):** Django 5.2 LTS + DRF + PostgreSQL, users/workspaces/projects, session auth + CSRF, OpenAPI + generated TS client, Compose file, CI (lint/typecheck/tests), remove fixture counts from Overview. Needs: your machine specs / Docker yes-no (B3).
+
+---
+
+# Phase 2 handoff — Foundation and identity
+
+**Goal:** real accounts, private workspaces and projects end to end, reproducible install, CI.
+
+**Implemented**
+- `backend/`: Django 5.2.20 + DRF 3.18 + drf-spectacular (OpenAPI 3.1 at `/api/v1/schema`), PostgreSQL. Custom `User` (UUID, email login), one `Workspace` per user created atomically at registration, `Project` (title/question/description, active/archived). Session auth + CSRF on every unsafe request including anonymous register/login; login throttling; consistent error envelope with request ids; JSON logs carrying the request id; `/health/live`, `/health/ready`.
+- Authorization: service layer scopes every query to `request.user.workspace`; foreign or malformed ids → 404 identical to missing ids. No DELETE for projects (D-023).
+- `frontend/`: typed client generated from the OpenAPI schema (`openapi-typescript` + `openapi-fetch`) with CSRF middleware; `/login`, `/register`; route guard with safe `next` redirect (internal paths only); real Overview (no fixture counts), Projects list (active/archived tabs, pagination, archive confirmation, restore), Project detail (edit, archive/restore, tabs for later phases say when they arrive), real project selector, user menu with sign-out.
+- Infra: `infra/compose.yaml` (pgvector/pg17 + backend, ports bound to 127.0.0.1), `backend/Dockerfile` (non-root, gunicorn), `.env.example`, `.github/workflows/ci.yml` (ruff, migrations check, pytest, pip-audit; eslint, vue-tsc, vitest, build, npm audit; Playwright e2e against Postgres).
+
+**Commands run and actual results** (2026-12-13, cloud container, PostgreSQL 16.15 native, Python 3.13.18, Node 22.23.5)
+| Command | Result |
+|---|---|
+| `pytest` (backend) | **24/24 pass**: register/login/logout, CSRF required for anonymous and authenticated POSTs, duplicate email + weak password rejected, identical error for wrong password vs unknown email, throttling (429), request-id echo/generation, readiness, OpenAPI served, project CRUD/validation/read-only status/archive-restore idempotency/no DELETE/404 on unknown and malformed ids/pagination, **isolation matrix: user B gets 404 on GET/PATCH/archive/restore of A's project and sees none in either list** |
+| `ruff check` / `ruff format --check` | pass |
+| `manage.py makemigrations --check` | no changes |
+| Fresh database: `migrate` on empty `ira_fresh` + gunicorn with `DJANGO_DEBUG=0` | migrations apply; `/health/ready` ok; cookies `Secure; SameSite=Lax`; `X-Frame-Options: DENY`, `nosniff` |
+| `pip-audit -r requirements.txt` / `npm audit --omit=dev` | 0 known vulnerabilities / 0 vulnerabilities |
+| `vue-tsc -b`, `eslint`, `vitest` | pass, pass, 5/5 |
+| Playwright e2e against real Django + Postgres | **9/9 pass**: register → empty overview → create project → reload deep link → archive (confirm) → archived tab → restore → sign out → protected link redirects to login → sign in returns to the same page; generic login error; **user B opening A's project URL sees "Project not found"**; prototype screens still labelled; keyboard + skip link; URL state; theme; **axe 0 serious/critical in light and dark** |
+| Screenshots | `docs/screenshots/phase2/` (app at 4 widths × 2 themes, login/register) |
+
+**Not verified (owner machine needed):** `docker compose -f infra/compose.yaml up` — this container has no Docker daemon, and the CI workflow has not run on GitHub yet (it runs on the first push/PR to `main`).
+
+**Fresh install (owner machine)**
+```bash
+cp .env.example .env            # set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
+docker compose -f infra/compose.yaml --env-file .env up --build -d
+cd frontend && npm ci && npm run dev    # http://localhost:5173 → Create account
+```
+Without Docker: PostgreSQL 16+, `python -m venv .venv && pip install -r backend/requirements-dev.txt`, `python manage.py migrate && python manage.py runserver`, then `npm run dev`.
+
+**Known defects / limits**
+- With `DJANGO_DEBUG=0` cookies are `Secure`, so plain-HTTP localhost login needs `DJANGO_DEBUG=1` (the `.env.example` default) or TLS. Production deployment is out of scope until Phase 11.
+- No password reset or email verification yet (no mail provider; D-020).
+- The "Not Found" warning line from Django's request logger is emitted after the request-id context ends and shows `request_id: "-"`; the response header and error body do carry the id.
+- Discover, Library, Reader, Documents, Notes remain labelled prototypes until Phases 3–7.
+
+**Next phase proposal (Phase 3 — metadata and search):** canonical Paper/Identifier/Author/SourceRecord models with DOI normalization and exact-id dedup; OpenAlex adapter (budget meter, cache, timeouts, backoff) with recorded-fixture contract tests; local JSONL/CSV corpus import of your 20,000 arXiv records with PostgreSQL FTS; real Discover and Paper Details. Needs: **free OpenAlex API key** (B4) for the live smoke test; optional Crossref contact email (B5).
