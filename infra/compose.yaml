@@ -1,0 +1,30 @@
+# Local development stack: docker compose -f infra/compose.yaml --env-file .env up --build
+# Frontend runs on the host (npm run dev) and proxies /api to localhost:8000.
+name: ira
+services:
+  db:
+    image: pgvector/pgvector:pg17   # PostgreSQL 17 with pgvector (needed from Phase 6)
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ira}
+      POSTGRES_USER: ${POSTGRES_USER:-ira}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: ../backend
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-ira}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-ira}
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready')"]
+      interval: 10s
+      retries: 6
+volumes:
+  pgdata:
