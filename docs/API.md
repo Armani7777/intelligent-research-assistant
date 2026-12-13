@@ -38,3 +38,50 @@ Exact request/response schemas are written (in OpenAPI via drf-spectacular) **be
 | 7 | `GET/POST /documents`, `GET/PUT /documents/{id}`, `GET/POST /documents/{id}/versions`, `GET/POST /documents/{id}/citations`, `GET /documents/{id}/bibliography?style=apa|ieee`, `POST /documents/{id}/export` | Editor |
 | all | `GET /jobs/{id}`, `POST /jobs/{id}/retry` | Background work |
 | V1 | `/graphs`, `/reviews`, `/experiments` | Deferred |
+
+---
+
+## Phase 2 exact schemas (written before implementation, 2026-12-13)
+
+All bodies JSON. Timestamps ISO-8601 UTC. Machine-readable source of truth: `GET /api/v1/schema` (OpenAPI 3.1 via drf-spectacular).
+
+### Auth (session + CSRF)
+
+| Endpoint | Auth | Request | Success | Errors |
+|---|---|---|---|---|
+| `GET /auth/csrf` | none | — | `204`, sets `csrftoken` cookie | — |
+| `POST /auth/register` | none, CSRF | `{email, password, display_name?}` | `201 User`, session started | `400 validation_error` (email taken → field `email`; Django password validators → field `password`) |
+| `POST /auth/login` | none, CSRF | `{email, password}` | `200 User` | `400 invalid_credentials` (same message for unknown email and wrong password); `429 throttled` after 10/min per IP |
+| `POST /auth/logout` | session, CSRF | — | `204` | `403 not_authenticated` |
+| `GET /auth/me` | session | — | `200 User` | `403 not_authenticated` |
+
+`User = {id: uuid, email: string, display_name: string, workspace_id: uuid, date_joined: datetime}`
+
+Registration creates the user and exactly one `Workspace(owner=user)` in one transaction.
+
+### Projects
+
+| Endpoint | Request | Success |
+|---|---|---|
+| `GET /projects?status=active|archived&cursor=` | — | `200 {results: Project[], next, previous}`; default `status=active`, ordered by `updated_at desc, id` |
+| `POST /projects` | `{title (1–200), question? (≤2000), description? (≤10000)}` | `201 Project` |
+| `GET /projects/{id}` | — | `200 Project` |
+| `PATCH /projects/{id}` | any of `title, question, description` | `200 Project` |
+| `POST /projects/{id}/archive` | — | `200 Project` (idempotent) |
+| `POST /projects/{id}/restore` | — | `200 Project` (idempotent) |
+
+`Project = {id, title, question, description, status: "active"|"archived", created_at, updated_at, archived_at|null}`. No DELETE endpoint in Phase 2 (no accidental deletion; hard delete arrives with account/data deletion).
+
+### Authorization rules
+
+1. Every `/projects*` endpoint requires a session; otherwise `403 not_authenticated`.
+2. Querysets are always `Project.objects.filter(workspace=request.user.workspace)` in the service layer. An id from another workspace returns **404 not_found**, identical to a non-existent id.
+3. Unsafe methods require a valid CSRF token (`X-CSRFToken` header matching the cookie).
+
+### Error envelope
+
+`{"error": {"code": str, "message": str, "fields": {field: [str]} | {}, "request_id": str}}`, `X-Request-ID` echoed (client-supplied if it matches `[A-Za-z0-9-]{8,64}`, else generated).
+
+### Health
+
+`GET /health/live` → `200 {"status":"ok"}` (process up). `GET /health/ready` → `200 {"status":"ok","database":"ok"}` or `503` with `"database":"error"`.

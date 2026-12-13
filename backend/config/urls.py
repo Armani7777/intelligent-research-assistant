@@ -1,0 +1,12 @@
+from django.urls import include, path
+from drf_spectacular.views import SpectacularAPIView
+
+from apps.core import views as core
+
+urlpatterns = [
+    path("health/live", core.live),
+    path("health/ready", core.ready),
+    path("api/v1/schema", SpectacularAPIView.as_view(), name="schema"),
+    path("api/v1/auth/", include("apps.accounts.urls")),
+    path("api/v1/", include("apps.projects.urls")),
+]

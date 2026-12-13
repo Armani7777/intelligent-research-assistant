@@ -1,0 +1,7 @@
+# Runtime (pinned; see docs/ARCHITECTURE.md for licence review)
+Django==5.2.20
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+psycopg[binary]==3.3.10
+dj-database-url==3.1.2
+gunicorn==23.0.0
