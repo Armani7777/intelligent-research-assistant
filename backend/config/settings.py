@@ -28,11 +28,13 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "rest_framework",
     "drf_spectacular",
     "apps.core",
     "apps.accounts",
     "apps.projects",
+    "apps.papers",
 ]
 
 MIDDLEWARE = [
@@ -110,4 +112,11 @@ LOGGING = {
     },
     "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "json", "filters": ["request_id"]}},
     "root": {"handlers": ["console"], "level": os.environ.get("IRA_LOG_LEVEL", "INFO")},
+    # httpx logs full request URLs at INFO, which would include provider API keys: keep it at WARNING.
+    "loggers": {"httpx": {"level": "WARNING"}, "httpcore": {"level": "WARNING"}},
 }
+
+# Scholarly metadata providers (Phase 3). Keys come from the environment only; never logged.
+OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "")
+OPENALEX_DAILY_BUDGET_USD = os.environ.get("OPENALEX_DAILY_BUDGET_USD", "")  # default: $1 keyed, $0.10 keyless
+OPENALEX_CACHE_HOURS = int(os.environ.get("OPENALEX_CACHE_HOURS", "24"))

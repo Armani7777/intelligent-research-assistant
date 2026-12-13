@@ -1,0 +1,2869 @@
+{
+ "meta": {
+  "count": 54478,
+  "db_response_time_ms": 201,
+  "page": 1,
+  "per_page": 5,
+  "groups_count": null,
+  "x_query": {
+   "oql": "get works with (retrieval-augmented generation hallucination) in the title, abstract, or full text",
+   "x_new_oql": "get works with (retrieval-augmented generation hallucination) in the title, abstract, or full text",
+   "oqo": {
+    "get_rows": "works",
+    "filter_rows": [
+     {
+      "column_id": "fulltext.search",
+      "value": "retrieval-augmented generation hallucination",
+      "operator": "has"
+     }
+    ]
+   },
+   "url": "/works?filter=fulltext.search:retrieval-augmented generation hallucination&per_page=25",
+   "order": "best matches first",
+   "order_default": true
+  },
+  "cost_usd": 0.001
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W4401042735",
+   "doi": "https://doi.org/10.18653/v1/2024.naacl-industry.19",
+   "title": "Reducing hallucination in structured outputs via Retrieval-Augmented Generation",
+   "display_name": "Reducing hallucination in structured outputs via Retrieval-Augmented Generation",
+   "publication_year": 2024,
+   "publication_date": "2024-01-01",
+   "type": "conference-paper",
+   "cited_by_count": 338,
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://aclanthology.org/2024.naacl-industry.19.pdf",
+    "any_repository_has_fulltext": true
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2024.naacl-industry.19",
+    "doi": "https://doi.org/10.18653/v1/2024.naacl-industry.19",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2024.naacl-industry.19",
+    "pdf_url": "https://aclanthology.org/2024.naacl-industry.19.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608774",
+     "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6: Industry Track)",
+    "raw_type": "proceedings-article"
+   },
+   "best_oa_location": {
+    "id": "doi:10.18653/v1/2024.naacl-industry.19",
+    "doi": "https://doi.org/10.18653/v1/2024.naacl-industry.19",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2024.naacl-industry.19",
+    "pdf_url": "https://aclanthology.org/2024.naacl-industry.19.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608774",
+     "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 6: Industry Track)",
+    "raw_type": "proceedings-article"
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W4401042735",
+    "doi": "https://doi.org/10.18653/v1/2024.naacl-industry.19",
+    "arxiv": "https://arxiv.org/abs/2404.08189"
+   },
+   "language": "en",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5010973748",
+      "display_name": "Orlando Marquez Ayala",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Orlando Ayala"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5060621102",
+      "display_name": "Patrice Bechard",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Patrice Bechard"
+    }
+   ],
+   "abstract_inverted_index": {
+    "A": [
+     0
+    ],
+    "current": [
+     1
+    ],
+    "limitation": [
+     2
+    ],
+    "of": [
+     3,
+     45,
+     69,
+     81,
+     93,
+     113,
+     125
+    ],
+    "Generative": [
+     4
+    ],
+    "AI": [
+     5
+    ],
+    "(GenAI)": [
+     6
+    ],
+    "is": [
+     7
+    ],
+    "its": [
+     8
+    ],
+    "propensity": [
+     9
+    ],
+    "to": [
+     10,
+     36,
+     65,
+     78,
+     96
+    ],
+    "hallucinate.": [
+     11
+    ],
+    "While": [
+     12
+    ],
+    "Large": [
+     13
+    ],
+    "Language": [
+     14
+    ],
+    "Models": [
+     15
+    ],
+    "(LLM)": [
+     16
+    ],
+    "have": [
+     17
+    ],
+    "taken": [
+     18
+    ],
+    "the": [
+     19,
+     43,
+     67,
+     70,
+     91,
+     111,
+     114
+    ],
+    "world": [
+     20
+    ],
+    "by": [
+     21
+    ],
+    "storm,": [
+     22
+    ],
+    "without": [
+     23
+    ],
+    "eliminating": [
+     24
+    ],
+    "or": [
+     25
+    ],
+    "at": [
+     26,
+     117
+    ],
+    "least": [
+     27
+    ],
+    "reducing": [
+     28
+    ],
+    "hallucination,": [
+     29
+    ],
+    "real-world": [
+     30
+    ],
+    "GenAI": [
+     31
+    ],
+    "systems": [
+     32,
+     127
+    ],
+    "will": [
+     33
+    ],
+    "likely": [
+     34
+    ],
+    "continue": [
+     35
+    ],
+    "face": [
+     37
+    ],
+    "challenges": [
+     38
+    ],
+    "in": [
+     39,
+     120
+    ],
+    "user": [
+     40
+    ],
+    "adoption.": [
+     41
+    ],
+    "In": [
+     42,
+     99
+    ],
+    "process": [
+     44
+    ],
+    "deploying": [
+     46
+    ],
+    "an": [
+     47
+    ],
+    "enterprise": [
+     48
+    ],
+    "application": [
+     49
+    ],
+    "that": [
+     50,
+     73,
+     103
+    ],
+    "produces": [
+     51
+    ],
+    "workflows": [
+     52
+    ],
+    "from": [
+     53
+    ],
+    "natural": [
+     54
+    ],
+    "language": [
+     55
+    ],
+    "requirements,": [
+     56
+    ],
+    "we": [
+     57,
+     101
+    ],
+    "devised": [
+     58
+    ],
+    "a": [
+     59,
+     105
+    ],
+    "system": [
+     60,
+     85
+    ],
+    "leveraging": [
+     61
+    ],
+    "Retrieval-Augmented": [
+     62
+    ],
+    "Generation": [
+     63
+    ],
+    "(RAG)": [
+     64
+    ],
+    "improve": [
+     66
+    ],
+    "quality": [
+     68
+    ],
+    "structured": [
+     71
+    ],
+    "output": [
+     72
+    ],
+    "represents": [
+     74
+    ],
+    "such": [
+     75
+    ],
+    "workflows.": [
+     76
+    ],
+    "Thanks": [
+     77
+    ],
+    "our": [
+     79,
+     83,
+     94
+    ],
+    "implementation": [
+     80
+    ],
+    "RAG,": [
+     82
+    ],
+    "proposed": [
+     84
+    ],
+    "significantly": [
+     86
+    ],
+    "reduces": [
+     87
+    ],
+    "hallucination": [
+     88
+    ],
+    "and": [
+     89
+    ],
+    "allows": [
+     90
+    ],
+    "generalization": [
+     92
+    ],
+    "LLM": [
+     95,
+     116
+    ],
+    "out-of-domain": [
+     97
+    ],
+    "settings.": [
+     98
+    ],
+    "addition,": [
+     100
+    ],
+    "show": [
+     102
+    ],
+    "using": [
+     104
+    ],
+    "small,": [
+     106
+    ],
+    "well-trained": [
+     107
+    ],
+    "retriever": [
+     108
+    ],
+    "can": [
+     109
+    ],
+    "reduce": [
+     110
+    ],
+    "size": [
+     112
+    ],
+    "accompanying": [
+     115
+    ],
+    "no": [
+     118
+    ],
+    "loss": [
+     119
+    ],
+    "performance,": [
+     121
+    ],
+    "thereby": [
+     122
+    ],
+    "making": [
+     123
+    ],
+    "deployments": [
+     124
+    ],
+    "LLM-based": [
+     126
+    ],
+    "less": [
+     128
+    ],
+    "resource-intensive.": [
+     129
+    ]
+   },
+   "relevance_score": 162.6708,
+   "is_authors_truncated": false
+  },
+  {
+   "id": "https://openalex.org/W4403574069",
+   "doi": "https://doi.org/10.48550/arxiv.2410.11414",
+   "title": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability",
+   "display_name": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability",
+   "publication_year": 2025,
+   "publication_date": "2025-05-01",
+   "type": "conference-paper",
+   "cited_by_count": 187,
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7daf60e805e596c3bd1e843e72ea5560-Paper-Conference.pdf",
+    "any_repository_has_fulltext": true
+   },
+   "primary_location": {
+    "id": "pmh:oai:proceedings.iclr.cc:2025/7daf60e805e596c3bd1e843e72ea5560",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7daf60e805e596c3bd1e843e72ea5560-Abstract-Conference.html",
+    "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7daf60e805e596c3bd1e843e72ea5560-Paper-Conference.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306419637",
+     "display_name": "International Conference on Learning Representations",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "conference"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "International Conference on Learning Representations 2025",
+    "raw_type": "info:eu-repo/semantics/conferenceObject"
+   },
+   "best_oa_location": {
+    "id": "pmh:oai:proceedings.iclr.cc:2025/7daf60e805e596c3bd1e843e72ea5560",
+    "doi": null,
+    "is_oa": true,
+    "landing_page_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7daf60e805e596c3bd1e843e72ea5560-Abstract-Conference.html",
+    "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7daf60e805e596c3bd1e843e72ea5560-Paper-Conference.pdf",
+    "source": {
+     "id": "https://openalex.org/S4306419637",
+     "display_name": "International Conference on Learning Representations",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": null,
+     "host_organization_name": null,
+     "host_organization_lineage": [],
+     "host_organization_lineage_names": [],
+     "type": "conference"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "International Conference on Learning Representations 2025",
+    "raw_type": "info:eu-repo/semantics/conferenceObject"
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W4403574069",
+    "doi": "https://doi.org/10.48550/arxiv.2410.11414",
+    "arxiv": "https://arxiv.org/abs/2410.11414"
+   },
+   "language": "en",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5012452889",
+      "display_name": "Zhongxiang Sun",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-6109-4704",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-6109-4704"
+      ]
+     },
+     "raw_author_name": "Sun, Zhongxiang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5049537668",
+      "display_name": "Xiaoxue Zang",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-5923-3429",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-5923-3429"
+      ]
+     },
+     "raw_author_name": "Zang, Xiaoxue"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5032234550",
+      "display_name": "Kai Zheng",
+      "type": null,
+      "orcid": "https://orcid.org/0009-0006-3822-2815",
+      "observed_orcids": [
+       "https://orcid.org/0009-0006-3822-2815"
+      ]
+     },
+     "raw_author_name": "Zheng, Kai"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5083873109",
+      "display_name": "Yang Song",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-1714-5527",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-1714-5527"
+      ]
+     },
+     "raw_author_name": "Song, Yang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5112018564",
+      "display_name": "Jun Xu",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0001-7170-111X",
+      "observed_orcids": [
+       "https://orcid.org/0000-0001-7170-111X"
+      ]
+     },
+     "raw_author_name": "Xu, Jun"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": null,
+      "display_name": "Zhang, Xiao",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Zhang, Xiao"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5016774863",
+      "display_name": "Weijie Yu",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-5676-4339",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-5676-4339"
+      ]
+     },
+     "raw_author_name": "Yu, Weijie"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5083873109",
+      "display_name": "Yang Song",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-1714-5527",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-1714-5527"
+      ]
+     },
+     "raw_author_name": "Song, Yang"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5100452614",
+      "display_name": "Han Li",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0003-0276-9756",
+      "observed_orcids": [
+       "https://orcid.org/0000-0003-0276-9756"
+      ]
+     },
+     "raw_author_name": "Li, Han"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Retrieval-Augmented": [
+     0
+    ],
+    "Generation": [
+     1
+    ],
+    "(RAG)": [
+     2
+    ],
+    "models": [
+     3,
+     27
+    ],
+    "are": [
+     4
+    ],
+    "designed": [
+     5
+    ],
+    "to": [
+     6,
+     110
+    ],
+    "incorporate": [
+     7
+    ],
+    "external": [
+     8,
+     52,
+     115,
+     138
+    ],
+    "knowledge,": [
+     9
+    ],
+    "reducing": [
+     10
+    ],
+    "hallucinations": [
+     11,
+     31,
+     43,
+     85,
+     91,
+     132,
+     160
+    ],
+    "caused": [
+     12
+    ],
+    "by": [
+     13,
+     32,
+     133,
+     161
+    ],
+    "insufficient": [
+     14
+    ],
+    "parametric": [
+     15,
+     54,
+     100,
+     141
+    ],
+    "(internal)": [
+     16
+    ],
+    "knowledge.": [
+     17,
+     55,
+     142
+    ],
+    "However,": [
+     18
+    ],
+    "even": [
+     19
+    ],
+    "with": [
+     20,
+     37
+    ],
+    "accurate": [
+     21,
+     73
+    ],
+    "and": [
+     22,
+     53,
+     140,
+     168
+    ],
+    "relevant": [
+     23
+    ],
+    "retrieved": [
+     24,
+     39,
+     118
+    ],
+    "content,": [
+     25
+    ],
+    "RAG": [
+     26,
+     87,
+     150
+    ],
+    "can": [
+     28
+    ],
+    "still": [
+     29
+    ],
+    "produce": [
+     30
+    ],
+    "generating": [
+     33
+    ],
+    "outputs": [
+     34
+    ],
+    "that": [
+     35,
+     130,
+     146
+    ],
+    "conflict": [
+     36
+    ],
+    "the": [
+     38,
+     81,
+     94,
+     103,
+     163
+    ],
+    "information.": [
+     40
+    ],
+    "Detecting": [
+     41
+    ],
+    "such": [
+     42
+    ],
+    "requires": [
+     44
+    ],
+    "disentangling": [
+     45
+    ],
+    "how": [
+     46
+    ],
+    "Large": [
+     47
+    ],
+    "Language": [
+     48
+    ],
+    "Models": [
+     49
+    ],
+    "(LLMs)": [
+     50
+    ],
+    "utilize": [
+     51
+    ],
+    "Current": [
+     56
+    ],
+    "detection": [
+     57,
+     74,
+     152
+    ],
+    "methods": [
+     58
+    ],
+    "often": [
+     59
+    ],
+    "focus": [
+     60
+    ],
+    "on": [
+     61,
+     121
+    ],
+    "one": [
+     62
+    ],
+    "of": [
+     63,
+     137,
+     165
+    ],
+    "these": [
+     64,
+     122
+    ],
+    "mechanisms": [
+     65,
+     83
+    ],
+    "or": [
+     66,
+     113
+    ],
+    "without": [
+     67
+    ],
+    "decoupling": [
+     68,
+     134
+    ],
+    "their": [
+     69
+    ],
+    "intertwined": [
+     70
+    ],
+    "effects,": [
+     71
+    ],
+    "making": [
+     72
+    ],
+    "difficult.": [
+     75
+    ],
+    "In": [
+     76
+    ],
+    "this": [
+     77
+    ],
+    "paper,": [
+     78
+    ],
+    "we": [
+     79,
+     124,
+     155
+    ],
+    "investigate": [
+     80
+    ],
+    "internal": [
+     82
+    ],
+    "behind": [
+     84
+    ],
+    "in": [
+     86,
+     97,
+     102
+    ],
+    "scenarios.": [
+     88
+    ],
+    "We": [
+     89
+    ],
+    "discover": [
+     90
+    ],
+    "occur": [
+     92
+    ],
+    "when": [
+     93
+    ],
+    "Knowledge": [
+     95,
+     166
+    ],
+    "FFNs": [
+     96,
+     167
+    ],
+    "LLMs": [
+     98
+    ],
+    "overemphasize": [
+     99
+    ],
+    "knowledge": [
+     101,
+     116
+    ],
+    "residual": [
+     104
+    ],
+    "stream,": [
+     105
+    ],
+    "while": [
+     106
+    ],
+    "Copying": [
+     107,
+     169
+    ],
+    "Heads": [
+     108
+    ],
+    "fail": [
+     109
+    ],
+    "effectively": [
+     111
+    ],
+    "retain": [
+     112
+    ],
+    "integrate": [
+     114
+    ],
+    "from": [
+     117
+    ],
+    "content.": [
+     119
+    ],
+    "Based": [
+     120
+    ],
+    "findings,": [
+     123
+    ],
+    "propose": [
+     125
+    ],
+    "ReDeEP,": [
+     126
+    ],
+    "a": [
+     127
+    ],
+    "novel": [
+     128
+    ],
+    "method": [
+     129
+    ],
+    "detects": [
+     131
+    ],
+    "LLM's": [
+     135
+    ],
+    "utilization": [
+     136
+    ],
+    "context": [
+     139
+    ],
+    "Our": [
+     143
+    ],
+    "experiments": [
+     144
+    ],
+    "show": [
+     145
+    ],
+    "ReDeEP": [
+     147
+    ],
+    "significantly": [
+     148
+    ],
+    "improves": [
+     149
+    ],
+    "hallucination": [
+     151
+    ],
+    "accuracy.": [
+     153
+    ],
+    "Additionally,": [
+     154
+    ],
+    "introduce": [
+     156
+    ],
+    "AARF,": [
+     157
+    ],
+    "which": [
+     158
+    ],
+    "mitigates": [
+     159
+    ],
+    "modulating": [
+     162
+    ],
+    "contributions": [
+     164
+    ],
+    "Heads.": [
+     170
+    ]
+   },
+   "relevance_score": 149.58107,
+   "is_authors_truncated": false
+  },
+  {
+   "id": "https://openalex.org/W4404783652",
+   "doi": "https://doi.org/10.18653/v1/2024.emnlp-industry.113",
+   "title": "RAG-HAT: A Hallucination-Aware Tuning Pipeline for LLM in Retrieval-Augmented Generation",
+   "display_name": "RAG-HAT: A Hallucination-Aware Tuning Pipeline for LLM in Retrieval-Augmented Generation",
+   "publication_year": 2024,
+   "publication_date": "2024-01-01",
+   "type": "conference-paper",
+   "cited_by_count": 106,
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://aclanthology.org/2024.emnlp-industry.113.pdf",
+    "any_repository_has_fulltext": false
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2024.emnlp-industry.113",
+    "doi": "https://doi.org/10.18653/v1/2024.emnlp-industry.113",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2024.emnlp-industry.113",
+    "pdf_url": "https://aclanthology.org/2024.emnlp-industry.113.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608991",
+     "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/P4310320244",
+     "host_organization_name": "Association for Computational Linguistics",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320244"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computational Linguistics"
+     ],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+    "raw_type": "proceedings-article"
+   },
+   "best_oa_location": {
+    "id": "doi:10.18653/v1/2024.emnlp-industry.113",
+    "doi": "https://doi.org/10.18653/v1/2024.emnlp-industry.113",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2024.emnlp-industry.113",
+    "pdf_url": "https://aclanthology.org/2024.emnlp-industry.113.pdf",
+    "source": {
+     "id": "https://openalex.org/S4363608991",
+     "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/P4310320244",
+     "host_organization_name": "Association for Computational Linguistics",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320244"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computational Linguistics"
+     ],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+    "raw_type": "proceedings-article"
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W4404783652",
+    "doi": "https://doi.org/10.18653/v1/2024.emnlp-industry.113"
+   },
+   "language": "en",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5104331013",
+      "display_name": "Juntong Song",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Juntong Song"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5075937111",
+      "display_name": "Xingguang Wang",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-0520-4980",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-0520-4980"
+      ]
+     },
+     "raw_author_name": "Xingguang Wang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5113391954",
+      "display_name": "Juno Zhu",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Juno Zhu"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5100525124",
+      "display_name": "Yuanhao Wu",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Yuanhao Wu"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5101456600",
+      "display_name": "Xuxin Cheng",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0003-2995-9349",
+      "observed_orcids": [
+       "https://orcid.org/0000-0003-2995-9349"
+      ]
+     },
+     "raw_author_name": "Xuxin Cheng"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5069110448",
+      "display_name": "Randy Zhong",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Randy Zhong"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5111632482",
+      "display_name": "Cheng Niu",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Cheng Niu"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Retrieval-augmented": [
+     0
+    ],
+    "generation": [
+     1
+    ],
+    "(RAG)": [
+     2
+    ],
+    "has": [
+     3
+    ],
+    "emerged": [
+     4
+    ],
+    "as": [
+     5,
+     49
+    ],
+    "a": [
+     6,
+     66,
+     123,
+     141
+    ],
+    "significant": [
+     7
+    ],
+    "advancement": [
+     8
+    ],
+    "in": [
+     9,
+     35,
+     57
+    ],
+    "the": [
+     10,
+     30,
+     90,
+     97,
+     116
+    ],
+    "field": [
+     11
+    ],
+    "of": [
+     12,
+     33,
+     89,
+     112,
+     144
+    ],
+    "large": [
+     13
+    ],
+    "language": [
+     14
+    ],
+    "models": [
+     15,
+     80
+    ],
+    "(LLMs).": [
+     16
+    ],
+    "By": [
+     17
+    ],
+    "integrating": [
+     18
+    ],
+    "up-to-date": [
+     19
+    ],
+    "information": [
+     20
+    ],
+    "not": [
+     21
+    ],
+    "available": [
+     22
+    ],
+    "during": [
+     23
+    ],
+    "their": [
+     24
+    ],
+    "initial": [
+     25
+    ],
+    "training,": [
+     26
+    ],
+    "RAG": [
+     27
+    ],
+    "greatly": [
+     28
+    ],
+    "enhances": [
+     29
+    ],
+    "practical": [
+     31
+    ],
+    "utility": [
+     32
+    ],
+    "LLMs": [
+     34,
+     42,
+     138
+    ],
+    "real-world": [
+     36
+    ],
+    "applications.": [
+     37
+    ],
+    "However,": [
+     38
+    ],
+    "even": [
+     39
+    ],
+    "with": [
+     40,
+     115
+    ],
+    "RAG,": [
+     41
+    ],
+    "can": [
+     43
+    ],
+    "still": [
+     44
+    ],
+    "produce": [
+     45
+    ],
+    "inaccurate": [
+     46
+    ],
+    "outputs,": [
+     47,
+     110
+    ],
+    "such": [
+     48
+    ],
+    "distorting": [
+     50
+    ],
+    "or": [
+     51
+    ],
+    "misinterpreting": [
+     52
+    ],
+    "source": [
+     53
+    ],
+    "content,": [
+     54
+    ],
+    "posing": [
+     55
+    ],
+    "risks": [
+     56
+    ],
+    "high-trust": [
+     58
+    ],
+    "scenarios.": [
+     59
+    ],
+    "To": [
+     60
+    ],
+    "address": [
+     61
+    ],
+    "these": [
+     62,
+     94
+    ],
+    "issues,": [
+     63
+    ],
+    "we": [
+     64
+    ],
+    "introduce": [
+     65
+    ],
+    "novel": [
+     67
+    ],
+    "approach": [
+     68
+    ],
+    "called": [
+     69
+    ],
+    "Hallucination": [
+     70
+    ],
+    "Aware": [
+     71
+    ],
+    "Tuning": [
+     72
+    ],
+    "(HAT).": [
+     73
+    ],
+    "This": [
+     74
+    ],
+    "method": [
+     75
+    ],
+    "involves": [
+     76
+    ],
+    "training": [
+     77
+    ],
+    "hallucination": [
+     78,
+     98
+    ],
+    "detection": [
+     79,
+     83,
+     95
+    ],
+    "that": [
+     81,
+     139
+    ],
+    "generate": [
+     82
+    ],
+    "labels": [
+     84
+    ],
+    "and": [
+     85,
+     146
+    ],
+    "provide": [
+     86
+    ],
+    "detailed": [
+     87
+    ],
+    "descriptions": [
+     88
+    ],
+    "detected": [
+     91,
+     106
+    ],
+    "hallucinations.": [
+     92,
+     107
+    ],
+    "Utilizing": [
+     93
+    ],
+    "results—particularly": [
+     96
+    ],
+    "descriptions—GPT-4": [
+     99
+    ],
+    "Turbo": [
+     100
+    ],
+    "is": [
+     101
+    ],
+    "employed": [
+     102
+    ],
+    "to": [
+     103,
+     121,
+     137
+    ],
+    "correct": [
+     104
+    ],
+    "any": [
+     105
+    ],
+    "The": [
+     108,
+     132
+    ],
+    "corrected": [
+     109
+    ],
+    "free": [
+     111
+    ],
+    "hallucinations,": [
+     113
+    ],
+    "along": [
+     114
+    ],
+    "original": [
+     117
+    ],
+    "versions,": [
+     118
+    ],
+    "are": [
+     119
+    ],
+    "used": [
+     120
+    ],
+    "create": [
+     122
+    ],
+    "preference": [
+     124
+    ],
+    "dataset": [
+     125
+    ],
+    "for": [
+     126
+    ],
+    "Direct": [
+     127
+    ],
+    "Preference": [
+     128
+    ],
+    "Optimization": [
+     129
+    ],
+    "(DPO)": [
+     130
+    ],
+    "training.": [
+     131
+    ],
+    "fine-tuning": [
+     133
+    ],
+    "through": [
+     134
+    ],
+    "DPO": [
+     135
+    ],
+    "leads": [
+     136
+    ],
+    "exhibit": [
+     140
+    ],
+    "reduced": [
+     142
+    ],
+    "rate": [
+     143
+    ],
+    "hallucinations": [
+     145
+    ],
+    "deliver": [
+     147
+    ],
+    "improved": [
+     148
+    ],
+    "answer": [
+     149
+    ],
+    "quality.": [
+     150
+    ]
+   },
+   "relevance_score": 137.25893,
+   "is_authors_truncated": false
+  },
+  {
+   "id": "https://openalex.org/W7108320559",
+   "doi": "https://doi.org/10.1145/3767695.3769500",
+   "title": "Rowen: Adaptive Retrieval-Augmented Generation for Hallucination Mitigation in LLMs",
+   "display_name": "Rowen: Adaptive Retrieval-Augmented Generation for Hallucination Mitigation in LLMs",
+   "publication_year": 2025,
+   "publication_date": "2025-12-06",
+   "type": "conference-paper",
+   "cited_by_count": 104,
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://doi.org/10.1145/3767695.3769500",
+    "any_repository_has_fulltext": true
+   },
+   "primary_location": {
+    "id": "doi:10.1145/3767695.3769500",
+    "doi": "https://doi.org/10.1145/3767695.3769500",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1145/3767695.3769500",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S7407087796",
+     "display_name": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region (SIGIR-AP)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/P4310319798",
+     "host_organization_name": "Association for Computing Machinery",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310319798"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computing Machinery"
+     ],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2025 Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region",
+    "raw_type": "proceedings-article"
+   },
+   "best_oa_location": {
+    "id": "doi:10.1145/3767695.3769500",
+    "doi": "https://doi.org/10.1145/3767695.3769500",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1145/3767695.3769500",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S7407087796",
+     "display_name": "Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region (SIGIR-AP)",
+     "issn_l": null,
+     "issn": null,
+     "is_oa": false,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [],
+     "host_organization": "https://openalex.org/P4310319798",
+     "host_organization_name": "Association for Computing Machinery",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310319798"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computing Machinery"
+     ],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 2025 Annual International ACM SIGIR Conference on Research and Development in Information Retrieval in the Asia Pacific Region",
+    "raw_type": "proceedings-article"
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W7108320559",
+    "doi": "https://doi.org/10.1145/3767695.3769500",
+    "arxiv": "https://arxiv.org/abs/2402.10612"
+   },
+   "language": "en",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5102620392",
+      "display_name": "Hanxing Ding",
+      "type": null,
+      "orcid": "https://orcid.org/0009-0003-5000-3429",
+      "observed_orcids": [
+       "https://orcid.org/0009-0003-5000-3429"
+      ]
+     },
+     "raw_author_name": "Hanxing Ding"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5004759804",
+      "display_name": "Liang Pang",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0003-1161-8546",
+      "observed_orcids": [
+       "https://orcid.org/0000-0003-1161-8546"
+      ]
+     },
+     "raw_author_name": "Liang Pang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5125689324",
+      "display_name": "Zihao Wei",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-5836-0282",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-5836-0282"
+      ]
+     },
+     "raw_author_name": "Zihao Wei"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5047897879",
+      "display_name": "Huawei Shen",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-1081-8119",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-1081-8119"
+      ]
+     },
+     "raw_author_name": "Huawei Shen"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": null,
+      "display_name": "Xueqi Cheng",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-5201-8195",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-5201-8195"
+      ]
+     },
+     "raw_author_name": "Xueqi Cheng"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Hallucinations": [
+     0
+    ],
+    "present": [
+     1,
+     72
+    ],
+    "a": [
+     2,
+     74,
+     93
+    ],
+    "significant": [
+     3
+    ],
+    "challenge": [
+     4
+    ],
+    "for": [
+     5
+    ],
+    "large": [
+     6
+    ],
+    "language": [
+     7
+    ],
+    "models": [
+     8
+    ],
+    "(LLMs).": [
+     9
+    ],
+    "The": [
+     10
+    ],
+    "utilization": [
+     11
+    ],
+    "of": [
+     12,
+     25,
+     46,
+     53,
+     60,
+     133,
+     163
+    ],
+    "parametric": [
+     13,
+     61
+    ],
+    "knowledge": [
+     14,
+     24,
+     39,
+     62
+    ],
+    "in": [
+     15,
+     29,
+     68,
+     112,
+     124,
+     153
+    ],
+    "generating": [
+     16
+    ],
+    "factual": [
+     17
+    ],
+    "content": [
+     18,
+     159
+    ],
+    "is": [
+     19
+    ],
+    "constrained": [
+     20
+    ],
+    "by": [
+     21,
+     107
+    ],
+    "the": [
+     22,
+     44,
+     51,
+     58,
+     100,
+     104,
+     109,
+     125,
+     131,
+     138,
+     150,
+     161
+    ],
+    "limited": [
+     23
+    ],
+    "LLMs,": [
+     26
+    ],
+    "potentially": [
+     27
+    ],
+    "resulting": [
+     28
+    ],
+    "internal": [
+     30
+    ],
+    "hallucinations.": [
+     31,
+     55
+    ],
+    "While": [
+     32
+    ],
+    "incorporating": [
+     33
+    ],
+    "external": [
+     34,
+     54,
+     66,
+     134
+    ],
+    "information": [
+     35,
+     135
+    ],
+    "can": [
+     36
+    ],
+    "help": [
+     37
+    ],
+    "fill": [
+     38
+    ],
+    "gaps,": [
+     40
+    ],
+    "it": [
+     41
+    ],
+    "also": [
+     42
+    ],
+    "introduces": [
+     43,
+     92
+    ],
+    "risk": [
+     45
+    ],
+    "irrelevant": [
+     47
+    ],
+    "information,": [
+     48,
+     67
+    ],
+    "thereby": [
+     49
+    ],
+    "increasing": [
+     50
+    ],
+    "likelihood": [
+     52
+    ],
+    "To": [
+     56
+    ],
+    "balance": [
+     57
+    ],
+    "use": [
+     59
+    ],
+    "within": [
+     63,
+     160
+    ],
+    "LLMs": [
+     64,
+     79
+    ],
+    "and": [
+     65,
+     156
+    ],
+    "this": [
+     69
+    ],
+    "study,": [
+     70
+    ],
+    "we": [
+     71,
+     145
+    ],
+    "Rowen,": [
+     73
+    ],
+    "novel": [
+     75
+    ],
+    "framework": [
+     76
+    ],
+    "that": [
+     77,
+     147
+    ],
+    "enhances": [
+     78
+    ],
+    "with": [
+     80
+    ],
+    "an": [
+     81
+    ],
+    "adaptive": [
+     82
+    ],
+    "retrieval": [
+     83,
+     132
+    ],
+    "augmentation": [
+     84
+    ],
+    "process": [
+     85
+    ],
+    "tailored": [
+     86
+    ],
+    "to": [
+     87,
+     136
+    ],
+    "address": [
+     88
+    ],
+    "hallucinated": [
+     89,
+     158
+    ],
+    "outputs.": [
+     90,
+     140
+    ],
+    "Rowen": [
+     91,
+     129,
+     148
+    ],
+    "consistency-based": [
+     94
+    ],
+    "hallucination": [
+     95
+    ],
+    "detection": [
+     96
+    ],
+    "module,": [
+     97
+    ],
+    "which": [
+     98
+    ],
+    "assesses": [
+     99
+    ],
+    "model's": [
+     101
+    ],
+    "uncertainty": [
+     102
+    ],
+    "regarding": [
+     103
+    ],
+    "input": [
+     105
+    ],
+    "query": [
+     106
+    ],
+    "evaluating": [
+     108
+    ],
+    "semantic": [
+     110
+    ],
+    "inconsistencies": [
+     111
+    ],
+    "various": [
+     113
+    ],
+    "responses": [
+     114,
+     126
+    ],
+    "generated": [
+     115
+    ],
+    "across": [
+     116
+    ],
+    "different": [
+     117
+    ],
+    "languages": [
+     118
+    ],
+    "or": [
+     119
+    ],
+    "models.": [
+     120
+    ],
+    "When": [
+     121
+    ],
+    "high": [
+     122
+    ],
+    "uncertainties": [
+     123
+    ],
+    "are": [
+     127
+    ],
+    "detected,": [
+     128
+    ],
+    "activates": [
+     130
+    ],
+    "rectify": [
+     137
+    ],
+    "model": [
+     139
+    ],
+    "Through": [
+     141
+    ],
+    "comprehensive": [
+     142
+    ],
+    "empirical": [
+     143
+    ],
+    "experiments,": [
+     144
+    ],
+    "demonstrate": [
+     146
+    ],
+    "surpasses": [
+     149
+    ],
+    "current": [
+     151
+    ],
+    "state-of-the-art": [
+     152
+    ],
+    "both": [
+     154
+    ],
+    "detecting": [
+     155
+    ],
+    "mitigating": [
+     157
+    ],
+    "outputs": [
+     162
+    ],
+    "LLMs.": [
+     164
+    ]
+   },
+   "relevance_score": 135.7341,
+   "is_authors_truncated": false
+  },
+  {
+   "id": "https://openalex.org/W7166875702",
+   "doi": "https://doi.org/10.18653/v1/2026.acl-long.1188",
+   "title": "Stable-RAG: Mitigating Retrieval-Permutation-Induced Hallucinations in Retrieval-Augmented Generation",
+   "display_name": "Stable-RAG: Mitigating Retrieval-Permutation-Induced Hallucinations in Retrieval-Augmented Generation",
+   "publication_year": 2026,
+   "publication_date": "2026-01-01",
+   "type": "conference-paper",
+   "cited_by_count": 43,
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://aclanthology.org/2026.acl-long.1188.pdf",
+    "any_repository_has_fulltext": true
+   },
+   "primary_location": {
+    "id": "doi:10.18653/v1/2026.acl-long.1188",
+    "doi": "https://doi.org/10.18653/v1/2026.acl-long.1188",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2026.acl-long.1188",
+    "pdf_url": "https://aclanthology.org/2026.acl-long.1188.pdf",
+    "source": {
+     "id": "https://openalex.org/S4393915740",
+     "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+     "issn_l": "0736-587X",
+     "issn": [
+      "0736-587X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "norway-1"
+     ],
+     "host_organization": "https://openalex.org/P4310320244",
+     "host_organization_name": "Association for Computational Linguistics",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320244"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computational Linguistics"
+     ],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "raw_type": "proceedings-article"
+   },
+   "best_oa_location": {
+    "id": "doi:10.18653/v1/2026.acl-long.1188",
+    "doi": "https://doi.org/10.18653/v1/2026.acl-long.1188",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.18653/v1/2026.acl-long.1188",
+    "pdf_url": "https://aclanthology.org/2026.acl-long.1188.pdf",
+    "source": {
+     "id": "https://openalex.org/S4393915740",
+     "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+     "issn_l": "0736-587X",
+     "issn": [
+      "0736-587X"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": false,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "norway-1"
+     ],
+     "host_organization": "https://openalex.org/P4310320244",
+     "host_organization_name": "Association for Computational Linguistics",
+     "host_organization_lineage": [
+      "https://openalex.org/P4310320244"
+     ],
+     "host_organization_lineage_names": [
+      "Association for Computational Linguistics"
+     ],
+     "type": "conference"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "raw_type": "proceedings-article"
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W7166875702",
+    "doi": "https://doi.org/10.18653/v1/2026.acl-long.1188",
+    "arxiv": "https://arxiv.org/abs/2601.02993"
+   },
+   "language": "en",
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5122077470",
+      "display_name": "Qianchi Zhang",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Qianchi Zhang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5125759625",
+      "display_name": "Hainan Zhang",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Hainan Zhang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5004759804",
+      "display_name": "Liang Pang",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0003-1161-8546",
+      "observed_orcids": [
+       "https://orcid.org/0000-0003-1161-8546"
+      ]
+     },
+     "raw_author_name": "Liang Pang"
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5139773122",
+      "display_name": "Hong-Wei Zheng",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "raw_author_name": "Hong-Wei Zheng"
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5100708332",
+      "display_name": "Zhiming Zheng",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-0550-8087",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-0550-8087"
+      ]
+     },
+     "raw_author_name": "Zhiming Zheng"
+    }
+   ],
+   "abstract_inverted_index": {
+    "Retrieval-Augmented": [
+     0
+    ],
+    "Generation": [
+     1
+    ],
+    "(RAG)": [
+     2
+    ],
+    "has": [
+     3
+    ],
+    "become": [
+     4
+    ],
+    "a": [
+     5,
+     36,
+     68,
+     135
+    ],
+    "key": [
+     6
+    ],
+    "paradigm": [
+     7
+    ],
+    "for": [
+     8
+    ],
+    "reducing": [
+     9
+    ],
+    "factual": [
+     10
+    ],
+    "hallucinations": [
+     11
+    ],
+    "in": [
+     12,
+     62
+    ],
+    "Large": [
+     13
+    ],
+    "Language": [
+     14
+    ],
+    "Models": [
+     15
+    ],
+    "(LLMs),": [
+     16
+    ],
+    "yet": [
+     17
+    ],
+    "little": [
+     18
+    ],
+    "is": [
+     19,
+     60
+    ],
+    "known": [
+     20
+    ],
+    "about": [
+     21
+    ],
+    "how": [
+     22
+    ],
+    "the": [
+     23,
+     41,
+     52,
+     57,
+     63,
+     123,
+     140,
+     155,
+     159
+    ],
+    "order": [
+     24
+    ],
+    "of": [
+     25,
+     51
+    ],
+    "retrieved": [
+     26,
+     53
+    ],
+    "documents": [
+     27
+    ],
+    "affects": [
+     28
+    ],
+    "model": [
+     29,
+     160
+    ],
+    "behavior.": [
+     30
+    ],
+    "We": [
+     31
+    ],
+    "empirically": [
+     32
+    ],
+    "show": [
+     33,
+     175
+    ],
+    "that": [
+     34,
+     138,
+     176
+    ],
+    "under": [
+     35,
+     125
+    ],
+    "Top-5": [
+     37
+    ],
+    "retrieval": [
+     38,
+     73,
+     88,
+     127
+    ],
+    "setting": [
+     39
+    ],
+    "with": [
+     40,
+     192
+    ],
+    "gold": [
+     42,
+     58
+    ],
+    "document": [
+     43,
+     59,
+     168
+    ],
+    "included,": [
+     44
+    ],
+    "LLM": [
+     45,
+     84
+    ],
+    "answers": [
+     46
+    ],
+    "vary": [
+     47
+    ],
+    "substantially": [
+     48
+    ],
+    "across": [
+     49,
+     167,
+     185
+    ],
+    "permutations": [
+     50
+    ],
+    "set,": [
+     54
+    ],
+    "even": [
+     55
+    ],
+    "when": [
+     56
+    ],
+    "fixed": [
+     61
+    ],
+    "first": [
+     64
+    ],
+    "position.": [
+     65
+    ],
+    "This": [
+     66
+    ],
+    "reveals": [
+     67
+    ],
+    "previously": [
+     69
+    ],
+    "underexplored": [
+     70
+    ],
+    "sensitivity": [
+     71,
+     115
+    ],
+    "to": [
+     72,
+     86,
+     93,
+     117,
+     150,
+     161
+    ],
+    "permutations.": [
+     74,
+     169
+    ],
+    "Although": [
+     75
+    ],
+    "existing": [
+     76
+    ],
+    "robust": [
+     77
+    ],
+    "RAG": [
+     78
+    ],
+    "methods": [
+     79
+    ],
+    "focus": [
+     80
+    ],
+    "primarily": [
+     81
+    ],
+    "on": [
+     82,
+     171
+    ],
+    "enhancing": [
+     83
+    ],
+    "robustness": [
+     85
+    ],
+    "low-quality": [
+     87
+    ],
+    "and": [
+     89,
+     132,
+     164,
+     183,
+     188
+    ],
+    "mitigating": [
+     90
+    ],
+    "positional": [
+     91
+    ],
+    "bias": [
+     92
+    ],
+    "distribute": [
+     94
+    ],
+    "attention": [
+     95
+    ],
+    "fairly": [
+     96
+    ],
+    "over": [
+     97
+    ],
+    "long": [
+     98
+    ],
+    "contexts,": [
+     99
+    ],
+    "neither": [
+     100
+    ],
+    "approach": [
+     101
+    ],
+    "directly": [
+     102
+    ],
+    "addresses": [
+     103
+    ],
+    "permutation": [
+     104,
+     114
+    ],
+    "sensitivity.": [
+     105
+    ],
+    "In": [
+     106
+    ],
+    "this": [
+     107
+    ],
+    "paper,": [
+     108
+    ],
+    "we": [
+     109
+    ],
+    "propose": [
+     110
+    ],
+    "Stable-RAG,": [
+     111
+    ],
+    "which": [
+     112
+    ],
+    "exploits": [
+     113
+    ],
+    "estimation": [
+     116
+    ],
+    "mitigate": [
+     118
+    ],
+    "permutation-induced": [
+     119
+    ],
+    "hallucinations.": [
+     120
+    ],
+    "Stable-RAG": [
+     121,
+     177
+    ],
+    "runs": [
+     122
+    ],
+    "generator": [
+     124
+    ],
+    "multiple": [
+     126
+    ],
+    "orders,": [
+     128
+    ],
+    "clusters": [
+     129
+    ],
+    "hidden": [
+     130
+    ],
+    "states,": [
+     131
+    ],
+    "decodes": [
+     133
+    ],
+    "from": [
+     134
+    ],
+    "cluster-center": [
+     136
+    ],
+    "representation": [
+     137
+    ],
+    "captures": [
+     139
+    ],
+    "dominant": [
+     141
+    ],
+    "reasoning": [
+     142,
+     148,
+     181
+    ],
+    "pattern.": [
+     143
+    ],
+    "It": [
+     144
+    ],
+    "then": [
+     145
+    ],
+    "uses": [
+     146
+    ],
+    "these": [
+     147
+    ],
+    "results": [
+     149
+    ],
+    "align": [
+     151
+    ],
+    "hallucinated": [
+     152
+    ],
+    "outputs": [
+     153
+    ],
+    "toward": [
+     154
+    ],
+    "correct": [
+     156
+    ],
+    "answer,": [
+     157
+    ],
+    "encouraging": [
+     158
+    ],
+    "produce": [
+     162
+    ],
+    "consistent": [
+     163
+    ],
+    "accurate": [
+     165
+    ],
+    "predictions": [
+     166
+    ],
+    "Experiments": [
+     170
+    ],
+    "three": [
+     172
+    ],
+    "QA": [
+     173
+    ],
+    "datasets": [
+     174
+    ],
+    "improves": [
+     178
+    ],
+    "answer": [
+     179
+    ],
+    "accuracy,": [
+     180
+    ],
+    "consistency,": [
+     182
+    ],
+    "generalization": [
+     184
+    ],
+    "datasets,": [
+     186
+    ],
+    "retrievers,": [
+     187
+    ],
+    "input": [
+     189
+    ],
+    "lengths": [
+     190
+    ],
+    "compared": [
+     191
+    ],
+    "strong": [
+     193
+    ],
+    "baselines.": [
+     194
+    ]
+   },
+   "relevance_score": 134.0444,
+   "is_authors_truncated": false
+  }
+ ],
+ "_fixture_note": "Recorded from api.openalex.org on 2026-12-13 (stage-6 source pilot, query \"retrieval-augmented generation hallucination\"), trimmed to 5 results and selected fields. OpenAlex data is CC0."
+}

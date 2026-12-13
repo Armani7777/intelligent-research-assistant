@@ -85,3 +85,33 @@ Registration creates the user and exactly one `Workspace(owner=user)` in one tra
 ### Health
 
 `GET /health/live` → `200 {"status":"ok"}` (process up). `GET /health/ready` → `200 {"status":"ok","database":"ok"}` or `503` with `"database":"error"`.
+
+---
+
+## Phase 3 exact schemas (written before implementation, 2026-12-13)
+
+### `GET /api/v1/papers/search`
+
+Query: `q` (1–300 chars, required), `source=openalex|local` (default `openalex`), `year_from`, `year_to` (int), `type` (OpenAlex work type, openalex only), `oa=true`, `sort=relevance|date|citations`, `page` (≥1, ≤ 400), `per_page` (10–50, default 25).
+
+`200`:
+```json
+{ "results": [PaperSummary], "page": 1, "per_page": 25, "total": 54478,
+  "source": "openalex", "algorithm": "openalex-relevance" | "postgres-fts-ts_rank-v1",
+  "cached": false, "cost_usd": 0.001,
+  "budget": {"provider": "openalex", "spent_today_usd": 0.004, "limit_usd": 0.10, "resets_at": "...Z", "keyed": false} | null,
+  "search_run_id": "uuid" }
+```
+`PaperSummary = {id, title, authors: [str] (≤ 10), authors_total, year, publication_date|null, venue|null, type|null, doi|null, arxiv_id|null, is_oa|null, oa_url|null, cited_by_count|null, abstract|null (≤ 600 chars), sources: ["openalex"|"arxiv-corpus"], missing: [str]}`.
+
+Errors: `400 validation_error`; `429 budget_exhausted` (our daily cap reached before calling the provider; nothing is spent); `503 provider_rate_limited` (provider 429 after bounded retries); `502 provider_unavailable` (timeout, network, 5xx, malformed response). Each search writes a private `SearchRun` (workspace, query, source, filters, algorithm, result count, cost, latency, status, error code).
+
+Results from OpenAlex are upserted into the shared public metadata store so each result has a stable `id` for detail pages and (Phase 4) saving. Deduplication: exact identifier match only (OpenAlex id → DOI → arXiv id); conflicting identifiers are never merged automatically.
+
+### `GET /api/v1/papers/{id}`
+
+`200 PaperDetail = PaperSummary + {abstract (full), authors: [{name, position, orcid|null}], identifiers: [{scheme, value, url}], provenance: [{provider, external_id, retrieved_at, licence}], language|null, references: null (not available yet)}`. Unknown id → `404`. Requires a session (metadata is public, but the API is for signed-in users).
+
+### Local corpus import (operator command, not an HTTP endpoint in Phase 3)
+
+`python manage.py import_corpus PATH --name NAME [--format jsonl|csv]`. Accepts the owner's arXiv JSONL (`arxiv_id, title, abstract, authors[], categories[], primary_category, publication_date, updated_date, pdf_url, collected_at`) and the plan's CSV (`id, title, category, category_code, published_date, updated_date, authors, first_author, summary, summary_word_count`). Validates each row, reports created / merged / skipped-with-reason counts, is idempotent (re-import of the same file hash is a no-op), and records provenance `arxiv-corpus:NAME`, licence "arXiv metadata CC0 1.0". User-facing imports (BibTeX/RIS/CSV with preview) are Phase 4.
