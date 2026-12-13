@@ -20,3 +20,7 @@ Status: **Approved** = owner approved in the master plan; **Proposed** = Claude'
 | D-014 | 2026-12-13 | Default spend $0; no paid provider required for any non-AI workflow | Approved | Master plan §1 |
 | D-015 | 2026-12-13 | Research (thesis/) and product data strictly separated; research algorithm enters only in Phase 10 through the registry, behind a feature flag | Approved | Master plan §0, §4 |
 | D-016 | 2026-12-13 | Code repository: new private GitHub repo `intelligent-research-assistant` | **Open — owner to decide** | Plan forbids pushing without permission. Until then: local git + copy in project files. |
+| D-017 | 2026-12-13 | UI primitives from **reka-ui** (the library shadcn-vue builds on) with our own small shadcn-style components in `src/components/ui`; shadcn-vue CLI not run | Proposed | Same result (vendored, MIT), no dependency on the shadcn registry host; fewer generated files to review. |
+| D-018 | 2026-12-13 | Sidebar becomes a drawer below **1024 px** (spec said ≤768) | Proposed | At 768 px a 248 px sidebar left too little width for Discover/Library (see Phase 1 screenshots). |
+| D-019 | 2026-12-13 | TypeScript 6.0.3 + vue-tsc 3.4.1 verified working together | Approved by test | `vue-tsc -b` passes in Phase 1. TS 7 still not used. |
+| D-016 | 2026-12-13 | Code repository: private `Armani7777/intelligent-research-assistant` | **Approved** (owner, decision card) | Phase 0 on `main`; Phase 1 on branch `phase-1-prototype`. |

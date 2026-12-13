@@ -22,7 +22,7 @@ Spacing 4 px grid; radii 6 / 8 / 12 px; sidebar 248 px (collapsed 64 px); header
 
 ## Layout
 
-App shell = left sidebar (navigation + project context selector) · top header (global search, theme, user) · content. Three-pane layouts (Reader, Documents) use resizable panels with keyboard-resizable splitters. Breakpoints tested: 1440, 1280, 1024, 768, 390 px. At ≤768 the sidebar becomes a drawer and side panes become tabs; dense tables scroll horizontally with a sticky first column.
+App shell = left sidebar (navigation + project context selector) · top header (global search, theme, user) · content. Three-pane layouts (Reader, Documents) use resizable panels with keyboard-resizable splitters. Breakpoints tested: 1440, 1280, 1024, 768, 390 px. Below 1024 px the sidebar becomes a drawer (hamburger) and reader side panes become tabs; dense tables scroll horizontally with a sticky first column.
 
 ## Navigation map
 
