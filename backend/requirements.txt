@@ -6,3 +6,5 @@ psycopg[binary]==3.3.10
 dj-database-url==3.1.2
 gunicorn==23.0.0
 httpx==0.29.0
+bibtexparser==2.1.0
+rispy==0.10.0

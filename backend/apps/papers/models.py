@@ -22,6 +22,13 @@ class Paper(models.Model):
     oa_url = models.URLField(max_length=1000, blank=True, default="")
     cited_by_count = models.PositiveIntegerField(null=True, blank=True)
     authors_total = models.PositiveIntegerField(default=0)
+    # Null = public scholarly metadata. Set = a record the owner imported that matched no public paper:
+    # visible only to that workspace, never indexed for others, never enriched by providers (D-029).
+    owner_workspace = models.ForeignKey(
+        Workspace, on_delete=models.CASCADE, null=True, blank=True, related_name="private_papers"
+    )
+    # Identifiers of a private paper live here, not in PaperIdentifier, so they can never capture a public match.
+    private_identifiers = models.JSONField(default=dict, blank=True)
     # Lexical index: PostgreSQL full-text search (english), title weighted above abstract. Not BM25.
     search_vector = models.GeneratedField(
         expression=SearchVector("title", weight="A", config="english")

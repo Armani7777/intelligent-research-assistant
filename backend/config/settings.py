@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.projects",
     "apps.papers",
+    "apps.library",
 ]
 
 MIDDLEWARE = [
@@ -91,13 +92,20 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "apps.core.errors.exception_handler",
     "DEFAULT_THROTTLE_RATES": {"auth": os.environ.get("IRA_AUTH_THROTTLE", "10/min")},
     "UNAUTHENTICATED_USER": "django.contrib.auth.models.AnonymousUser",
+    # `format` is a real query parameter (export format), not DRF's renderer override.
+    "URL_FORMAT_OVERRIDE": None,
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "Intelligent Research Assistant API",
-    "VERSION": "0.2.0",
+    "VERSION": "0.4.0",
     "OAS_VERSION": "3.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "ReadingStatusEnum": "apps.library.models.LibraryItem.Status",
+        "ProjectStatusEnum": "apps.projects.models.Project.Status",
+        "ImportEntryStatusEnum": ["new", "duplicate_in_library", "duplicate_in_file", "error"],
+    },
 }
 
 LOGGING = {
@@ -120,4 +128,9 @@ LOGGING = {
 OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "")
 OPENALEX_DAILY_BUDGET_USD = os.environ.get("OPENALEX_DAILY_BUDGET_USD", "")  # default: $1 keyed, $0.10 keyless
 OPENALEX_CACHE_HOURS = int(os.environ.get("OPENALEX_CACHE_HOURS", "24"))
-OPENALEX_BASE_URL = os.environ.get("OPENALEX_BASE_URL", "")  # empty = https://api.openalex.org; e2e points it at a dead port
+OPENALEX_BASE_URL = os.environ.get(
+    "OPENALEX_BASE_URL", ""
+)  # empty = https://api.openalex.org; e2e points it at a dead port
+
+# Reference imports send the file as JSON text (capped at 5 MB by the serializer).
+DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024

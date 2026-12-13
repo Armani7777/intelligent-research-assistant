@@ -32,7 +32,9 @@ class SearchResult:
 
 def _local_queryset(q: str, *, year_from=None, year_to=None, oa=None, sort="relevance") -> QuerySet[Paper]:
     query = SearchQuery(q, search_type="websearch", config="english")
-    qs = Paper.objects.filter(corpora__isnull=False).filter(search_vector=query).distinct()
+    qs = (
+        Paper.objects.filter(corpora__isnull=False, owner_workspace__isnull=True).filter(search_vector=query).distinct()
+    )
     if year_from:
         qs = qs.filter(publication_year__gte=year_from)
     if year_to:

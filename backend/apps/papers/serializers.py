@@ -8,6 +8,8 @@ ABSTRACT_PREVIEW = 600
 
 
 def _ids(p: Paper) -> dict[str, str]:
+    if p.owner_workspace_id:
+        return dict(p.private_identifiers)
     return {i.scheme: i.value for i in p.identifiers.all()}
 
 
@@ -18,6 +20,8 @@ def _sources(p: Paper) -> list[str]:
         out.append("openalex")
     if p.corpora.all():
         out.append("arxiv-corpus")
+    if p.owner_workspace_id:
+        out.append("import")
     return out
 
 
@@ -54,6 +58,12 @@ class PaperSummarySerializer(serializers.Serializer):
     abstract = serializers.SerializerMethodField()
     sources = serializers.SerializerMethodField()
     missing = serializers.SerializerMethodField()
+    library_item_id = serializers.SerializerMethodField()
+
+    def get_library_item_id(self, p) -> str | None:
+        # The caller's own library item for this paper, when the view supplied the lookup in context.
+        found = self.context.get("library_ids", {}).get(p.id)
+        return str(found) if found else None
 
     def get_authors(self, p) -> list[str]:
         return [a.name for a in p.authorships.all()[:10]]

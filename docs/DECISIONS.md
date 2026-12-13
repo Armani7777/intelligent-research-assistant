@@ -33,3 +33,11 @@ Status: **Approved** = owner approved in the master plan; **Proposed** = Claude'
 | D-026 | 2026-12-13 | Local corpus import is an operator command (`import_corpus`), not an HTTP endpoint, in Phase 3 | Proposed | User-facing imports with preview are BibTeX/RIS/CSV in Phase 4. |
 | D-027 | 2026-12-13 | OpenAlex works without a key at $0.10/day; budget meter enforces the cap before each call; 24 h response cache | Approved by test | Live smoke test passed keyless (cost $0.001/search, meter matched). A free key raises the cap to $1/day. |
 | D-028 | 2026-12-13 | arXiv corpus papers get both `arxiv` and DataCite `doi` (10.48550/arxiv.ID) identifiers, so OpenAlex results merge into them by exact id | Approved by test | Contract test: OpenAlex record merges into the imported corpus paper; conflicting ids stay with their paper. |
+
+## D-029 — Imported references that match no public paper stay private (2026-12-13)
+**Context:** BibTeX/RIS/CSV imports contain user-written metadata. Papers are shared public records; writing user text into them would leak one user's library into another user's search results and could corrupt canonical metadata.
+**Decision:** An entry whose DOI/arXiv id matches a known public paper links to it and never edits it. Any other entry becomes a `Paper` with `owner_workspace` set: visible only to that workspace, excluded from shared search, its identifiers kept in `private_identifiers` (not in the global identifier table, so a later provider record can never attach to it). It is deleted with its last library item.
+**Not done yet:** resolving unmatched DOIs through OpenAlex at import time (singleton lookups are free) — a later improvement, so imported entries can become public canonical papers.
+
+## D-030 — Exports are written by our own code; bibtexparser 2.1 and rispy 0.10 only parse (2026-12-13)
+Both MIT. Writing BibTeX/RIS ourselves keeps escaping and key generation under test (round-trip tests), and avoids rispy's default numbered output. `URL_FORMAT_OVERRIDE` is disabled in DRF because `format` is a real export parameter.

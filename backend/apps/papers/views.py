@@ -1,9 +1,11 @@
+from django.db.models import Q
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.core.errors import envelope
+from apps.library.services import library_ids_for_papers
 
 from . import search as search_service
 from .models import Paper
@@ -26,7 +28,11 @@ class PaperSearchView(APIView):
             return Response(envelope(e.code, str(e)), status=e.status)
         return Response(
             {
-                "results": PaperSummarySerializer(r.papers, many=True).data,
+                "results": PaperSummarySerializer(
+                    r.papers,
+                    many=True,
+                    context={"library_ids": library_ids_for_papers(request.user.workspace, [p.id for p in r.papers])},
+                ).data,
                 "page": page,
                 "per_page": per_page,
                 "total": r.total,
@@ -47,9 +53,11 @@ class PaperDetailView(APIView):
     def get(self, request, id):
         paper = (
             Paper.objects.filter(pk=id)
+            .filter(Q(owner_workspace__isnull=True) | Q(owner_workspace=request.user.workspace))
             .prefetch_related("authorships", "identifiers", "corpora", "source_records")
             .first()
         )
         if paper is None:
             return Response(envelope("not_found", "Not found."), status=status.HTTP_404_NOT_FOUND)
-        return Response(PaperDetailSerializer(paper).data)
+        ctx = {"library_ids": library_ids_for_papers(request.user.workspace, [paper.id])}
+        return Response(PaperDetailSerializer(paper, context=ctx).data)

@@ -115,3 +115,44 @@ Results from OpenAlex are upserted into the shared public metadata store so each
 ### Local corpus import (operator command, not an HTTP endpoint in Phase 3)
 
 `python manage.py import_corpus PATH --name NAME [--format jsonl|csv]`. Accepts the owner's arXiv JSONL (`arxiv_id, title, abstract, authors[], categories[], primary_category, publication_date, updated_date, pdf_url, collected_at`) and the plan's CSV (`id, title, category, category_code, published_date, updated_date, authors, first_author, summary, summary_word_count`). Validates each row, reports created / merged / skipped-with-reason counts, is idempotent (re-import of the same file hash is a no-op), and records provenance `arxiv-corpus:NAME`, licence "arXiv metadata CC0 1.0". User-facing imports (BibTeX/RIS/CSV with preview) are Phase 4.
+
+---
+
+## Phase 4 exact schemas (library, notes, import/export)
+
+Every endpoint needs a session; unsafe methods need CSRF. Any id that is unknown **or belongs to another workspace** — in the path, the body or a filter — returns `404 not_found`. Lists of ids are all-or-nothing: one foreign id fails the request.
+
+### Library items
+- `GET /api/v1/library/items?q=&status=to_read|reading|read&collection=<uuid>|none&tag=<uuid>&project=<uuid>&sort=added|title|year&page=1&per_page=50(10–100)` → `200 {results: LibraryItem[], total, page, per_page}`. `q` matches title, author or venue (case-insensitive substring).
+- `LibraryItem = {id, status, paper: PaperSummary, collections: [{id,name}], tags: [{id,name}], projects: [{id,name}], note_count, added_at, updated_at}`.
+- `POST /api/v1/library/items {paper_id, project_id?, collection_id?, status?}` → `201` when created, `200` with the existing item when the paper is already saved (idempotent; project/collection are still added).
+- `POST /api/v1/library/items/bulk-save {paper_ids[1..200], project_id?, collection_id?}` → `200 {saved, created, item_ids}`.
+- `GET /api/v1/library/items/{id}` → `200 LibraryItem`.
+- `PATCH /api/v1/library/items/{id} {status?, tags?: string[≤50] (names; created on demand, case-insensitive unique), collection_ids?: uuid[], project_ids?: uuid[]}` → `200 LibraryItem`. Lists replace the current set.
+- `DELETE /api/v1/library/items/{id}` → `204`. Notes stay (unlinked). A private imported paper is deleted with its last library item.
+- `POST /api/v1/library/items/bulk {item_ids[1..200], action, value}` → `200 {affected}`. Actions: `set_status` (value = status), `add_tag` (value = tag name), `remove_tag` (value = tag id), `add_to_collection`/`remove_from_collection` (collection id), `add_to_project`/`remove_from_project` (project id), `delete` (no value).
+- `GET /api/v1/library/summary` → `{total, by_status:{to_read,reading,read}, notes, collections}`.
+- `PaperSummary` (search, details) gains `library_item_id: uuid|null` — the caller's item for that paper.
+
+### Collections and tags
+- `GET /api/v1/library/collections` → `[{id, name, parent_id, item_count, created_at}]` (flat; the client builds the tree).
+- `POST /api/v1/library/collections {name(1–120), parent_id?}` → `201`. Names are unique per parent, case-insensitive → `400` on clash.
+- `PATCH /api/v1/library/collections/{id} {name?, parent_id?}` → `200`; moving a collection under itself or a descendant → `400 fields.parent_id`.
+- `DELETE /api/v1/library/collections/{id}` → `204`; sub-collections are deleted, items stay in the library.
+- `GET /api/v1/library/tags` → `[{id, name, item_count}]`; `DELETE /api/v1/library/tags/{id}` → `204`.
+
+### Notes
+- `GET /api/v1/notes?project=&library_item=` → `Note[]` (newest first, max 500).
+- `Note = {id, title, body(1–20000, plain text/Markdown source, rendered as text), project_id, library_item_id, paper: {library_item_id, paper_id, title}|null, project_title, created_at, updated_at}`.
+- `POST /api/v1/notes {title?, body, project_id?, library_item_id?}` → `201`; `GET|PATCH|DELETE /api/v1/notes/{id}`.
+
+### Import (two steps, nothing is written to the library before commit)
+- `POST /api/v1/library/imports {format: bibtex|ris|csv, filename?, content (≤5 MB text, ≤2000 entries)}` → `201 {id, format, filename, counts:{new, duplicate_in_library, duplicate_in_file, error}, entries:[{index, status, title, authors, year, venue, doi, arxiv_id, paper_id, error}]}`; unreadable file → `400 fields.content`.
+  - Matching order: exact DOI / arXiv id against public papers and the caller's private papers; then normalised title + year against the caller's library. No fuzzy merging.
+  - CSV needs a header row with at least `title`; optional `authors` (`;`-separated), `year`, `venue`, `doi`, `arxiv_id`, `type`, `abstract`, `url`.
+- `POST /api/v1/library/imports/{id}/commit {skip?: int[], project_id?, collection_id?}` → `200 {created_papers, linked_existing, skipped, item_ids}`. Only `new` entries are imported. A second commit → `400`.
+  - An entry that matches a public paper is linked to it; public metadata is never changed by an import.
+  - An entry with no match becomes a **private paper** visible only to that workspace (D-029).
+
+### Export
+- `GET /api/v1/library/export?format=bibtex|ris|csv&ids=<comma-separated item ids>&collection=&tag=&project=` → file download (`Content-Disposition: attachment`). BibTeX escapes `\ { } & % $ # _ ~ ^` and generates unique keys `<lastname><year><word>`; RIS uses `TY/TI/AU/PY/T2/DO/UR/AB/ER`; CSV columns `title,authors,year,venue,doi,arxiv_id,type,abstract,url,status,tags` with formula-injection protection (cells starting `= + - @ TAB CR` are prefixed with `'`).
