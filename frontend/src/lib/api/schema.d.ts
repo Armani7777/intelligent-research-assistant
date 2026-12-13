@@ -84,6 +84,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/papers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["papers_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/papers/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["papers_search_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects": {
         parameters: {
             query?: never;
@@ -152,6 +184,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Author: {
+            name: string;
+            position: number;
+            orcid: string | null;
+        };
+        Budget: {
+            provider: string;
+            /** Format: double */
+            spent_today_usd: number;
+            /** Format: double */
+            limit_usd: number;
+            resets_at: string;
+            keyed: boolean;
+        };
+        Identifier: {
+            scheme: string;
+            value: string;
+            /** Format: uri */
+            url: string;
+        };
         LoginRequest: {
             /** Format: email */
             email: string;
@@ -169,6 +221,50 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Project"][];
+        };
+        PaperDetail: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            readonly authors: components["schemas"]["Author"][];
+            authors_total: number;
+            year: number | null;
+            /** Format: date */
+            publication_date: string | null;
+            readonly venue: string | null;
+            readonly type: string | null;
+            readonly doi: string | null;
+            readonly arxiv_id: string | null;
+            is_oa: boolean | null;
+            readonly oa_url: string | null;
+            cited_by_count: number | null;
+            readonly abstract: string | null;
+            readonly sources: string[];
+            readonly missing: string[];
+            readonly identifiers: components["schemas"]["Identifier"][];
+            readonly provenance: components["schemas"]["Provenance"][];
+            readonly language: string | null;
+            readonly references: string[] | null;
+        };
+        PaperSummary: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            readonly authors: string[];
+            authors_total: number;
+            year: number | null;
+            /** Format: date */
+            publication_date: string | null;
+            readonly venue: string | null;
+            readonly type: string | null;
+            readonly doi: string | null;
+            readonly arxiv_id: string | null;
+            is_oa: boolean | null;
+            readonly oa_url: string | null;
+            cited_by_count: number | null;
+            readonly abstract: string | null;
+            readonly sources: string[];
+            readonly missing: string[];
         };
         PatchedProjectRequest: {
             title?: string;
@@ -194,6 +290,13 @@ export interface components {
             question?: string;
             description?: string;
         };
+        Provenance: {
+            provider: string;
+            external_id: string;
+            /** Format: date-time */
+            retrieved_at: string;
+            licence: string;
+        };
         RegisterRequest: {
             /** Format: email */
             email: string;
@@ -201,6 +304,26 @@ export interface components {
             /** @default  */
             display_name: string;
         };
+        SearchResponse: {
+            results: components["schemas"]["PaperSummary"][];
+            page: number;
+            per_page: number;
+            total: number | null;
+            source: components["schemas"]["SourceEnum"];
+            algorithm: string;
+            cached: boolean;
+            /** Format: double */
+            cost_usd: number;
+            budget: components["schemas"]["Budget"] | null;
+            /** Format: uuid */
+            search_run_id: string;
+        };
+        /**
+         * @description * `openalex` - openalex
+         *     * `local` - local
+         * @enum {string}
+         */
+        SourceEnum: "openalex" | "local";
         /**
          * @description * `active` - Active
          *     * `archived` - Archived
@@ -324,6 +447,65 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["User"];
+                };
+            };
+        };
+    };
+    papers_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperDetail"];
+                };
+            };
+        };
+    };
+    papers_search_retrieve: {
+        parameters: {
+            query: {
+                oa?: boolean;
+                page?: number;
+                per_page?: number;
+                q: string;
+                /**
+                 * @description * `relevance` - relevance
+                 *     * `date` - date
+                 *     * `citations` - citations
+                 */
+                sort?: "relevance" | "date" | "citations";
+                /**
+                 * @description * `openalex` - openalex
+                 *     * `local` - local
+                 */
+                source?: "openalex" | "local";
+                type?: string;
+                year_from?: number;
+                year_to?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResponse"];
                 };
             };
         };

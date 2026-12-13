@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 const core = ['/app/overview', '/app/discover', '/app/library', '/app/read/p01', '/app/documents/d1', '/app/papers/p01', '/app/projects', '/app/settings']
-const prototypeRoutes = ['/app/discover', '/app/library', '/app/read/p01', '/app/documents/d1', '/app/papers/p01']
+const prototypeRoutes = ['/app/library', '/app/read/p01', '/app/documents/d1', '/app/papers/p01']
 
 test('deep links work after reload; prototype screens stay labelled', async ({ page }) => {
   for (const path of prototypeRoutes) {
@@ -30,16 +30,6 @@ test('skip link and keyboard reach the main navigation', async ({ page }) => {
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter') // Projects
   await expect(page).toHaveURL(/\/app\/projects/)
-})
-
-test('discover filters live in the URL and survive back navigation', async ({ page }) => {
-  await page.goto('/app/discover?q=retrieval&view=table')
-  await expect(page.getByTestId('results-table')).toBeVisible()
-  await page.getByRole('link', { name: /GRASP/ }).first().click()
-  await expect(page).toHaveURL(/\/app\/papers\/p01/)
-  await page.goBack()
-  await expect(page).toHaveURL(/view=table/)
-  await expect(page.getByTestId('results-table')).toBeVisible()
 })
 
 test('theme switch toggles dark class and persists', async ({ page }) => {

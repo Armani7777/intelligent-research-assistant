@@ -9,7 +9,7 @@ export default {
   common: {
     unknown: 'Unknown', retry: 'Retry', cancel: 'Cancel', save: 'Save', saved: 'Saved', close: 'Close', open: 'Open', cite: 'Cite', read: 'Read',
     select: 'Select', selectAll: 'Select all', selected: '{n} selected', more: 'More actions', export: 'Export', move: 'Move', tag: 'Tag', loading: 'Loading…',
-    requestId: 'Request ID', loadMore: 'Load more', year: 'Year', authors: 'Authors', title: 'Title', source: 'Source', status: 'Status', updated: 'Updated', added: 'Added',
+    requestId: 'Request ID', loadMore: 'Load more', back: 'Back', yes: 'Yes', no: 'No', year: 'Year', authors: 'Authors', title: 'Title', source: 'Source', status: 'Status', updated: 'Updated', added: 'Added',
   },
   overview: {
     title: 'Overview', greeting: 'Welcome, {name}', activeCount: '{n} active', allProjects: 'All projects', continue: 'Continue where you left off', recent: 'Recently added papers', queue: 'Reading queue',
@@ -18,7 +18,14 @@ export default {
     emptyTitle: 'Start your first research project', emptyBody: 'Create a project around a research question, then search the literature or import an existing bibliography.',
   },
   discover: {
-    title: 'Discover', placeholder: 'Describe your research question or enter keywords', submit: 'Search',
+    title: 'Discover', anyYear: 'Any year', anyType: 'Any type', viewLabel: 'Result layout',
+    types: { article: 'Article', preprint: 'Preprint', review: 'Review', 'book-chapter': 'Book chapter', dissertation: 'Dissertation', dataset: 'Dataset' },
+    idleTitle: 'Search the literature', idleOpenAlex: 'Searches OpenAlex (250M+ works, CC0 metadata). Each new search uses a small part of the free daily budget; repeated searches are cached.',
+    idleLocal: 'Searches your imported local corpus with PostgreSQL full-text search. No external calls.',
+    networkError: 'Could not reach the server.', errBudget: 'Daily search budget used up', errRate: 'OpenAlex is busy', errInvalid: 'Check the search filters',
+    resultsOf: '{from}–{to} of {total}', cached: 'Cached', cachedHint: 'Served from the local cache (no provider cost).',
+    localNote: 'Ranked by PostgreSQL full-text search (ts_rank), not BM25.', tryOpenAlex: 'Search OpenAlex instead', tryLocal: 'Search the local corpus',
+    budgetHint: 'Resets {time}', noKey: 'no API key', pagination: 'Result pages', prev: 'Previous', next: 'Next', pageOf: 'Page {n} of {total}', placeholder: 'Describe your research question or enter keywords', submit: 'Search',
     scope: 'Search in', scopeProvider: 'OpenAlex (external)', scopeLocal: 'Local corpus',
     filters: 'Filters', yearFrom: 'From year', yearTo: 'To year', type: 'Type', openAccess: 'Open access only', sort: 'Sort by',
     sortRelevance: 'Relevance', sortDate: 'Newest', sortCitations: 'Most cited', viewList: 'List view', viewTable: 'Table view',
@@ -28,7 +35,9 @@ export default {
     partial: 'Partial results: one page failed to load. Showing what arrived.', budget: 'Daily provider budget',
     missing: 'Missing: {fields}', preview: 'Preview', abstract: 'Abstract', noAbstract: 'No abstract provided by the source.',
   },
-  paper: { details: 'Paper details', venue: 'Venue', doi: 'DOI', published: 'Published', categories: 'Categories', provenance: 'Provenance', links: 'Links', references: 'References', referencesUnavailable: 'Reference list not available from this source.', openAbs: 'arXiv abstract page', openPdf: 'PDF at arXiv', save: 'Save to library', citedBy: 'Cited by' },
+  paper: { details: 'Paper details', type: 'Type', identifiers: 'Identifiers', retrieved: 'retrieved', openAccess: 'Open access', openAccessLink: 'Open-access version',
+    venueUnknown: 'venue unknown', citations: '{n} citations', notFound: 'Paper not found', notFoundBody: 'The link may be wrong, or the paper was never retrieved.',
+    missingField: { doi: 'DOI', venue: 'venue', citation_count: 'citation count', abstract: 'abstract', year: 'year' }, venue: 'Venue', doi: 'DOI', published: 'Published', categories: 'Categories', provenance: 'Provenance', links: 'Links', references: 'References', referencesUnavailable: 'Reference lists arrive with the citation graph (V1).', openAbs: 'arXiv abstract page', openPdf: 'PDF at arXiv', save: 'Save to library', citedBy: 'Cited by' },
   library: {
     title: 'Library', collections: 'Collections', allItems: 'All items', unfiled: 'Unfiled', tags: 'Tags', readingStatus: 'Reading status',
     status: { to_read: 'To read', reading: 'Reading', read: 'Read' }, removeFromCollection: 'Remove from collection', deleteEntry: 'Delete from library',

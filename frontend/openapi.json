@@ -139,6 +139,162 @@
                 }
             }
         },
+        "/api/v1/papers/{id}": {
+            "get": {
+                "operationId": "papers_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "papers"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaperDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/papers/search": {
+            "get": {
+                "operationId": "papers_search_retrieve",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "oa",
+                        "schema": {
+                            "type": "boolean",
+                            "default": false
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "page",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 400,
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "per_page",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 50,
+                            "minimum": 10,
+                            "default": 25
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 300
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "sort",
+                        "schema": {
+                            "enum": [
+                                "relevance",
+                                "date",
+                                "citations"
+                            ],
+                            "type": "string",
+                            "default": "relevance",
+                            "minLength": 1
+                        },
+                        "description": "* `relevance` - relevance\n* `date` - date\n* `citations` - citations"
+                    },
+                    {
+                        "in": "query",
+                        "name": "source",
+                        "schema": {
+                            "enum": [
+                                "openalex",
+                                "local"
+                            ],
+                            "type": "string",
+                            "default": "openalex",
+                            "minLength": 1
+                        },
+                        "description": "* `openalex` - openalex\n* `local` - local"
+                    },
+                    {
+                        "in": "query",
+                        "name": "type",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[a-z\\-]{2,40}$"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "year_from",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 2100,
+                            "minimum": 1000
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "year_to",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 2100,
+                            "minimum": 1000
+                        }
+                    }
+                ],
+                "tags": [
+                    "papers"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/projects": {
             "get": {
                 "operationId": "projects_list",
@@ -382,6 +538,77 @@
     },
     "components": {
         "schemas": {
+            "Author": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "position": {
+                        "type": "integer"
+                    },
+                    "orcid": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "name",
+                    "orcid",
+                    "position"
+                ]
+            },
+            "Budget": {
+                "type": "object",
+                "properties": {
+                    "provider": {
+                        "type": "string"
+                    },
+                    "spent_today_usd": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "limit_usd": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "resets_at": {
+                        "type": "string"
+                    },
+                    "keyed": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "keyed",
+                    "limit_usd",
+                    "provider",
+                    "resets_at",
+                    "spent_today_usd"
+                ]
+            },
+            "Identifier": {
+                "type": "object",
+                "properties": {
+                    "scheme": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri"
+                    }
+                },
+                "required": [
+                    "scheme",
+                    "url",
+                    "value"
+                ]
+            },
             "LoginRequest": {
                 "type": "object",
                 "properties": {
@@ -426,6 +653,283 @@
                         }
                     }
                 }
+            },
+            "PaperDetail": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "authors": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Author"
+                        },
+                        "readOnly": true
+                    },
+                    "authors_total": {
+                        "type": "integer"
+                    },
+                    "year": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "publication_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "venue": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "type": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "doi": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "arxiv_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "is_oa": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "oa_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "cited_by_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "abstract": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    },
+                    "missing": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    },
+                    "identifiers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Identifier"
+                        },
+                        "readOnly": true
+                    },
+                    "provenance": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Provenance"
+                        },
+                        "readOnly": true
+                    },
+                    "language": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "references": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "abstract",
+                    "arxiv_id",
+                    "authors",
+                    "authors_total",
+                    "cited_by_count",
+                    "doi",
+                    "id",
+                    "identifiers",
+                    "is_oa",
+                    "language",
+                    "missing",
+                    "oa_url",
+                    "provenance",
+                    "publication_date",
+                    "references",
+                    "sources",
+                    "title",
+                    "type",
+                    "venue",
+                    "year"
+                ]
+            },
+            "PaperSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "authors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    },
+                    "authors_total": {
+                        "type": "integer"
+                    },
+                    "year": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "publication_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "venue": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "type": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "doi": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "arxiv_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "is_oa": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "oa_url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "cited_by_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "abstract": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    },
+                    "missing": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "abstract",
+                    "arxiv_id",
+                    "authors",
+                    "authors_total",
+                    "cited_by_count",
+                    "doi",
+                    "id",
+                    "is_oa",
+                    "missing",
+                    "oa_url",
+                    "publication_date",
+                    "sources",
+                    "title",
+                    "type",
+                    "venue",
+                    "year"
+                ]
             },
             "PatchedProjectRequest": {
                 "type": "object",
@@ -522,6 +1026,30 @@
                     "title"
                 ]
             },
+            "Provenance": {
+                "type": "object",
+                "properties": {
+                    "provider": {
+                        "type": "string"
+                    },
+                    "external_id": {
+                        "type": "string"
+                    },
+                    "retrieved_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "licence": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "external_id",
+                    "licence",
+                    "provider",
+                    "retrieved_at"
+                ]
+            },
             "RegisterRequest": {
                 "type": "object",
                 "properties": {
@@ -547,6 +1075,76 @@
                     "email",
                     "password"
                 ]
+            },
+            "SearchResponse": {
+                "type": "object",
+                "properties": {
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PaperSummary"
+                        }
+                    },
+                    "page": {
+                        "type": "integer"
+                    },
+                    "per_page": {
+                        "type": "integer"
+                    },
+                    "total": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "source": {
+                        "$ref": "#/components/schemas/SourceEnum"
+                    },
+                    "algorithm": {
+                        "type": "string"
+                    },
+                    "cached": {
+                        "type": "boolean"
+                    },
+                    "cost_usd": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "budget": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Budget"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "search_run_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "algorithm",
+                    "budget",
+                    "cached",
+                    "cost_usd",
+                    "page",
+                    "per_page",
+                    "results",
+                    "search_run_id",
+                    "source",
+                    "total"
+                ]
+            },
+            "SourceEnum": {
+                "enum": [
+                    "openalex",
+                    "local"
+                ],
+                "type": "string",
+                "description": "* `openalex` - openalex\n* `local` - local"
             },
             "StatusEnum": {
                 "enum": [

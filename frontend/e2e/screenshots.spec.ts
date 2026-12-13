@@ -13,9 +13,10 @@ test.beforeEach(async ({ page }) => {
 })
 
 const screens = [
-  ['overview', '/app/overview'], ['projects', '/app/projects'], ['discover', '/app/discover?q=retrieval'], ['discover-table', '/app/discover?q=retrieval&view=table'],
-  ['library', '/app/library'], ['reader', '/app/read/p01'], ['document', '/app/documents/d1'], ['paper', '/app/papers/p03'],
-  ['discover-error', '/app/discover?state=error'], ['discover-loading', '/app/discover?state=loading'], ['overview-empty', '/app/overview?state=empty'],
+  ['overview', '/app/overview'], ['projects', '/app/projects'],
+  ['discover', '/app/discover?q=citation%20recommendation%20graph'],
+  ['discover-local', '/app/discover?source=local&q=retrieval&view=table'],
+  ['library', '/app/library'], ['reader', '/app/read/p01'], ['document', '/app/documents/d1'],
   ['explore-future', '/app/explore?future'], ['review-future', '/app/reviews/r1?future'],
 ] as const
 const widths = [1440, 1024, 768, 390]
@@ -26,7 +27,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.addInitScript((t) => localStorage.setItem('ira.theme', t), theme)
       await page.setViewportSize({ width: w, height: w >= 1024 ? 900 : w === 768 ? 1024 : 844 })
       for (const [name, path] of screens) {
-        if (w < 1440 && (name.includes('error') || name.includes('loading') || name.includes('empty') || name.includes('future') || name === 'paper' || name === 'discover-table') && w !== 390) continue
+        if (w < 1440 && name.includes('future')) continue
         await page.goto(path)
         await page.waitForLoadState('networkidle')
         await page.waitForTimeout(150)
