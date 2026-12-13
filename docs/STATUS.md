@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 2 — Foundation and identity: complete** |
-| Gate | **STOP — awaiting owner approval** before Phase 3 (metadata and search) |
+| Current phase | **Phase 3 — Scientific metadata and search: complete** (owner asked to continue overnight; Phase 4 next) |
+| Gate | Phase 4 → MVP-A gate: **STOP for owner approval** there |
 | Last updated | 2026-12-13 |
 | Application code | Django API (`backend/`) with auth + projects; Vue app (`frontend/`): auth and projects are real, Discover/Library/Reader/Documents still labelled prototypes |
-| Repository | `Armani7777/intelligent-research-assistant` (private); Phase 1 on `phase-1-prototype`, Phase 2 on `phase-2-foundation` |
+| Repository | `Armani7777/intelligent-research-assistant` (private); Phase 1 on `phase-1-prototype`, Phase 2 on `phase-2-foundation`, Phase 3 on `phase-3-search` (each branch builds on the previous) |
 
 ## 1. What exists (inspected 2026-12-13)
 
@@ -66,7 +66,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 |---|---|---|
 | 2026-12-13 | Phase 0 | Audit + docs complete. Approved by owner (decision card), private repo chosen. |
 | 2026-12-13 | Phase 1 | Prototype complete; approved by owner (decision card). |
-| 2026-12-13 | Phase 2 | Foundation complete, checks pass (see Phase 2 handoff). **STOP for approval.** |
+| 2026-12-13 | Phase 2 | Foundation complete; owner approved and asked to continue ("do everything necessary", 00:22 local). |
+| 2026-12-13 | Phase 3 | Metadata + search complete, checks pass (see Phase 3 handoff). Continuing to Phase 4. |
 
 ---
 
@@ -146,3 +147,35 @@ Without Docker: PostgreSQL 16+, `python -m venv .venv && pip install -r backend/
 - Discover, Library, Reader, Documents, Notes remain labelled prototypes until Phases 3–7.
 
 **Next phase proposal (Phase 3 — metadata and search):** canonical Paper/Identifier/Author/SourceRecord models with DOI normalization and exact-id dedup; OpenAlex adapter (budget meter, cache, timeouts, backoff) with recorded-fixture contract tests; local JSONL/CSV corpus import of your 20,000 arXiv records with PostgreSQL FTS; real Discover and Paper Details. Needs: **free OpenAlex API key** (B4) for the live smoke test; optional Crossref contact email (B5).
+
+---
+
+# Phase 3 handoff — Scientific metadata and search
+
+**Goal:** real literature search without any LLM; no invented results.
+
+**Implemented**
+- `apps/papers`: canonical `Paper` (generated `tsvector`, title weight A, abstract B, GIN index), `PaperIdentifier` (unique scheme+value; DOI/arXiv/OpenAlex/PMID normalized), `Authorship`, `PaperSourceRecord` (raw provider record, licence, retrieved_at), `Corpus`, `ProviderUsage` (daily spend), `ProviderCacheEntry` (24 h), private `SearchRun`.
+- Dedup: exact identifiers only (OpenAlex → DOI → arXiv → PMID); existing fields never overwritten except citation counts; identifiers owned by another paper are not merged (logged).
+- OpenAlex adapter (`httpx`, 10 s timeout, ≤3 attempts with backoff, honours `Retry-After` up to 5 s, no redirects, httpx URL logging silenced so the key never reaches logs), spend metered from `meta.cost_usd`, cap checked *before* calling.
+- Local corpus: `manage.py import_corpus` for the owner's JSONL and the plan's CSV; validation with skip reasons; idempotent by file hash. **Imported both owner corpora: 20,000 papers** (`may2026`, `y2020_2024`), 0 skipped; ~1.5 min per 10k on the cloud container.
+- API: `GET /api/v1/papers/search`, `GET /api/v1/papers/{id}` (schemas in API.md).
+- Frontend: Discover is now real (OpenAlex / local switch, year range, type, OA, sort, list/table, pagination, URL-backed state, preview drawer, budget meter, cached badge, provider/budget/rate-limit errors with request id and retry, idle and no-result guidance, "missing metadata" badges). Paper Details real (identifiers with links, provenance with licence and retrieval date, unknowns shown as *Unknown*).
+
+**Commands run and actual results** (2026-12-13)
+| Command | Result |
+|---|---|
+| `pytest` | **53 passed, 1 skipped (live test, opt-in)**: identifier normalization; OpenAlex param mapping; recorded-fixture contract test (mapping, ids, cost, SearchRun, cache hit = no call/no cost); budget exhaustion blocks the call; 429×3 → 503, 5xx×3 → 502, HTML/JSON-shape/403 → 502 with bounded attempts and no spend recorded; retry-then-success; network timeout; **API key sent but absent from logs**; validation; login required; corpus import validation + idempotency + CSV schema; **OpenAlex result merges into imported arXiv paper**; conflicting DOI not merged; local FTS ranking/filters/date sort; local search excludes non-corpus papers; detail + 404 |
+| `IRA_LIVE=1 pytest tests/test_live.py` | **pass**: live keyless OpenAlex search, 73,334 hits, cost $0.001 |
+| FTS latency on 20k corpus (cloud container) | 7–83 ms per query (count + top-25) |
+| `ruff`, `vue-tsc`, `eslint` | pass |
+| Playwright e2e (real Django + Postgres, OpenAlex pointed at a dead port) | **11/11 pass**: local search → table view → detail with provenance → reload → back restores URL state; no-result guidance; **provider outage shows error with request id and retry**; all Phase 2 flows; axe light/dark |
+| Screenshots with **live** OpenAlex | `docs/screenshots/phase3/` (search "citation recommendation graph": 109,414 hits) |
+
+Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter value).
+
+**Known limits**
+- OpenAlex withholds abstracts for some publishers; shown as "No abstract provided by the source".
+- Crossref DOI enrichment and the arXiv API adapter are not built yet (plan: after validation; not needed for MVP-A).
+- Search runs are recorded but there is no UI for search history yet.
+- `p95 ≤ 2 s on 10k corpus with 5 users` not benchmarked formally; single-user timings above.
