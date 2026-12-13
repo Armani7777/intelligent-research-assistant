@@ -145,7 +145,7 @@ def build_params(q: str, *, year_from=None, year_to=None, type_=None, oa=None, s
 class OpenAlexClient:
     def __init__(self, transport: httpx.BaseTransport | None = None, sleep=time.sleep):
         self._client = httpx.Client(
-            base_url=BASE_URL,
+            base_url=settings.OPENALEX_BASE_URL or BASE_URL,
             timeout=httpx.Timeout(10.0, connect=5.0),
             transport=transport,
             headers={"User-Agent": "IRA-research-assistant/0.3 (local pilot)"},

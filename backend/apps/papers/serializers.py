@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .identifiers import identifier_url
@@ -112,6 +113,7 @@ class PaperDetailSerializer(PaperSummarySerializer):
     language = serializers.SerializerMethodField()
     references = serializers.SerializerMethodField()
 
+    @extend_schema_field(AuthorSerializer(many=True))
     def get_authors(self, p) -> list[dict]:  # type: ignore[override]
         return AuthorSerializer(
             [{"name": a.name, "position": a.position, "orcid": a.orcid or None} for a in p.authorships.all()], many=True
@@ -120,6 +122,7 @@ class PaperDetailSerializer(PaperSummarySerializer):
     def get_abstract(self, p) -> str | None:
         return p.abstract or None
 
+    @extend_schema_field(IdentifierSerializer(many=True))
     def get_identifiers(self, p) -> list[dict]:
         rows = [
             {"scheme": i.scheme, "value": i.value, "url": identifier_url(i.scheme, i.value)}
@@ -127,14 +130,15 @@ class PaperDetailSerializer(PaperSummarySerializer):
         ]
         return IdentifierSerializer(sorted(rows, key=lambda r: r["scheme"]), many=True).data
 
+    @extend_schema_field(ProvenanceSerializer(many=True))
     def get_provenance(self, p) -> list[dict]:
         return ProvenanceSerializer(p.source_records.all().order_by("provider"), many=True).data
 
     def get_language(self, p) -> str | None:
         return p.language or None
 
-    def get_references(self, p) -> None:
-        return None
+    def get_references(self, p) -> list[str] | None:
+        return None  # reference lists arrive with the citation graph (V1)
 
 
 class BudgetSerializer(serializers.Serializer):

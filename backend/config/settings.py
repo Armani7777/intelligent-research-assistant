@@ -120,3 +120,4 @@ LOGGING = {
 OPENALEX_API_KEY = os.environ.get("OPENALEX_API_KEY", "")
 OPENALEX_DAILY_BUDGET_USD = os.environ.get("OPENALEX_DAILY_BUDGET_USD", "")  # default: $1 keyed, $0.10 keyless
 OPENALEX_CACHE_HOURS = int(os.environ.get("OPENALEX_CACHE_HOURS", "24"))
+OPENALEX_BASE_URL = os.environ.get("OPENALEX_BASE_URL", "")  # empty = https://api.openalex.org; e2e points it at a dead port
