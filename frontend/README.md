@@ -12,7 +12,7 @@ npm run typecheck    # vue-tsc
 npm run lint         # eslint
 npm run test         # vitest unit tests
 npm run e2e          # playwright (uses system Chrome; PW_CHANNEL=chromium to use bundled)
-SHOTS=1 npx playwright test e2e/screenshots.spec.ts   # regenerate docs/screenshots/phase1
+SHOTS=1 SHOTS_DIR=phaseN npx playwright test e2e/screenshots.spec.ts e2e/auth-shots.spec.ts
 ```
 
 Prototype switches: `?state=loading|error|empty|partial` on Discover, `?state=empty` on Overview,

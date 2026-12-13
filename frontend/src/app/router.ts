@@ -1,3 +1,4 @@
+import { useAuthStore } from '@/lib/auth'
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
 /** `future: true` routes are V1 mockups: hidden from nav unless the prototype flag is on. */
@@ -20,6 +21,8 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', redirect: '/app/overview' },
+    { path: '/login', name: 'login', meta: { public: true }, component: () => import('@/features/auth/LoginPage.vue') },
+    { path: '/register', name: 'register', meta: { public: true }, component: () => import('@/features/auth/RegisterPage.vue') },
     { path: '/app', component: () => import('@/components/layout/AppShell.vue'), children: [{ path: '', redirect: '/app/overview' }, ...appRoutes] },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/features/NotFoundPage.vue') },
   ],
@@ -27,4 +30,13 @@ export const router = createRouter({
   scrollBehavior(_to, _from, saved) {
     return saved ?? { top: 0 }
   },
+})
+
+// Auth guard: everything under /app needs a session; signed-in users skip the auth pages.
+router.beforeEach(async (to) => {
+  const auth = useAuthStore()
+  const user = await auth.load()
+  if (to.meta.public) return user ? '/app/overview' : true
+  if (to.path.startsWith('/app') && !user) return { path: '/login', query: { next: to.fullPath } }
+  return true
 })

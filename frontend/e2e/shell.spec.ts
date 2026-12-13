@@ -1,10 +1,16 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { signUp } from './helpers.ts'
+
+test.beforeEach(async ({ page }) => {
+  await signUp(page)
+})
 
 const core = ['/app/overview', '/app/discover', '/app/library', '/app/read/p01', '/app/documents/d1', '/app/papers/p01', '/app/projects', '/app/settings']
+const prototypeRoutes = ['/app/discover', '/app/library', '/app/read/p01', '/app/documents/d1', '/app/papers/p01']
 
-test('deep links work after reload and show prototype label', async ({ page }) => {
-  for (const path of core) {
+test('deep links work after reload; prototype screens stay labelled', async ({ page }) => {
+  for (const path of prototypeRoutes) {
     await page.goto(path)
     await page.reload()
     await page.waitForLoadState('networkidle')

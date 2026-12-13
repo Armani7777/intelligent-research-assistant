@@ -9,10 +9,10 @@ export default {
   common: {
     unknown: 'Unknown', retry: 'Retry', cancel: 'Cancel', save: 'Save', saved: 'Saved', close: 'Close', open: 'Open', cite: 'Cite', read: 'Read',
     select: 'Select', selectAll: 'Select all', selected: '{n} selected', more: 'More actions', export: 'Export', move: 'Move', tag: 'Tag', loading: 'Loading…',
-    requestId: 'Request ID', year: 'Year', authors: 'Authors', title: 'Title', source: 'Source', status: 'Status', updated: 'Updated', added: 'Added',
+    requestId: 'Request ID', loadMore: 'Load more', year: 'Year', authors: 'Authors', title: 'Title', source: 'Source', status: 'Status', updated: 'Updated', added: 'Added',
   },
   overview: {
-    title: 'Overview', welcome: 'Good evening', continue: 'Continue where you left off', recent: 'Recently added papers', queue: 'Reading queue',
+    title: 'Overview', greeting: 'Welcome, {name}', activeCount: '{n} active', allProjects: 'All projects', continue: 'Continue where you left off', recent: 'Recently added papers', queue: 'Reading queue',
     queueEmpty: 'Nothing queued. Mark papers as "To read" in the library.', newProject: 'New project', import: 'Import BibTeX/RIS', search: 'Search literature',
     stats: { papers: 'Papers in library', toRead: 'To read', notes: 'Notes', documents: 'Documents' },
     emptyTitle: 'Start your first research project', emptyBody: 'Create a project around a research question, then search the literature or import an existing bibliography.',
@@ -36,9 +36,10 @@ export default {
   },
   reader: { outline: 'Outline', thumbnails: 'Pages', notes: 'Notes', chat: 'Chat', zoom: 'Zoom', page: 'Page {n} of {total}', find: 'Find in document', processing: 'Text extraction', ready: 'Ready', pdfPlaceholder: 'PDF rendering arrives in Phase 5 (PDF.js). This layout shows panel structure only.', highlights: 'Highlights', addNote: 'Add note', scope: 'Answering from: this paper only', chatDisabled: 'Grounded chat arrives in Phase 6. No AI provider is configured.' },
   documents: { title: 'Documents', outline: 'Outline', sources: 'Sources', ai: 'AI', saved: 'All changes saved', insertCitation: 'Insert citation', bibliography: 'References', aiDisabled: 'AI suggestions arrive after the grounded assistant works (Phase 7).', editorPlaceholder: 'Rich-text editing arrives in Phase 7 (TipTap). This is a static layout.' },
-  projects: { title: 'Projects', new: 'New project', question: 'Research question', archive: 'Archive', archiveTitle: 'Archive this project?', archiveBody: 'Archived projects are hidden from the sidebar. Papers stay in your library. You can restore it at any time.', active: 'Active', archived: 'Archived', tabs: { overview: 'Overview', sources: 'Sources', notes: 'Notes', documents: 'Documents' } },
+  projects: { title: 'Projects', new: 'New project', edit: 'Edit', restore: 'Restore', description: 'Description', created: 'Created', noQuestion: 'No research question yet', formHint: 'Frame the project around one research question. You can change it later.', emptyActive: 'No active projects', emptyArchived: 'No archived projects', notFound: 'Project not found', notFoundBody: 'It does not exist or belongs to another account.', comingIn: 'Arrives in {when}', archivedToast: 'Archived "{title}"', restoredToast: 'Restored "{title}"', question: 'Research question', archive: 'Archive', archiveTitle: 'Archive this project?', archiveBody: 'Archived projects are hidden from the sidebar. Papers stay in your library. You can restore it at any time.', active: 'Active', archived: 'Archived', tabs: { overview: 'Overview', sources: 'Sources', notes: 'Notes', documents: 'Documents' } },
   notes: { title: 'Notes', empty: 'No notes yet' },
   settings: { title: 'Settings', appearance: 'Appearance', providers: 'Data providers', ai: 'AI provider', notConfigured: 'Not configured', privacy: 'Privacy and data' },
   future: { badge: 'Future · V1', explore: 'Citation and similarity map', review: 'Review matrix', note: 'Static mockup. Hidden from navigation until the feature works.' },
+  auth: { login: 'Sign in', register: 'Create account', createAccount: 'Create account', email: 'Email', password: 'Password', name: 'Name (optional)', passwordHint: 'At least 10 characters; not a common or all-numeric password.', noAccount: 'No account yet?', haveAccount: 'Already have an account?', logout: 'Sign out' },
   states: { errorTitle: 'Something went wrong', offline: 'You are offline. Changes will sync when the connection returns.' },
 } as const

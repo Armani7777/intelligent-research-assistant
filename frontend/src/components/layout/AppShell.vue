@@ -6,12 +6,16 @@ import { Menu, PanelLeftClose, PanelLeftOpen, Search, GraduationCap } from 'luci
 import SidebarNav from './SidebarNav.vue'
 import ProjectSelector from './ProjectSelector.vue'
 import ThemeSwitcher from './ThemeSwitcher.vue'
+import UserMenu from './UserMenu.vue'
+import { useProjectsStore } from '@/lib/projects'
 import { useWorkspaceStore } from '@/lib/workspace'
 
 const ws = useWorkspaceStore()
 const route = useRoute()
 const router = useRouter()
 const mobileOpen = ref(false)
+const projectsStore = useProjectsStore()
+if (!projectsStore.loaded) projectsStore.refresh().catch(() => {})
 const q = ref('')
 watch(() => route.fullPath, () => (mobileOpen.value = false))
 function submitSearch() {
@@ -61,7 +65,7 @@ function submitSearch() {
         </form>
         <div class="ml-auto flex items-center gap-2">
           <ThemeSwitcher />
-          <span class="flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary" role="img" :aria-label="$t('header.account')">J</span>
+          <UserMenu />
         </div>
       </header>
       <main id="main" tabindex="-1" class="min-h-0 flex-1 overflow-y-auto focus:outline-none">
