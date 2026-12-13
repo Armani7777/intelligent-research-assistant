@@ -84,6 +84,230 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/library/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_collections_list"];
+        put?: never;
+        post: operations["library_collections_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/collections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["library_collections_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["library_collections_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/library/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library_imports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/imports/{id}/commit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library_imports_commit_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_items_list"];
+        put?: never;
+        post: operations["library_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_items_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["library_items_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["library_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/library/items/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library_items_bulk_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/items/bulk-save": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["library_items_bulk_save_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_summary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_tags_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/library/tags/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["library_tags_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notes_list"];
+        put?: never;
+        post: operations["notes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["notes_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["notes_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["notes_partial_update"];
+        trace?: never;
+    };
     "/api/v1/papers/{id}": {
         parameters: {
             query?: never;
@@ -184,6 +408,18 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `set_status` - set_status
+         *     * `add_tag` - add_tag
+         *     * `remove_tag` - remove_tag
+         *     * `add_to_collection` - add_to_collection
+         *     * `remove_from_collection` - remove_from_collection
+         *     * `add_to_project` - add_to_project
+         *     * `remove_from_project` - remove_from_project
+         *     * `delete` - delete
+         * @enum {string}
+         */
+        ActionEnum: "set_status" | "add_tag" | "remove_tag" | "add_to_collection" | "remove_from_collection" | "add_to_project" | "remove_from_project" | "delete";
         Author: {
             name: string;
             position: number;
@@ -198,16 +434,163 @@ export interface components {
             resets_at: string;
             keyed: boolean;
         };
+        BulkActionRequest: {
+            item_ids: string[];
+            action: components["schemas"]["ActionEnum"];
+            /** @default  */
+            value: string;
+        };
+        BulkSaveRequest: {
+            paper_ids: string[];
+            /** Format: uuid */
+            project_id?: string | null;
+            /** Format: uuid */
+            collection_id?: string | null;
+        };
+        BulkSaveResponse: {
+            saved: number;
+            created: number;
+            item_ids: string[];
+        };
+        Collection: {
+            /** Format: uuid */
+            readonly id: string;
+            name: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+            /** @default 0 */
+            readonly item_count: number;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        CollectionRequest: {
+            name: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+        };
+        CountResponse: {
+            affected: number;
+        };
+        /**
+         * @description * `bibtex` - bibtex
+         *     * `ris` - ris
+         *     * `csv` - csv
+         * @enum {string}
+         */
+        FormatEnum: "bibtex" | "ris" | "csv";
         Identifier: {
             scheme: string;
             value: string;
             /** Format: uri */
             url: string;
         };
+        ImportCommitRequestRequest: {
+            skip?: number[];
+            /** Format: uuid */
+            project_id?: string | null;
+            /** Format: uuid */
+            collection_id?: string | null;
+        };
+        ImportEntry: {
+            index: number;
+            status: components["schemas"]["ImportEntryStatusEnum"];
+            title: string;
+            authors: string[];
+            year: number | null;
+            venue: string | null;
+            doi: string | null;
+            arxiv_id: string | null;
+            /** Format: uuid */
+            paper_id: string | null;
+            error: string | null;
+        };
+        /**
+         * @description * `new` - new
+         *     * `duplicate_in_library` - duplicate_in_library
+         *     * `duplicate_in_file` - duplicate_in_file
+         *     * `error` - error
+         * @enum {string}
+         */
+        ImportEntryStatusEnum: "new" | "duplicate_in_library" | "duplicate_in_file" | "error";
+        ImportPreviewRequestRequest: {
+            format: components["schemas"]["FormatEnum"];
+            /** @default  */
+            filename: string;
+            content: string;
+        };
+        ImportPreviewResponse: {
+            /** Format: uuid */
+            id: string;
+            format: string;
+            filename: string;
+            counts: {
+                [key: string]: number;
+            };
+            entries: components["schemas"]["ImportEntry"][];
+        };
+        ImportReport: {
+            created_papers: number;
+            linked_existing: number;
+            skipped: number;
+            item_ids: string[];
+        };
+        ItemListResponse: {
+            results: components["schemas"]["LibraryItem"][];
+            total: number;
+            page: number;
+            per_page: number;
+        };
+        LibraryItem: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["ReadingStatusEnum"];
+            paper: components["schemas"]["PaperSummary"];
+            collections: components["schemas"]["Ref"][];
+            tags: components["schemas"]["Ref"][];
+            readonly projects: components["schemas"]["Ref"][];
+            readonly note_count: number;
+            /** Format: date-time */
+            added_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
         LoginRequest: {
             /** Format: email */
             email: string;
             password: string;
+        };
+        Note: {
+            /** Format: uuid */
+            readonly id: string;
+            /** @default  */
+            title: string;
+            body: string;
+            /** Format: uuid */
+            project_id?: string | null;
+            /** Format: uuid */
+            library_item_id?: string | null;
+            readonly paper: components["schemas"]["NotePaper"] | null;
+            readonly project_title: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        NotePaper: {
+            /** Format: uuid */
+            library_item_id: string;
+            /** Format: uuid */
+            paper_id: string;
+            title: string;
+        };
+        NoteRequest: {
+            /** @default  */
+            title: string;
+            body: string;
+            /** Format: uuid */
+            project_id?: string | null;
+            /** Format: uuid */
+            library_item_id?: string | null;
         };
         PaginatedProjectList: {
             /**
@@ -241,6 +624,7 @@ export interface components {
             readonly abstract: string | null;
             readonly sources: string[];
             readonly missing: string[];
+            readonly library_item_id: string | null;
             readonly identifiers: components["schemas"]["Identifier"][];
             readonly provenance: components["schemas"]["Provenance"][];
             readonly language: string | null;
@@ -265,6 +649,26 @@ export interface components {
             readonly abstract: string | null;
             readonly sources: string[];
             readonly missing: string[];
+            readonly library_item_id: string | null;
+        };
+        PatchedCollectionPatchRequest: {
+            name?: string;
+            /** Format: uuid */
+            parent_id?: string | null;
+        };
+        PatchedItemPatchRequest: {
+            status?: components["schemas"]["ReadingStatusEnum"];
+            tags?: string[];
+            collection_ids?: string[];
+            project_ids?: string[];
+        };
+        PatchedNotePatchRequest: {
+            title?: string;
+            body?: string;
+            /** Format: uuid */
+            project_id?: string | null;
+            /** Format: uuid */
+            library_item_id?: string | null;
         };
         PatchedProjectRequest: {
             title?: string;
@@ -277,7 +681,7 @@ export interface components {
             title: string;
             question?: string;
             description?: string;
-            readonly status: components["schemas"]["StatusEnum"];
+            readonly status: components["schemas"]["ProjectStatusEnum"];
             /** Format: date-time */
             readonly created_at: string;
             /** Format: date-time */
@@ -290,6 +694,12 @@ export interface components {
             question?: string;
             description?: string;
         };
+        /**
+         * @description * `active` - Active
+         *     * `archived` - Archived
+         * @enum {string}
+         */
+        ProjectStatusEnum: "active" | "archived";
         Provenance: {
             provider: string;
             external_id: string;
@@ -297,12 +707,33 @@ export interface components {
             retrieved_at: string;
             licence: string;
         };
+        /**
+         * @description * `to_read` - To Read
+         *     * `reading` - Reading
+         *     * `read` - Read
+         * @enum {string}
+         */
+        ReadingStatusEnum: "to_read" | "reading" | "read";
+        Ref: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
         RegisterRequest: {
             /** Format: email */
             email: string;
             password: string;
             /** @default  */
             display_name: string;
+        };
+        SaveItemRequest: {
+            /** Format: uuid */
+            paper_id: string;
+            /** Format: uuid */
+            project_id?: string | null;
+            /** Format: uuid */
+            collection_id?: string | null;
+            status?: components["schemas"]["ReadingStatusEnum"];
         };
         SearchResponse: {
             results: components["schemas"]["PaperSummary"][];
@@ -324,12 +755,20 @@ export interface components {
          * @enum {string}
          */
         SourceEnum: "openalex" | "local";
-        /**
-         * @description * `active` - Active
-         *     * `archived` - Archived
-         * @enum {string}
-         */
-        StatusEnum: "active" | "archived";
+        Summary: {
+            total: number;
+            by_status: {
+                [key: string]: number;
+            };
+            notes: number;
+            collections: number;
+        };
+        Tag: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            item_count: number;
+        };
         User: {
             /** Format: uuid */
             readonly id: string;
@@ -447,6 +886,522 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["User"];
+                };
+            };
+        };
+    };
+    library_collections_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Collection"][];
+                };
+            };
+        };
+    };
+    library_collections_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CollectionRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+        };
+    };
+    library_collections_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    library_collections_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCollectionPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+        };
+    };
+    library_export_retrieve: {
+        parameters: {
+            query: {
+                collection?: string;
+                /**
+                 * @description * `bibtex` - bibtex
+                 *     * `ris` - ris
+                 *     * `csv` - csv
+                 */
+                format: "bibtex" | "ris" | "csv";
+                ids?: string;
+                project?: string;
+                tag?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Reference file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    library_imports_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportPreviewRequestRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportPreviewResponse"];
+                };
+            };
+        };
+    };
+    library_imports_commit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ImportCommitRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportReport"];
+                };
+            };
+        };
+    };
+    library_items_list: {
+        parameters: {
+            query?: {
+                collection?: string;
+                page?: number;
+                per_page?: number;
+                project?: string;
+                q?: string;
+                /**
+                 * @description * `added` - added
+                 *     * `title` - title
+                 *     * `year` - year
+                 */
+                sort?: "added" | "title" | "year";
+                /**
+                 * @description * `to_read` - To Read
+                 *     * `reading` - Reading
+                 *     * `read` - Read
+                 */
+                status?: "to_read" | "reading" | "read";
+                tag?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemListResponse"];
+                };
+            };
+        };
+    };
+    library_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveItemRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItem"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItem"];
+                };
+            };
+        };
+    };
+    library_items_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItem"];
+                };
+            };
+        };
+    };
+    library_items_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    library_items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryItem"];
+                };
+            };
+        };
+    };
+    library_items_bulk_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkActionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponse"];
+                };
+            };
+        };
+    };
+    library_items_bulk_save_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkSaveRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkSaveResponse"];
+                };
+            };
+        };
+    };
+    library_summary_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Summary"];
+                };
+            };
+        };
+    };
+    library_tags_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Tag"][];
+                };
+            };
+        };
+    };
+    library_tags_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    notes_list: {
+        parameters: {
+            query?: {
+                library_item?: string;
+                project?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"][];
+                };
+            };
+        };
+    };
+    notes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+        };
+    };
+    notes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
+                };
+            };
+        };
+    };
+    notes_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    notes_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedNotePatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Note"];
                 };
             };
         };

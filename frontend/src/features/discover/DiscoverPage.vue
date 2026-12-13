@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ChevronLeft, ChevronRight, Eye, Info, LayoutList, Search, SearchX, Table2, Database, Globe } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, Eye, Info, LayoutList, Search, SearchX, Table2, Database, Globe, BookmarkPlus } from 'lucide-vue-next'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import Button from '@/components/ui/Button.vue'
 import Badge from '@/components/ui/Badge.vue'
@@ -11,6 +11,11 @@ import Skeleton from '@/components/ui/Skeleton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import ErrorState from '@/components/ui/ErrorState.vue'
 import PaperPreview from './PaperPreview.vue'
+import SaveToLibrary from '@/features/library/SaveToLibrary.vue'
+import { bulkSave, useLibraryStore } from '@/lib/library'
+import { useWorkspaceStore } from '@/lib/workspace'
+import { useProjectsStore } from '@/lib/projects'
+import { toast } from '@/lib/toast'
 import { ApiError } from '@/lib/api/client'
 import { authorLine, searchPapers, type PaperSummary, type SearchParams, type SearchResponse } from '@/lib/papers'
 
@@ -75,6 +80,29 @@ function toggle(id: string) {
   selected.value = s
 }
 const allSelected = computed(() => !!data.value?.results.length && data.value.results.every((p) => selected.value.has(p.id)))
+const wsStore = useWorkspaceStore()
+const projStore = useProjectsStore()
+const libStore = useLibraryStore()
+const bulkBusy = ref(false)
+function markSaved(paperId: string, itemId: string) {
+  if (data.value) data.value = { ...data.value, results: data.value.results.map((x) => (x.id === paperId ? { ...x, library_item_id: itemId } : x)) }
+}
+async function saveSelected() {
+  bulkBusy.value = true
+  const ids = [...selected.value]
+  try {
+    const project = await projStore.contextProject(wsStore.projectId)
+    const r = await bulkSave({ paper_ids: ids, project_id: project?.id ?? null })
+    ids.forEach((id, i) => markSaved(id, r.item_ids[i]!))
+    libStore.changed()
+    toast(t('library.bulkSaved', { n: r.saved, created: r.created }) + (project ? ` · ${project.title}` : ''), 'success')
+    selected.value = new Set()
+  } catch (e) {
+    toast(String(e), 'error')
+  } finally {
+    bulkBusy.value = false
+  }
+}
 function toggleAll() { selected.value = allSelected.value ? new Set() : new Set(data.value?.results.map((p) => p.id)) }
 
 const previewOpen = ref(false)
@@ -146,6 +174,11 @@ const errorTitle = computed(() => ({ budget_exhausted: t('discover.errBudget'), 
         <span class="flex items-center gap-1 text-xs text-muted"><Info class="size-3.5" aria-hidden="true" />{{ data.source === 'local' ? $t('discover.localNote') : $t('discover.providerNote') }}</span>
       </div>
 
+      <div v-if="selected.size" class="flex flex-wrap items-center gap-2 rounded-md border border-primary/40 bg-primary-soft px-3 py-2 text-sm" role="toolbar" :aria-label="$t('common.bulkActions')">
+        <span class="font-medium">{{ $t('common.selected', { n: selected.size }) }}</span>
+        <Button size="sm" :disabled="bulkBusy" data-testid="bulk-save" @click="saveSelected"><BookmarkPlus />{{ $t('library.saveSelected') }}</Button>
+      </div>
+
       <ul v-if="view === 'list'" class="flex flex-col gap-2" data-testid="results-list">
         <li v-for="p in data.results" :key="p.id" class="flex gap-3 rounded-lg border bg-surface p-4" :class="selected.has(p.id) ? 'border-primary' : 'border-border'">
           <input type="checkbox" class="mt-1 size-4 shrink-0 accent-[var(--primary)]" :checked="selected.has(p.id)" :aria-label="`${$t('common.select')}: ${p.title}`" @change="toggle(p.id)" />
@@ -162,7 +195,8 @@ const errorTitle = computed(() => ({ budget_exhausted: t('discover.errBudget'), 
               <Badge v-if="p.missing.length">{{ $t('discover.missing', { fields: missingLabel(p.missing) }) }}</Badge>
             </div>
           </div>
-          <div class="flex shrink-0 flex-col gap-1">
+          <div class="flex shrink-0 flex-col items-end gap-1">
+            <SaveToLibrary :paper-id="p.id" :library-item-id="p.library_item_id" @saved="(id) => markSaved(p.id, id)" />
             <Button variant="ghost" size="sm" :aria-label="`${$t('discover.preview')}: ${p.title}`" @click="preview(p)"><Eye /><span class="hidden sm:inline">{{ $t('discover.preview') }}</span></Button>
           </div>
         </li>
@@ -191,7 +225,7 @@ const errorTitle = computed(() => ({ budget_exhausted: t('discover.errBudget'), 
               <td class="max-w-[12rem] truncate px-3 py-2 text-muted" :class="!p.venue && 'italic'">{{ p.venue ?? $t('common.unknown') }}</td>
               <td class="px-3 py-2 text-right tabular-nums" :class="p.cited_by_count === null && 'italic text-muted'">{{ p.cited_by_count ?? $t('common.unknown') }}</td>
               <td class="max-w-[12rem] truncate px-3 py-2 text-muted" :class="!p.doi && 'italic'">{{ p.doi ?? $t('common.unknown') }}</td>
-              <td class="px-3 py-2"><Button variant="ghost" size="icon-sm" :aria-label="`${$t('discover.preview')}: ${p.title}`" @click="preview(p)"><Eye /></Button></td>
+              <td class="px-3 py-2"><div class="flex items-center gap-1"><SaveToLibrary :paper-id="p.id" :library-item-id="p.library_item_id" @saved="(id) => markSaved(p.id, id)" /><Button variant="ghost" size="icon-sm" :aria-label="`${$t('discover.preview')}: ${p.title}`" @click="preview(p)"><Eye /></Button></div></td>
             </tr>
           </tbody>
         </table>
@@ -204,6 +238,6 @@ const errorTitle = computed(() => ({ budget_exhausted: t('discover.errBudget'), 
       </nav>
     </template>
 
-    <PaperPreview v-model:open="previewOpen" :paper="previewPaper" />
+    <PaperPreview v-model:open="previewOpen" :paper="previewPaper" @saved="(id) => previewPaper && markSaved(previewPaper.id, id)" />
   </div>
 </template>

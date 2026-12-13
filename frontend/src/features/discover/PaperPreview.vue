@@ -4,8 +4,10 @@ import Drawer from '@/components/ui/Drawer.vue'
 import Button from '@/components/ui/Button.vue'
 import Badge from '@/components/ui/Badge.vue'
 import type { PaperSummary } from '@/lib/papers'
+import SaveToLibrary from '@/features/library/SaveToLibrary.vue'
 const open = defineModel<boolean>('open', { default: false })
 defineProps<{ paper: PaperSummary | null }>()
+defineEmits<{ saved: [itemId: string] }>()
 </script>
 <template>
   <Drawer v-if="paper" v-model:open="open" :title="paper.title" :description="paper.authors.join(', ') + (paper.authors_total > paper.authors.length ? ` +${paper.authors_total - paper.authors.length}` : '')">
@@ -19,6 +21,7 @@ defineProps<{ paper: PaperSummary | null }>()
     <h3 class="mt-5 text-sm font-semibold">{{ $t('discover.abstract') }}</h3>
     <p class="mt-2 font-serif text-[15px] leading-relaxed" :class="!paper.abstract && 'italic text-muted'">{{ paper.abstract ?? $t('discover.noAbstract') }}</p>
     <template #footer>
+      <SaveToLibrary :paper-id="paper.id" :library-item-id="paper.library_item_id" size="md" @saved="(id) => $emit('saved', id)" />
       <Button v-if="paper.oa_url" as="a" variant="secondary" :href="paper.oa_url" target="_blank" rel="noopener noreferrer"><ExternalLink />{{ $t('paper.openAccessLink') }}</Button>
       <Button as="RouterLink" :to="`/app/papers/${paper.id}`"><FileText />{{ $t('paper.details') }}</Button>
     </template>

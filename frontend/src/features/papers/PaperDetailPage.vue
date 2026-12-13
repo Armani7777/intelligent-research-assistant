@@ -9,6 +9,8 @@ import Skeleton from '@/components/ui/Skeleton.vue'
 import EmptyState from '@/components/ui/EmptyState.vue'
 import ErrorState from '@/components/ui/ErrorState.vue'
 import PaperMeta from './PaperMeta.vue'
+import SaveToLibrary from '@/features/library/SaveToLibrary.vue'
+import ItemNotes from '@/features/notes/ItemNotes.vue'
 import { ApiError } from '@/lib/api/client'
 import { getPaper, UUID_RX, type PaperDetail } from '@/lib/papers'
 import { paperById } from '@/lib/prototype'
@@ -49,6 +51,7 @@ const dash = (v: unknown) => (v === null || v === undefined || v === '' ? null :
     <template v-else-if="paper">
       <PageHeader :title="paper.title" :subtitle="paper.authors.map((a) => a.name).join(', ') || $t('common.unknown')" :prototype="false" />
       <div class="flex flex-wrap gap-2">
+        <SaveToLibrary :paper-id="paper.id" :library-item-id="paper.library_item_id" size="md" @saved="(id) => paper && (paper = { ...paper, library_item_id: id })" />
         <Button v-if="paper.oa_url" as="a" variant="secondary" :href="paper.oa_url" target="_blank" rel="noopener noreferrer"><ExternalLink />{{ $t('paper.openAccessLink') }}</Button>
         <Button v-for="i in paper.identifiers.filter((x) => x.scheme !== 'openalex')" :key="i.scheme" as="a" variant="ghost" :href="i.url" target="_blank" rel="noopener noreferrer"><ExternalLink />{{ i.scheme.toUpperCase() }}</Button>
       </div>
@@ -67,6 +70,9 @@ const dash = (v: unknown) => (v === null || v === undefined || v === '' ? null :
         </dl>
         <h3 class="mt-5 text-sm font-semibold">{{ $t('discover.abstract') }}</h3>
         <p class="mt-2 font-serif text-[15px] leading-relaxed" :class="!paper.abstract && 'italic text-muted'">{{ paper.abstract ?? $t('discover.noAbstract') }}</p>
+      </section>
+      <section v-if="paper.library_item_id" class="rounded-lg border border-border bg-surface p-5">
+        <ItemNotes :item-id="paper.library_item_id" />
       </section>
       <section class="rounded-lg border border-border bg-surface p-5">
         <h2 class="text-sm font-semibold">{{ $t('paper.references') }}</h2>

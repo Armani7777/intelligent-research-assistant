@@ -10,7 +10,13 @@ export const useProjectsStore = defineStore('projects', () => {
     active.value = unwrap(await api.GET('/api/v1/projects', { params: { query: { status: 'active', page_size: 100 } } })).results
     loaded.value = true
   }
-  return { active, loaded, refresh }
+  /** The working-context project, if it is still active (loads the list first when needed). */
+  async function contextProject(id: string | null): Promise<Project | null> {
+    if (!id) return null
+    if (!loaded.value) await refresh().catch(() => {})
+    return active.value.find((p) => p.id === id) ?? null
+  }
+  return { active, loaded, refresh, contextProject }
 })
 
 export async function listProjects(status: 'active' | 'archived', cursor?: string) {

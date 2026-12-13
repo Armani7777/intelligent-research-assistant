@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { TabsRoot, TabsList, TabsTrigger, TabsContent } from 'reka-ui'
 import { Pencil, Archive, ArchiveRestore, FolderSearch } from 'lucide-vue-next'
 import PageHeader from '@/components/ui/PageHeader.vue'
@@ -11,12 +11,18 @@ import EmptyState from '@/components/ui/EmptyState.vue'
 import ErrorState from '@/components/ui/ErrorState.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import ProjectForm from './ProjectForm.vue'
+import ProjectSources from './ProjectSources.vue'
+import ProjectNotes from './ProjectNotes.vue'
 import { ApiError, type Project } from '@/lib/api/client'
 import { archiveProject, getProject, restoreProject, useProjectsStore } from '@/lib/projects'
+import { useWorkspaceStore } from '@/lib/workspace'
 import { useI18n } from 'vue-i18n'
 
 const { d } = useI18n()
 const route = useRoute()
+const router = useRouter()
+const tab = computed(() => (typeof route.query.tab === 'string' ? route.query.tab : 'overview'))
+function setTab(v: string) { router.replace({ query: { ...route.query, tab: v === 'overview' ? undefined : v } }) }
 const store = useProjectsStore()
 const project = ref<Project | null>(null)
 const state = ref<'loading' | 'ok' | 'notfound' | 'error'>('loading')
@@ -29,6 +35,8 @@ async function load() {
   try {
     project.value = await getProject(String(route.params.id))
     state.value = 'ok'
+    // Opening an active project makes it the working context (saves from search go into it).
+    if (project.value.status === 'active') useWorkspaceStore().setProject(project.value.id)
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) state.value = 'notfound'
     else { err.value = e instanceof ApiError ? { message: e.body.message, rid: e.body.request_id } : { message: String(e), rid: '' }; state.value = 'error' }
@@ -39,7 +47,7 @@ async function archive() { project.value = await archiveProject(project.value!.i
 async function restore() { project.value = await restoreProject(project.value!.id); await store.refresh() }
 async function onSaved(p: Project) { project.value = p; await store.refresh() }
 const tabCls = '-mb-px border-b-2 border-transparent pb-2 text-sm font-medium text-muted data-[state=active]:border-primary data-[state=active]:text-primary'
-const later = { sources: 'Phase 4 (library)', notes: 'Phase 4 (notes)', documents: 'Phase 7 (writing)' } as const
+const later = { documents: 'Phase 7 (writing)' } as const
 </script>
 <template>
   <div class="mx-auto flex max-w-5xl flex-col gap-4 p-4 md:p-6">
@@ -55,7 +63,7 @@ const later = { sources: 'Phase 4 (library)', notes: 'Phase 4 (notes)', document
           <Button v-else variant="secondary" size="sm" @click="restore"><ArchiveRestore />{{ $t('projects.restore') }}</Button>
         </template>
       </PageHeader>
-      <TabsRoot default-value="overview">
+      <TabsRoot :model-value="tab" @update:model-value="(v) => setTab(String(v))">
         <TabsList class="flex gap-4 border-b border-border">
           <TabsTrigger v-for="tb in ['overview', 'sources', 'notes', 'documents']" :key="tb" :value="tb" :class="tabCls">{{ $t(`projects.tabs.${tb}`) }}</TabsTrigger>
         </TabsList>
@@ -67,6 +75,8 @@ const later = { sources: 'Phase 4 (library)', notes: 'Phase 4 (notes)', document
             <dt class="text-muted">{{ $t('common.updated') }}</dt><dd>{{ d(new Date(project.updated_at), 'long') }}</dd>
           </dl>
         </TabsContent>
+        <TabsContent value="sources" class="pt-4"><ProjectSources :project-id="project.id" /></TabsContent>
+        <TabsContent value="notes" class="pt-4"><ProjectNotes :project-id="project.id" /></TabsContent>
         <TabsContent v-for="(when, tb) in later" :key="tb" :value="tb" class="pt-4">
           <EmptyState :title="$t('projects.comingIn', { when })" />
         </TabsContent>
