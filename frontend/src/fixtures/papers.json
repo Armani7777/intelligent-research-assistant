@@ -1,0 +1,722 @@
+[
+ {
+  "id": "p01",
+  "arxivId": "2605.30237",
+  "title": "GRASP: Plan-Guided Graph Retrieval with Adaptive Fusion and Reranking on Semi-Structured Knowledge Bases",
+  "authors": [
+   "Yicheng Tao",
+   "Yiqun Wang",
+   "Xiangchen Song",
+   "Xin Luo",
+   "Kai Liu",
+   "Jie Liu"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.IR",
+  "categories": [
+   "cs.IR",
+   "cs.CL",
+   "cs.LG"
+  ],
+  "abstract": "Semi-structured knowledge bases (SKBs) embed textual documents in a typed graph of entities and relations, and underpin applications such as product search, academic paper search, and precision-medicine inquiries. Existing hybrid retrieval systems on SKBs either use the graph only for query expansion, mix textual and structural branches under a global weighting, or rely on fine-tuned graph-traversal generators. We present GRASP, a three-stage SKB retrieval framework unifying plan-based graph retrieval, plan-conditioned fusion with a dense retriever, and a fine-tuned reranker over the fused candidates. GRASP substantially advances the state of the art on every metric across the three STaRK benchmarks, lifting average Hit@1 from 62.0 to 73.9. Ablation and sensitivity studies further confirm the effectiveness and robustness of GRASP.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30237v1",
+  "absUrl": "https://arxiv.org/abs/2605.30237",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p02",
+  "arxivId": "2605.30205",
+  "title": "LexPath: A domain-oriented multi-path framework for legal article retrieval",
+  "authors": [
+   "Weixuan Liu",
+   "Qingfeng Zhuge",
+   "Xuyang Chen"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.IR",
+  "categories": [
+   "cs.IR"
+  ],
+  "abstract": "Legal article retrieval is critical for building traceable and reliable legal AI systems, where conclusions must be grounded in specific legal articles. However, existing open-domain retrieval methods rely heavily on surface-level lexical or semantic similarity, making it difficult for them to distinguish legally relevant articles from those that are textually similar but legally inapplicable or misaligned with the user's underlying intent. To bridge this gap, we propose \\textsc{LexPath}, a domain-oriented multi-path framework comprising a multi-path retrieval module and an intent-aware reranking module. The retrieval module combines two complementary legal-specific paths to collect candidate articles: an IRAC-guided sparse path that expands queries with legally informative keywords, and a structure-guided dense path trained with hard negatives derived from legal hierarchy and citation relations. Then, the reranking module further refines the candidate ranking by incorporating the intent consistency score between queries and legal articles. We evaluate \\textsc{LexPath} on two publicly available benchmarks focusing on general-public queries and a self-constructed benchmark targeting domain-professional scenarios. Experimental results demonstrate that \\textsc{LexPath} consistently outperforms lexical, dense, hybrid, and adaptive retrieval-augmented generation (RAG) baselines. Ablation studies further verify the effectiveness of each component.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30205v1",
+  "absUrl": "https://arxiv.org/abs/2605.30205",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p03",
+  "arxivId": "2605.30120",
+  "title": "No More K-means:Single-Stage Sparse Coding for Efficient Multi-Vector Retrieval",
+  "authors": [
+   "Lixuan Guo",
+   "Yifei Wang",
+   "Tiansheng Wen",
+   "Aosong Feng",
+   "Stefanie Jegelka",
+   "Chenyu You"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.IR",
+  "categories": [
+   "cs.IR",
+   "cs.AI",
+   "cs.LG"
+  ],
+  "abstract": "Multi-vector retrieval (MVR) models, exemplified by ColBERT, have established new benchmarks in retrieval accuracy by preserving fine-grained token-level interactions. However, this granularity imposes prohibitive storage and retrieval efficiency bottlenecks: to manage the immense memory footprint and computational overhead of billion-scale token vectors, state-of-the-art systems are forced to rely on aggressive dimension reduction and complex clustering (e.g., K-means). This compromise introduces two critical limitations: excessive indexing latency of clustering large-scale corpora and semantic information loss inherent to compression. In this paper, we propose Single-stage Sparse Retrieval (SSR}, a paradigm shift that replaces expensive clustering with efficient sparse coding. Instead of compressing features into low-dimensional dense vectors, we utilize Sparse Autoencoder (SAE) to project token embeddings into a high-dimensional but highly sparse representation. This transformation enables us to bypass vector clustering entirely and leverage inverted indexing for precise, high-throughput retrieval. Extensive experiments on the BEIR benchmark demonstrate that SSR achieves a \"trifecta\" of improvements: it reduces indexing time by 15x compared to ColBERTv2, halves retrieval latency, and simultaneously improves retrieval performance over leading baselines.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30120v1",
+  "absUrl": "https://arxiv.org/abs/2605.30120",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p04",
+  "arxivId": "2605.29956",
+  "title": "Uncertainty Quantification for Multimodal Retrieval Augmented Generation",
+  "authors": [
+   "Simon Binz",
+   "Heydar Soudani",
+   "Faegheh Hasibi"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.IR",
+  "categories": [
+   "cs.IR"
+  ],
+  "abstract": "Retrieval Augmented Generation (RAG) improves the question answering capabilities of Large Language Models (LLMs) by incorporating external knowledge and has recently been extended to multimodal settings through Vision-Language Models (VLMs) that integrate visual and textual information. Despite these advances, generated answers can still be incorrect or misleading. Uncertainty Quantification (UQ) methods aim to estimate the reliability of model outputs, but most existing approaches are designed for text-only models and perform poorly in multimodal RAG scenarios. A key challenge is capturing uncertainty arising from multiple stages of the pipeline, including retrieval, visual understanding, and generation. In this work, we show that modeling uncertainty using multimodal and retrieval-aware probability signals improves estimation in multimodal RAG systems. We introduce LeMUQ, a Learnable Multimodal UQ method that analyzes token probabilities under input modifications, such as removing modalities or retrieved context. By encoding these signals as probability tokens and processing them with a finetuned model, our approach captures interactions between modalities and retrieval. Experiments across datasets, retrievers, and VLMs show consistent improvements over baseline and finetuned UQ methods. Our proposed LeMUQ increases the AUROC metric by 3.8% on average. Additionally, our method shows strong generalization performance across different retrieval setups and datasets with mixed results when transferring across different VLMs. Our findings highlight the importance of modeling multimodal uncertainty and provide a step toward more reliable and safer multimodal RAG systems. Code is available on GitHub.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.29956v1",
+  "absUrl": "https://arxiv.org/abs/2605.29956",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p05",
+  "arxivId": "2605.30348",
+  "title": "LLMSurgeon: Diagnosing Data Mixture of Large Language Models",
+  "authors": [
+   "Yaxin Luo",
+   "Jiacheng Cui",
+   "Xiaohan Zhao",
+   "Xinyi Shang",
+   "Jiacheng Liu",
+   "Xinyue Bi",
+   "Zhaoyi Li",
+   "Zhiqiang Shen"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI",
+   "cs.LG"
+  ],
+  "abstract": "The pretraining data mixture of Large Language Models (LLMs) constitutes their \"digital DNA\", shaping model behaviors, capabilities, and failure modes. Yet this composition is rarely disclosed, making post-hoc auditing of data combination or provenance difficult. In this work, we formalize $\\textbf{Data Mixture Surgery (DMS)}$: given only generated text from a target LLM, estimate the domain-level distribution of its pretraining corpus under a predefined taxonomy. We propose $\\textbf{LLMSurgeon}$, a strong framework that casts DMS as an inverse problem under the label-shift assumption. Rather than directly aggregating classifier outputs, LLMSurgeon estimates a calibrated $\\textit{soft}$ confusion matrix and solves a constrained inverse problem to correct systematic domain confusion and recover the latent mixture prior. To evaluate, we introduce $\\textbf{LLMScan}$, a recipe-verifiable evaluation suite built from open-source LLMs with transparent pretraining mixtures. Across LLMScan, LLMSurgeon recovers domain mixtures with high fidelity under fixed protocols. Our work presents a practical, post-hoc approach for auditing the digital DNA of foundation models without access to their training data.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30348v1",
+  "absUrl": "https://arxiv.org/abs/2605.30348",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p06",
+  "arxivId": "2605.30343",
+  "title": "Unlocking the Working Memory of Large Language Models for Latent Reasoning",
+  "authors": [
+   "Lukas Aichberger",
+   "Sepp Hochreiter"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "abstract": "To improve the reasoning capabilities of large language models, test-time compute is typically scaled by generating intermediate tokens before the final answer. However, this couples reasoning to autoregressive generation and thereby conflates internal computation with external communication. In contrast, human cognition can use working memory to hold and manipulate information internally without the need to externalize intermediate thoughts. Drawing on this principle, we introduce Reasoning in Memory (RiM), a latent reasoning method that replaces the autoregressive generation of reasoning steps with memory blocks. These memory blocks are fixed sequences of special tokens that unlock the working-memory capacity of large language models. Since they are fixed rather than generated, they can be processed in a single forward pass, enabling compute-efficient latent reasoning. To operationalize these memory blocks, we employ a two-stage curriculum. First, we ground them by predicting explicit reasoning steps after each memory block. Second, we discard this step-level supervision and iteratively refine the final answer after each memory block. Our experiments on reasoning benchmarks show that, across language models of different families and sizes, RiM matches or exceeds existing latent reasoning methods while avoiding the autoregressive generation of thoughts. These results demonstrate that large language models can be trained to use working memory as an effective mechanism for latent reasoning.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30343v1",
+  "absUrl": "https://arxiv.org/abs/2605.30343",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p07",
+  "arxivId": "2605.30333",
+  "title": "COMPOSE: Composing Future Theorems from Citations and Formal Structure",
+  "authors": [
+   "David Busbib",
+   "Michael Werman"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.CL",
+  "categories": [
+   "cs.CL"
+  ],
+  "abstract": "A plausible future mathematical claim must satisfy two constraints: it should follow the direction of prior work and respect the formal dependencies that constrain what can validly follow. Existing approaches typically model only one of these sources, producing claims that are either weakly grounded or insufficiently motivated. We introduce grounded future mathematical generation, where the goal is to generate a plausible future theorem-like claim for an anchor paper using two complementary sources of context: its scientific citation graph and aligned formal theorem dependency graph. To address this setting, we propose COMPOSE, a dual-graph framework that conditions a language model on both scientific citation context and formal theorem structure. To support this setting, we construct a dataset of 108K paired scientific-formal graph examples from arXiv and Mathlib, together with a benchmark of 47K future papers from 2024--2025. Experiments show that COMPOSE outperforms strong baselines on retrieval to real future papers and achieves the best overall performance under LLM-judge evaluation, producing more grounded and mathematically richer outputs. These results show that future mathematical generation benefits from combining scientific context with formal structure. Project page is available at https://david-busbib.github.io/COMPOSE-page/.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30333v1",
+  "absUrl": "https://arxiv.org/abs/2605.30333",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p08",
+  "arxivId": "2605.30315",
+  "title": "Resolution Diagnostics for Paired LLM Evaluation",
+  "authors": [
+   "Anany Kotawala"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.CL",
+  "categories": [
+   "cs.CL",
+   "cs.LG"
+  ],
+  "abstract": "Across two public LLM leaderboards, many displayed pairwise rankings do not meet a conventional paired-test resolution target under the actual paired evaluation design: 11 of 40 Open LLM Leaderboard v1 pairwise comparisons and 4 of 9 MMLU-Pro top-10 adjacent-rank pairs are unresolved at (alpha, 1-beta) = (0.05, 0.8). The MMLU-Pro count rises to 6/9 under real subject-level clustering and stays at 5-6 out of 9 in 99.9% of category-bootstrap resamples. We frame paired LLM evaluation as a hypothesis-testing problem, invert level-alpha, power-(1-beta) tests, and report a per-pair resolution ratio q = N/N* as the primary diagnostic. A sharp small-effect expansion with an explicit second-order constant shows that the widely-used unpaired Cohen-h-plus-(1-rho) shortcut deviates from the correct N* by approximately a factor of two in the close-comparison regime, a deficit that three of five off-the-shelf calculators(Cohen 1988, G*Power, R pwr) silently inherit when the user post-multiplies their per-arm output by (1-rho). The unresolved-pair pattern remains under multiplicity correction and anytime-valid sequential testing.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30315v1",
+  "absUrl": "https://arxiv.org/abs/2605.30315",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p09",
+  "arxivId": "2605.28565",
+  "title": "Verified Misguidance: Measuring Structural Citation Failures in Search-Augmented LLMs",
+  "authors": [
+   "Yongsik Seo",
+   "Wooseok Jeong",
+   "Eunyoung Kim",
+   "Hyeonseo Jang",
+   "Dongha Lee"
+  ],
+  "year": 2026,
+  "published": "2026-05-27",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.DL",
+  "categories": [
+   "cs.DL",
+   "cs.AI",
+   "cs.CL",
+   "cs.IR"
+  ],
+  "abstract": "Users of search-augmented LLMs rely on citations as evidence that responses are grounded in real sources, and rarely verify the cited pages themselves. Millions of queries per day now pass through these systems, making citation quality a silent determinant of whether users are informed or misled-yet existing benchmarks each address one facet in isolation, leaving the joint structure that determines citation trustworthiness unmeasured. We construct CITETRACE, a large-scale dataset that traces the full citation chain from user query through retrieved source to generated answer: 11,200 real-world queries from 28 communities paired with 112,000 responses from ten models across five providers, yielding 761,495 evaluable citation pairs. We design a three-dimension evaluation framework that scores each citation on intent-purpose alignment, source suitability, and answer-source fidelity, using expert-validated predefined matrices and a five-level fidelity rubric; the framework applies to any system that produces citation-bearing responses. Applying this framework at scale, we identify a systematic pattern we call VERIFIED MISGUIDANCE (VM): models cite real, accessible sources yet fail along one or more dimensions, producing a fidelity-suitability trade-off in which faithful models select inappropriate sources and vice versa. Across our pool, 30.6% of citations distort their sources and 27.1% originate from domain-inappropriate sources; at the response level, up to 96% of users encounter at least one structurally misleading citation. Provider-level differences explain 88-96% of citation-quality variance, suggesting that source selection is governed more by factors beyond individual model capability than by the LLMs themselves. Together, CITETRACE and its evaluation framework provide the first resource for diagnosing structural citation failures in deployed search-augmented systems.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.28565v1",
+  "absUrl": "https://arxiv.org/abs/2605.28565",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p10",
+  "arxivId": "2605.27700",
+  "title": "CiteCheck: Retrieval-Grounded Detection of LLM Citation Hallucinations in Scientific Text",
+  "authors": [
+   "Khashayar Khajavi",
+   "Shaghayegh Sadeghi",
+   "Rise Adhikari",
+   "Alexander Tessier"
+  ],
+  "year": 2026,
+  "published": "2026-05-26",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.DL",
+  "categories": [
+   "cs.DL",
+   "cs.AI"
+  ],
+  "abstract": "Large language models (LLMs) are increasingly used to generate scientific reports, but they can produce references that appear plausible while containing corrupted metadata or pointing to papers that do not exist. We introduce CiteCheck, a hybrid framework for citation hallucination detection that verifies whether a citation corresponds to a real scholarly work and whether its metadata is faithful to that work. CiteCheck retrieves candidate publications from external scholarly sources, compares the citation against the retrieved candidate using a structured LLM verifier, and maps verifier scores into three labels: Exact, Minor, and Major. We also construct a 982-citation physics benchmark with controlled corruptions that capture both subtle metadata drift and fully fabricated references. On the held-out test set, CiteCheck achieves 88.7 macro-F1 and 88.9% accuracy, outperforming GPT, Claude, and Gemini baselines, including web-search and few-shot variants. These results show that reliable citation verification benefits from combining scholarly retrieval, structured LLM-based comparison, and calibrated decision rules.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.27700v1",
+  "absUrl": "https://arxiv.org/abs/2605.27700",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p11",
+  "arxivId": "2605.23586",
+  "title": "Tracking a Decade of Research at the University of Nigeria, Nsukka: A Scientometric Analysis (2014-2023)",
+  "authors": [
+   "Muneer Ahmad",
+   "Joseph U Igligli"
+  ],
+  "year": 2026,
+  "published": "2026-05-22",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.DL",
+  "categories": [
+   "cs.DL",
+   "cs.IR"
+  ],
+  "abstract": "This study employs scientometric methods to assess the research output and performance of the University of Nigeria from 2014 to 2023. By analyzing publication trends, citation patterns, and collaboration networks, the research aims to comprehensively evaluate the university's research productivity, impact, and disciplinary focus. These research endeavors are characterized by innovation, interdisciplinary collaboration, and commitment to excellence, making the University of Nigeria a significant hub for cutting-edge research in Nigeria and beyond. The present study has been undertaken to determine the impact of the university's research and publication trends from 2014 to 2023. The study focuses on year-wise research output, citation impact at local and global levels, prominent authors and their total output, top journals, collaborating countries, and the most contributing departments of the University of Nigeria. The university's ten years of publication data indicate that 6,353 papers were published from 2014 to 2023, receiving 86,202 citations with an h-index of 39. In addition to this, the stenographical mapping of data is presented through graphs using the VOSviewer software mapping technique. The findings of this study will contribute to understanding the university's research strengths, weaknesses, and potential areas for improvement. Additionally, the results will inform evidence-based decision-making for enhancing research strategies and policies at the University of Nigeria",
+  "pdfUrl": "https://arxiv.org/pdf/2605.23586v1",
+  "absUrl": "https://arxiv.org/abs/2605.23586",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p12",
+  "arxivId": "2605.16194",
+  "title": "paper.json: A Coordination Convention for LLM-Agent-Actionable Papers",
+  "authors": [
+   "Arquimedes Canedo"
+  ],
+  "year": 2026,
+  "published": "2026-05-15",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.DL",
+  "categories": [
+   "cs.DL",
+   "cs.AI",
+   "cs.IR",
+   "cs.MA"
+  ],
+  "abstract": "LLM agents routinely serve as first (and sometimes only) readers of academic papers, skimming for sub-claims, extracting reproducibility steps, and generalizing scope. Standard prose papers produce recurring failures in this role: sub-claims that cannot be cited at sub-paper granularity, scope overextension beyond what the paper tests, and figure commands buried in codebases rather than the paper itself. We propose `paper.json`, a companion JSON file that travels with the PDF and addresses each failure with a lightweight convention: stable claim IDs (C1), an explicit does-not-claim list (C2), exact per-figure shell commands (C3), and stable definition IDs (C5). A fifth convention (C4) holds that minimum viable compliance, hand-written JSON alongside the PDF, is achievable in under an hour for a finished paper without touching the human-readable output. C1, C2, C3, and C5 are open invitations: an agent that reads a compliant paper and acts on it produces evidence for or against them. This paper is itself compliant: `uv run validator.py paper.json --against paper.typ` passes. Repo: https://github.com/arquicanedo/paper-json",
+  "pdfUrl": "https://arxiv.org/pdf/2605.16194v1",
+  "absUrl": "https://arxiv.org/abs/2605.16194",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p13",
+  "arxivId": "2605.30353",
+  "title": "Physics Is All You Need? A Case Study in Physicist-Supervised AI Development of Scientific Software",
+  "authors": [
+   "Nhat-Minh Nguyen"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.HC",
+   "cs.SE"
+  ],
+  "abstract": "Are AI agents tools, co-authors, or researchers? We present a quantified case study ($N=1$): a physicist supervising an AI coding agent (Claude Code, Sonnet and Opus models) over 12 work days and 57 sessions to build CLAX-PT, a differentiable one-loop perturbation theory module in JAX. We documented and classified 15 supervision events by intervention level. The agent resolved ten autonomously by iterating against oracle tests. Two more by the physicist's domain knowledge. The three it could not -- all evaded oracle detection -- share a common property: the agent treated symptom reduction as root-cause resolution. It spent 33 of the 57 sessions adjusting coefficients within a code architecture that could not represent the target physics, and could not re-evaluate its CLASS-PT branch choice even when prompted to reconsider; only an injected physics concept (anisotropic BAO damping) triggered the redesign. Separately, the agent committed a calibrated correction that passed all oracle tests but corresponded to no quantity in the theory, predicting wrong values at any other cosmology. The fudge factor was caught and replaced within the same session. Three supervision practices proved critical for catching what oracle tests missed: testing at diverse parameter points beyond the fiducial calibration; shared changelogs that surfaced stalled exploration across sessions; and an explicit rule against unphysical numerical patches. In this case, supervision design, not model capability, determined whether the agent's output was trustworthy. Closing the gap would require agents that propose architectural alternatives rather than optimize within a given structure, and distinguish predictive adequacy from explanatory correctness -- capabilities not exhibited here, not obviously addressed by scaling alone. [Abridged.]",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30353v1",
+  "absUrl": "https://arxiv.org/abs/2605.30353",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p14",
+  "arxivId": "2605.30345",
+  "title": "SchGen: PCB Schematic Generation with Semantic-Grounded Code Representations",
+  "authors": [
+   "Qinpei Luo",
+   "Ruichun Ma",
+   "Xinyu Zhang",
+   "Lili Qiu"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.CL",
+   "cs.LG"
+  ],
+  "abstract": "Printed circuit board (PCB) schematic design defines nearly all electronic hardware, but it remains manual and expertise-intensive. While generative AI has advanced digital and analog IC design, PCB schematic generation from natural-language intent is largely unexplored. This paper presents SchGen, the first large language model that generates editable PCB schematics from natural-language requests. The key challenge lies in the lack of an LLM-suited representation and a large-scale dataset. Current schematic formats are dominated by verbose, tool-specific syntax and geometry-heavy descriptions, making them difficult to generate reliably. We introduce a semantically grounded code representation that encodes schematic editing primitives with relative placement and pin-name-based wiring, transforming a geometry-driven generation problem into a semantics-driven matching task amenable to LLMs. We further construct a large-scale dataset of PCB schematics paired with user prompts via a human-agent collaborative pipeline that converts open-source hardware designs into our representation. Experiments show that SchGen significantly outperforms alternative representations and even larger general-purpose LLMs on wire connectivity accuracy and functional correctness. Our results highlight the critical role of representation design in enabling generative models for complex hardware design tasks.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30345v1",
+  "absUrl": "https://arxiv.org/abs/2605.30345",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p15",
+  "arxivId": "2605.30344",
+  "title": "Tiny but Trusted: Efficient Vision-Language Reasoning for Time-Series Anomaly Detection",
+  "authors": [
+   "Xiaona Zhou",
+   "Muntasir Wahed",
+   "Tianjiao Yu",
+   "Constantin Brif",
+   "Ismini Lourentzou"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.AI",
+  "categories": [
+   "cs.AI"
+  ],
+  "abstract": "Recent advances in Vision-Language Models (VLMs) have achieved impressive performance across many tasks, yet prior studies report unsatisfactory performance when applying large language or multimodal models to finding abnormal patterns in sequential data. Public anomaly detection benchmarks typically provide interval annotations but not natural-language rationales, making it difficult to fine-tune VLMs to produce grounded, interpretable decisions. To address this gap, we construct VisAnomBench, a curated benchmark built from public time-series datasets and augmented with high-quality anomaly explanations selected from multiple large VLMs using fine-grained, task-specific rewards. Through fine-tuning on this benchmark, we develop VisAnomReasoner, a parameter-efficient VLM for time-series anomaly detection. Experimental results on VisAnomBench show that VisAnomReasoner achieves more accurate anomaly localization and consistently outperforms all baselines, with improvements of at least 21.23 and 23.87 percentage points in precision and F1, respectively. Additional experiments on the TSB-AD-U benchmark demonstrate strong cross-benchmark generalization, with VisAnomReasoner improving precision and F1 by 9.57 and 13.39 percentage points, respectively.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30344v1",
+  "absUrl": "https://arxiv.org/abs/2605.30344",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p16",
+  "arxivId": "2605.30335",
+  "title": "Locally Coherent, Globally Incoherent: Bounding Compositional Incoherence in Multi-Component LLM Agents",
+  "authors": [
+   "Anany Kotawala"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.CL"
+  ],
+  "abstract": "Multi-component LLM agents assemble probabilistic claims from components that each see only part of a joint problem; the composition can violate basic probability axioms even when every component is locally coherent. We formalise this locally coherent, globally incoherent failure via the compositional residual eps*, the L2 distance from the composed quote to the joint coherent polytope, computable at runtime from system output and the declared cross-component coupling constraints. A product-structure dichotomy characterises when local coherence suffices, and a Rayleigh-quotient prediction matches the observed residual within 7% on three of four relation classes. A hierarchical Boyle-Dykstra projection repairs the composition deterministically; an anytime-valid e-process gives sequential coherence monitoring. Across 1,876 ensemble cliques on a four-LLM mid-tier panel (frontier-panel rerun in Section 5.5), eps* > 0 on 33-94% of cliques, translating to +0.115 nats per bet of regret on 1,770 resolved bets under the proportional allocation rule (the gain collapses to +0.006 under bettors that themselves coherentise). Three intuitive LLM-side mitigations(retrieval, partition-aware prompting, aggregator-LLM) each fail or regress.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30335v1",
+  "absUrl": "https://arxiv.org/abs/2605.30335",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p17",
+  "arxivId": "2605.30337",
+  "title": "Efficient Test-Time Finetuning of LLMs via Convex Reconstruction and Gradient Caching",
+  "authors": [
+   "Alaa Khamis",
+   "Alaa Maalouf"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ],
+  "abstract": "Test-time finetuning (TTFT) is a rapidly evolving paradigm that adapts a language model to each prompt by retrieving related sequences, updating the model on them, and then evaluating the prompt. However, TTFT is only practical if it is fast: selection and finetuning both happen per query, making each a direct bottleneck. Existing methods trade speed for quality: fast retrieval is often redundant, while stronger diversity-aware selection adds prohibitive per-query cost. We introduce HullFT, a geometric approach to TTFT that addresses both bottlenecks. Given a query, HullFT first represents the query embedding as a sparse convex combination of few training sequences, using efficient projection-free Frank-Wolfe optimization. This yields a support set that is inherently relevant and diverse. We then convert the fractional convex weights into an exact integer multiset for finetuning through a geometric integerization procedure. The resulting multiplicities naturally create repeated examples, which we exploit with Gradient Reuse to amortize forward-backward computation across repeated finetuning steps. Our experiments show that HullFT improves the quality-efficiency tradeoff over current state-of-the-art TTFT methods, achieving lower bits-per-byte at substantially lower total runtime.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30337v1",
+  "absUrl": "https://arxiv.org/abs/2605.30337",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p18",
+  "arxivId": "2605.30336",
+  "title": "Fairness-Aware Federated Learning with Trajectory Shapley Value",
+  "authors": [
+   "Daniel Kuznetsov",
+   "Ziqi Wang"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ],
+  "abstract": "Federated learning is an emerging distributed paradigm that addresses the challenges posed by heterogeneous, privacy-sensitive data. It enables multiple clients to train a model collaboratively by aggregating their local updates at a server. However, conventional aggregation schemes typically use fixed weights that fail to reflect unequal and time-varying client contributions, leading to biased and unstable learning. To improve fairness and stability, we propose the Trajectory Shapley Value (TSV), a contribution metric that evaluates how each client influences the optimization trajectory of the global model using a validation-based, temporally consistent utility. Building on TSV, we design FedTSV, an adaptive aggregation method that converts per-round evaluations into dynamic client weights, allowing the server to respond to heterogeneous and adversarial participation in real time. Experiments on benchmark datasets show that FedTSV accelerates convergence, improves robustness, and yields more equitable contribution assessments, thereby providing a principled foundation for fairness-aware federated optimization.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30336v1",
+  "absUrl": "https://arxiv.org/abs/2605.30336",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p19",
+  "arxivId": "2605.30330",
+  "title": "When, why, and how do diffusion posterior samplers fail? A finite-sample lens",
+  "authors": [
+   "Benjamin A. Burns",
+   "Sara Fridovich-Keil"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ],
+  "abstract": "Diffusion models have excellent capacity to model complex distributions of natural data, which has made them a popular and effective choice for posterior sampling in imaging inverse problems. Existing methods can incorporate any measurement model at inference time but must use an inexact approximation for the likelihood at intermediate timesteps for computational tractability. Although these approximations can often work well empirically, their downstream effect on the sampled posterior is poorly understood and can result in unexplained failures. To understand when, why, and how these likelihood approximations propagate to erroneous posterior distributions, we introduce a finite-sample perspective on posterior sampling that approximates the posterior to arbitrary precision as training set size tends towards infinity, for any forward model and prior distribution. Using this finite-sample lens, we observe that popular posterior sampling approximations tend to under- or over-estimate the spread of the posterior at intermediate timesteps, causing downstream consequences including sensitivity to early stopping time, inaccurate relative weighting of posterior modes, and hallucination, both of prior modes that are not in the posterior and likelihood modes that are not supported by the prior. Moreover, we find that the cause of these posterior errors requires neither a nonlinear measurement model nor a multimodal posterior, but can arise solely due to a multimodal prior and inaccurate posterior spread at intermediate sampling times. Our finite-sample posterior sampling approach is agnostic to the type of likelihood approximation and the type of (linear or nonlinear) forward model, and can thus serve as a drop-in diagnostic to evaluate the accuracy and failure modes of existing and future posterior samplers.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30330v1",
+  "absUrl": "https://arxiv.org/abs/2605.30330",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p20",
+  "arxivId": "2605.30329",
+  "title": "SoundnessBench: Can Your AI Scientist Really Tell Good Research Ideas from Bad Ones?",
+  "authors": [
+   "Sy-Tuyen Ho",
+   "Minghui Liu",
+   "Huy Nghiem",
+   "Furong Huang"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ],
+  "abstract": "Autonomous AI research agents aim to accelerate scientific discovery by automating the research pipeline, from hypothesis generation to peer review. However, existing benchmarks rarely test a fundamental bottleneck: whether Large Language Models can judge the methodological viability of a research idea before expending time and computational resources. We introduce SoundnessBench, a curated benchmark of 1,099 machine-learning research proposals reconstructed from ICLR submissions, labeled with reviewer soundness sub-scores, and audited against source papers. SoundnessBench should be interpreted as a benchmark for recoverable proposal-stage soundness rather than exact prediction of full-paper review outcomes. Across 12 frontier LLMs, we find a pervasive optimism bias: under standard prompting, models frequently rate low-soundness proposals as sound, while aggressive prompting largely shifts errors from false positives to false negatives. Additional controls for public-corpus contamination, paper-identifying phrases, surface features, and human audit quality suggest that this behavior is not explained by a single confounder. Our results indicate that current LLMs are not yet reliable as standalone first-gate evaluators for scientific rigor.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30329v1",
+  "absUrl": "https://arxiv.org/abs/2605.30329",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p21",
+  "arxivId": "2605.30273",
+  "title": "LLUMI: Improving LLM Writing Assistance for Mental Health Support with Online Community Feedback",
+  "authors": [
+   "Jiwon Kim",
+   "Maya Ajit",
+   "Sherry Gong",
+   "Soorya Ram Shimgekar",
+   "Dong Whi Yoo",
+   "Eshwar Chandrasekharan",
+   "Koustuv Saha"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.AI",
+   "cs.CL",
+   "cs.CY",
+   "cs.SI"
+  ],
+  "abstract": "Large language models (LLMs) show promise in generating supportive responses for mental health queries, but improving their usefulness, empathy, and safety often requires substantial compute, expert input, and labeled data. At the same time, deploying proprietary, cloud-based models for mental health-related interactions raises important privacy and data-governance concerns, given the sensitivities. To address this challenge, we introduce LLUMI setup that can be hosted in-house within protected environments. LLUMI consists of two complementary components: a generation model (GM), which drafts supportive responses to mental health queries, and an improvement model (IM), which revises an initial human-crafted response. We leverage feedback signals from Reddit mental health communities, using community endorsement patterns such as upvotes and downvotes to construct chosen-rejected response pairs for Supervised Fine Tuning (SFT) and Direct Preference Optimization (DPO). We further align LLUMI using human evaluation across five dimensions: readability, empathy, connection, actionability, and safety. Our results show that, despite relying on smaller open-source models rather than proprietary cloud-based GPT models, LLUMI achieves comparable performance across linguistic analyses and human evaluations. These findings suggest that open-source models, when trained with community-derived preference signals, can support high-quality mental health support assistance while offering a more privacy-preserving alternative for sensitive support contexts.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30273v1",
+  "absUrl": "https://arxiv.org/abs/2605.30273",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p22",
+  "arxivId": "2605.29943",
+  "title": "A Domain-Informed Multi-Objective Framework for EEG Channel Selection in Motor Imagery BCIs",
+  "authors": [
+   "Dekka Muni Kumar",
+   "Dhruba Jyoti Kalita",
+   "Yogesh Kumar Meena"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.ET",
+   "cs.LG"
+  ],
+  "abstract": "Motor imagery (MI) classification using electroencephalography (EEG) signals is essential for advancing brain-computer interfaces (BCIs). Traditional EEG channel selection methods often face limitations, such as dependency on single-objective criteria and susceptibility to local optima. To address these challenges, this work proposes a multi-objective optimisation framework that employs non-dominated sorting genetic algorithm, multiple-objective particle swarm optimisation, and a multi-objective evolutionary algorithm based on decomposition. Our approach effectively balances spatial relevance, using a Gaussian kernel, and functional discriminability, which assesses intratrial task-related desynchronisation, thereby improving performance. We evaluated this framework on four EEG datasets: Physionet, OpenBMI, HighGamma, and BCIIV-2A. The proposed approach successfully identifies compact, relevant channel subsets concentrated around sensorimotor cortex regions linked to MI activity, addressing the prevalent challenges of dimensionality and complexity inherent to traditional techniques. Furthermore, the framework achieved classification performance of 87%, 71%, 75%, and 65% on the Physionet, OpenBMI, HighGamma, and BCIIV-2A datasets, respectively. By outperforming existing single-objective and accuracy-based methods, and those relying on fixed subsets, these findings demonstrate that this new multi-objective optimisation framework can enhance MI-based BCI performance while facilitating compact channel configurations with reduced computational complexity, making them better suited for wearable, portable, and real-time BCI applications.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.29943v1",
+  "absUrl": "https://arxiv.org/abs/2605.29943",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p23",
+  "arxivId": "2605.29928",
+  "title": "Label Over Logic? How Source Cues Bias Human Fallacy Judgments More Than LLMs",
+  "authors": [
+   "Mahjabin Nahar",
+   "Nafis Irtiza Tripto",
+   "Aiping Xiong",
+   "Ting-Hao `Kenneth' Huang",
+   "Dongwon Lee"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.AI"
+  ],
+  "abstract": "As AI-generated and AI-assisted content floods online spaces, source labels attached to such content can distort human reasoning judgments, with downstream consequences for moderation, evaluation, and decision-making. Whether LLMs share this vulnerability, or offer more source-agnostic evaluation, remains an open question with direct implications for human-AI collaboration. We examine this issue using logical fallacies as a controlled setting to isolate source-label effects on reasoning quality, independent of domain knowledge. We conduct an online study (N=505) where participants are assigned to a source condition (human, AI, human with AI assistance, AI with human assistance, or no disclosure) and evaluate comments containing logical fallacies, comparing their judgments with those of LLMs (GPT-5.2, Gemini 2.5 Flash, Claude Sonnet 4.5), who were evaluated across the same source conditions. Human evaluators were significantly more susceptible to fallacies labeled as written by human or human with AI assistance and assigned higher trust and evaluation ratings in these conditions. LLM evaluations remained comparatively stable across source labels, though performance varied across models. Confidence levels were similarly high across conditions for both humans and LLMs, regardless of fallacy presence. Our findings indicate that source-label bias in reasoning evaluation is primarily a human vulnerability and highlight the potential of human-LLM collaboration in increasingly AI-mediated environments.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.29928v1",
+  "absUrl": "https://arxiv.org/abs/2605.29928",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p24",
+  "arxivId": "2605.29675",
+  "title": "From Prompts to Context: An Ontology-Driven Framework for Human-Generative AI Collaboration",
+  "authors": [
+   "Ngoc Luyen Le",
+   "Marie-Hélène Abel",
+   "Bertrand Laforge"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.HC",
+  "categories": [
+   "cs.HC",
+   "cs.AI",
+   "cs.IR"
+  ],
+  "abstract": "Collaborations with Generative AI often begin with a short prompt and end with an opaque output, leaving implicit who was involved, what task was being pursued, which resources were used, and which constraints should have shaped the process. This limited contextual explicitness hinders trust, traceability, and accountability, particularly when Generative AI is embedded in information-intensive workflows such as search, querying, and profile management. This paper introduces From Prompts to Context, an ontology-driven framework for representing Human-Generative AI collaboration. Its core component, the Contextual Collaboration AI Ontology (CCAI), models key elements of collaboration - including tasks, agent roles, resources, and constraints - as a shared machine-interpretable vocabulary. By combining populated CCAI instances with SPARQL-based context retrieval in operational workflows, the framework turns otherwise ephemeral prompt-response interactions into structured and queryable collaboration traces linking prompts, outputs, and their surrounding context. The approach is illustrated through a case study involving a software development team building a competency-based education feature for viewing and updating learner competency profiles. The case study shows how the framework can support the representation and documentation of collaboration episodes across requirements analysis, design, implementation, and testing. Within this setting, the results indicate that explicit collaboration modelling helps make task context more explicit, improves the traceability of AI-generated contributions, and supports more transparent and accountable Human-Generative AI practices. We conclude by outlining design principles for future Human-Generative AI systems that emphasise not only output quality, but also the explicit representation of the collaborative context in which outputs are produced.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.29675v1",
+  "absUrl": "https://arxiv.org/abs/2605.29675",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p25",
+  "arxivId": "2605.30208",
+  "title": "Automating Low-Risk Code Review at Meta: RADAR, Risk Calibration, and Review Efficiency",
+  "authors": [
+   "Chris Adams",
+   "Arjun Singh Banga",
+   "Parveen Bansal",
+   "Souvik Bhattacharya",
+   "Rujin Cao",
+   "Pedro Canahuati",
+   "Nate Cook",
+   "Brian Ellis",
+   "Prabhakar Goyal",
+   "Gurinder Grewal",
+   "Tianyu He",
+   "Matt Labunka",
+   "Alex Manners",
+   "David Molnar",
+   "Ging Cee Ng",
+   "Vishal Parekh",
+   "Jiefu Pei",
+   "Frederic Sagnes",
+   "James Saindon",
+   "Will Shackleton",
+   "Sid Sidhu",
+   "Gursharan Singh",
+   "Karthik Chengayan Sridhar",
+   "Matt Steiner",
+   "Pratibha Udmalpet",
+   "Sean Xia",
+   "Stacey Yan",
+   "Audris Mockus",
+   "Peter Rigby",
+   "Nachiappan Nagappan"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.SE",
+  "categories": [
+   "cs.SE",
+   "cs.AI"
+  ],
+  "abstract": "AI-assisted coding tools have altered software production. At Meta, significant lines of code per human-landed diff grew by 105.9% year over year and per-developer diff volume rose 51%, with agentic AI responsible for over 80% of that growth. Meanwhile, the share of diffs receiving timely review has declined, exposing a widening gap between code supply and reviewer bandwidth. We ask three questions that progress from feasibility through calibration to impact: (1) can risk-stratified automation operate at scale across diverse organizations, (2) how does tuning the risk threshold affect the trade-off between automation yield and safety, and (3) to what extent does automated review reduce end-to-end latency for AI-generated changes? We deployed RADAR (Risk Aware Diff Auto Review), a multi-stage funnel that classifies each diff by authorship and source type, applies eligibility gates, static heuristics, a machine-learned Diff Risk Score, LLM-based Automated Code Review, and deterministic validation before landing qualifying changes. We evaluate RADAR through telemetry covering 535K+ RADAR-reviewed diffs, observational before-after comparisons for policy changes, and difference-in-differences analysis of efficiency outcomes. RADAR has reviewed 535K+ diffs and landed 331K+. Relaxing the Diff Risk Score threshold from the 25th to the 50th percentile increased the approve rate to 60.31%. The revert rate for RADAR-reviewed diffs is 1/3 that of non-RADAR diffs, and the Production Incident rate is 1/50 that of non-RADAR diffs. RADAR reduces median time to close by over 330% and median diff review wall time by 35%. Risk-aware layered automation can materially reduce review bottlenecks created by AI-driven code growth without compromising production safety.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30208v1",
+  "absUrl": "https://arxiv.org/abs/2605.30208",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p26",
+  "arxivId": "2605.30054",
+  "title": "Projectional Decoding: Towards Semantic-Aware LLM Generation",
+  "authors": [
+   "Boqi Chen",
+   "José Antonio Hernández López",
+   "Aren A. Babikian"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.SE",
+  "categories": [
+   "cs.SE",
+   "cs.AI"
+  ],
+  "abstract": "Large language models (LLMs) are increasingly used to generate software artifacts across many software engineering (SE) tasks, yet ensuring the semantic validity of these artifacts remains a fundamental challenge. Existing constrained decoding techniques can enforce syntactic correctness and, in some cases, specific semantic rules, but lack a general representation that bridges LLM-generated text with the reasoning required for semantic validation in SE. In this paper, we propose projectional decoding, a novel conceptual framework that integrates domain semantics directly into the generation process by maintaining, alongside text, a partial graph model as the primary artifact representation throughout generation. This abstract representation enables incremental semantic validation by explicitly capturing uncertainty and natively supporting error detection, while guiding generation toward semantically valid outputs with provable guarantees. We present preliminary results on a program generation task which demonstrate the potential of this approach to improve the semantic validity of LLM-generated artifacts. We also discuss how projectional decoding can enable verifiable automation with LLMs across various SE activities.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30054v1",
+  "absUrl": "https://arxiv.org/abs/2605.30054",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p27",
+  "arxivId": "2605.30052",
+  "title": "REPOT: Recoverable Program-of-Thought via Checkpoint Repair",
+  "authors": [
+   "Parsa Mazaheri"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.SE",
+  "categories": [
+   "cs.SE",
+   "cs.AI",
+   "cs.CL"
+  ],
+  "abstract": "One-shot Program-of-Thought (PoT) emits a Python program that prints a primitive-action plan; a single invalid action silently invalidates the trajectory. We introduce RePoT (Recoverable PoT): a deterministic verified replay that walks the plan through the environment to its first invalid transition, then one LLM call that resumes from the verified prefix. RePoT costs at most one extra LLM call on the ~14% of problems where PoT fails. RePoT beats PoT by +3 to +11pp across four closed-model configurations on PuzzleZoo-775 and peaks at 96.9% vs 86.3% on gpt-5.4-mini-medium; against the matched-budget PoT-retry baseline, RePoT wins decisively on Gemini (+3.8pp, 95% CI [+2.2,+5.4]), is within sampling noise on GPT-medium and Claude, and loses on GPT-mini -- a capability-scaling pattern we begin to address with Adaptive RePoT, a rule-based dispatcher that routes between suffix repair and a fresh PoT retry based on verified-prefix length (preliminary). We replicate on PlanBench Blocksworld (+1.1 to +11.4pp) and on four open-weights models (+3.3 to +20.0pp on three of four). On Derail-550, our controlled recovery benchmark, every condition with access to checkpoint information clears >=30% on GPT-medium and >=70% on Gemini, vs <=3.1% for error-only feedback -- showing that checkpoint information, not the specific verified-prefix tail, is the load-bearing recovery signal.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.30052v1",
+  "absUrl": "https://arxiv.org/abs/2605.30052",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ },
+ {
+  "id": "p28",
+  "arxivId": "2605.29910",
+  "title": "Agora: Toward Autonomous Bug Detection in Production-Level Consensus Protocols with LLM Agents",
+  "authors": [
+   "Xiang Liu",
+   "Sa Song",
+   "Zhaowei Zhang",
+   "Huiying Lan",
+   "Jason Zeng",
+   "Ming Wu",
+   "Michael Heinrich",
+   "Yong Sun",
+   "Ceyao Zhang"
+  ],
+  "year": 2026,
+  "published": "2026-05-28",
+  "venue": null,
+  "doi": null,
+  "primaryCategory": "cs.SE",
+  "categories": [
+   "cs.SE",
+   "cs.AI"
+  ],
+  "abstract": "Consensus protocols form the backbone of distributed systems and blockchains, where implementation bugs can cause data corruption and financial losses. While LLM-based approaches show promise in code analysis, they struggle with deep protocol-level logic bugs involving complex state-dependent behaviors across multiple execution stages. We present Agora, a domain-aware multi-agent framework that integrates hypothesis-driven testing with LLM capabilities for systematic protocol verification. Agora employs specialized agents that collaboratively explore protocol state spaces, synthesize attack scenarios using domain-specific constraints, and validate findings through iterative refinement. This explicit role separation enables reasoning about global protocol invariants beyond single-function code analysis. We evaluate Agora on four consensus implementations (Raft, EPaxos, HotStuff, BullShark) using four state-of-the-art LLMs. Agora discovers 15 previously unknown protocol-level logic bugs that violate safety properties, while existing LLM-based agents fail to detect any such protocol-level logic bugs. Our results demonstrate that domain-aware multi-agent collaboration is essential for detecting deep logic bugs in complex protocols.",
+  "pdfUrl": "https://arxiv.org/pdf/2605.29910v1",
+  "absUrl": "https://arxiv.org/abs/2605.29910",
+  "source": "arXiv corpus (May 2026, local)",
+  "citedBy": null
+ }
+]
