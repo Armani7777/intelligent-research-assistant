@@ -68,6 +68,7 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | 2026-12-13 | Phase 1 | Prototype complete; approved by owner (decision card). |
 | 2026-12-13 | Phase 2 | Foundation complete; owner approved and asked to continue ("do everything necessary", 00:22 local). |
 | 2026-12-13 | Phase 3 | Metadata + search complete, checks pass (see Phase 3 handoff). Continuing to Phase 4. |
+| 2026-12-14 | Phase 4 — **MVP-A gate** | Library, notes, import/export complete; find → save → organise → export persists after reload (e2e). **Stopped for owner approval.** |
 
 ---
 
@@ -179,3 +180,49 @@ Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter
 - Crossref DOI enrichment and the arXiv API adapter are not built yet (plan: after validation; not needed for MVP-A).
 - Search runs are recorded but there is no UI for search history yet.
 - `p95 ≤ 2 s on 10k corpus with 5 users` not benchmarked formally; single-user timings above.
+
+
+---
+
+# Phase 4 handoff — Library, notes, BibTeX/RIS (MVP-A gate)
+
+**Goal:** find → save → organise → export, persisted after reload, with no prototype data on these screens.
+
+**Implemented**
+- Backend `apps/library`: library items (status to read / reading / read), nested collections (cycle check, delete keeps papers), case-insensitive tags, project ↔ paper links, notes (≤20,000 chars, plain text), import batches; summary endpoint; `library_item_id` on search and paper details. Exact schemas in `docs/API.md` (Phase 4 section).
+- Import in two steps: preview (statuses new / already in library / duplicate in file / error) → commit with optional target collection and project. Parsing BibTeX (bibtexparser 2.1, MIT, LaTeX accents decoded), RIS (rispy 0.10, MIT), CSV. Matching by exact DOI / arXiv id, then normalised title + year; no fuzzy merge.
+- Unmatched imported entries become **private papers** visible only to that workspace and never touch shared metadata (D-029).
+- Export BibTeX / RIS / CSV for the whole library, a collection, a tag, a project or selected items; our own writer with escaping, unique citation keys, CSV formula-injection protection (D-030).
+- Frontend: Save / "In library" on Discover rows, preview drawer and Paper details (saves into the selected project context); bulk save; real Library page (collection tree, tags, search, status filter, sort, pagination, bulk status/collection/project/tag/remove/export/delete with confirmation, side panel with status, tags, collections, projects, notes); import drawer with preview; Notes page; project Sources and Notes tabs; Overview library counts and reading queue from the API. Opening an active project makes it the working context.
+- Still prototypes (labelled): Reader (Phase 5), Documents (Phase 7), fixture paper pages `/app/papers/p01…`.
+
+**Commands run and actual results** (2026-12-13/14, cloud container, PostgreSQL 16.15, Python 3.13.18, Node 22)
+| Command | Result |
+|---|---|
+| `pytest` (backend) | **101 passed, 1 skipped** (live OpenAlex test, needs `IRA_LIVE=1`). New: 48 library tests — idempotent save, bulk actions, collection cycle/delete, notes, BibTeX/RIS/CSV parsing, export escaping, **BibTeX and RIS round-trip**, CSV injection, import preview/commit/re-import duplicates, **23-case isolation matrix (another user's item, collection, tag, note, import, project → 404, including ids hidden in bodies and filters)**, private imported paper invisible to others |
+| `ruff check`, `ruff format --check`, `makemigrations --check` | pass, pass, no changes |
+| `spectacular --validate --fail-on-warn` | pass (OpenAPI 3.1, 0 warnings) |
+| Fresh database `migrate` (`ira_fresh4`) | all migrations apply |
+| `pip-audit -r requirements.txt` / `npm audit --omit=dev` | 0 known vulnerabilities / 0 vulnerabilities |
+| `vue-tsc -b`, `eslint`, `vitest`, `vite build` | pass, pass, 5/5, pass |
+| Playwright e2e against real Django + Postgres | **14 passed** (10 screenshot jobs skipped without `SHOTS`). New: **find → save into project → bulk save → collection → bulk status → tag + note → reload (state and open item restored from URL) → tag filter → BibTeX download (3 entries, arXiv fields) → project Sources (3) → Notes page → Overview count**; BibTeX import preview (1 new, 1 duplicate in file, 1 error) → commit → re-import shows "Already in library"; another user opening an item URL sees an empty library; **axe 0 serious/critical** on the populated library with panel and on the import preview, plus all core routes in light and dark |
+| `SHOTS=1 SHOTS_DIR=phase4` | 60 screenshots in `docs/screenshots/phase4/{light,dark}/{1440,1024,390}/` |
+
+**Not verified:** Docker Compose (no Docker daemon in the container); GitHub Actions CI has not run on GitHub yet.
+
+**Known limits / next improvements**
+- Imported entries are not yet resolved through OpenAlex (free singleton lookups); unmatched entries stay private records (D-029).
+- Library search is a substring filter on title, author and venue, not full-text over abstracts.
+- No undo for bulk delete (a confirmation dialog is shown). No drag and drop between collections.
+- Notes are plain text (rendered as text, never HTML); rich text arrives with the editor in Phase 7.
+
+## MVP-A gate report
+| Gate criterion (ROADMAP) | Evidence |
+|---|---|
+| Real search without LLM, no invented results | Phase 3: OpenAlex live + 20,000-paper local corpus, provider errors visible |
+| find → save → organise → export persists after reload | e2e `library.spec.ts` first test, run 3 times in a row green |
+| Private data isolated between users | backend isolation matrices (projects, papers, library) + 2 cross-user e2e tests |
+| Import with duplicate detection | backend + e2e import tests |
+| No prototype data on MVP-A screens | Overview, Projects, Discover, Paper details (real ids), Library, Notes all read the API; remaining prototypes carry the Prototype badge |
+
+**Owner inputs still open:** B3 machine specs / Docker (to verify Compose), B4 optional OpenAlex key, B5 optional Crossref email, B6 LLM provider for Phase 6.
