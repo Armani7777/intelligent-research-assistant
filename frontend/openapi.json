@@ -33,6 +33,323 @@
                 }
             }
         },
+        "/api/v1/assistant/consent": {
+            "post": {
+                "operationId": "assistant_consent_create",
+                "tags": [
+                    "assistant"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConsentWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssistantStatus"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "assistant_consent_destroy",
+                "tags": [
+                    "assistant"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssistantStatus"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/assistant/conversations": {
+            "get": {
+                "operationId": "assistant_conversations_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "project",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "tags": [
+                    "assistant"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Conversation"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "assistant_conversations_create",
+                "tags": [
+                    "assistant"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConversationWriteRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Conversation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/assistant/conversations/{id}": {
+            "get": {
+                "operationId": "assistant_conversations_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assistant"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Conversation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "assistant_conversations_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assistant"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedConversationWriteRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Conversation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "assistant_conversations_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assistant"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/assistant/conversations/{id}/messages": {
+            "get": {
+                "operationId": "assistant_conversations_messages_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assistant"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AssistantMessage"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "assistant_conversations_messages_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assistant"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AskRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssistantMessage"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/assistant/status": {
             "get": {
                 "operationId": "assistant_status_retrieve",
@@ -3456,6 +3773,218 @@
                     "version"
                 ]
             },
+            "AskRequest": {
+                "type": "object",
+                "properties": {
+                    "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                    },
+                    "item_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 50
+                    }
+                },
+                "required": [
+                    "question"
+                ]
+            },
+            "AssistantBudget": {
+                "type": "object",
+                "properties": {
+                    "month": {
+                        "type": "string"
+                    },
+                    "cap_usd": {
+                        "type": "number",
+                        "format": "double",
+                        "exclusiveMaximum": 100000000,
+                        "exclusiveMinimum": -100000000
+                    },
+                    "spent_usd": {
+                        "type": "number",
+                        "format": "double",
+                        "exclusiveMaximum": 1000000,
+                        "exclusiveMinimum": -1000000
+                    },
+                    "reserved_usd": {
+                        "type": "number",
+                        "format": "double",
+                        "exclusiveMaximum": 1000000,
+                        "exclusiveMinimum": -1000000
+                    }
+                },
+                "required": [
+                    "cap_usd",
+                    "month",
+                    "reserved_usd",
+                    "spent_usd"
+                ]
+            },
+            "AssistantMessage": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "question": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "scope": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Scope"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/AssistantMessageStatusEnum"
+                    },
+                    "answer": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Sentence"
+                        },
+                        "readOnly": true
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AssistantSource"
+                        },
+                        "readOnly": true
+                    },
+                    "provider": {
+                        "type": "string",
+                        "maxLength": 32
+                    },
+                    "model": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "prompt_version": {
+                        "type": "string",
+                        "maxLength": 32
+                    },
+                    "input_tokens": {
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": 0
+                    },
+                    "output_tokens": {
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": 0
+                    },
+                    "cost_usd": {
+                        "type": "number",
+                        "format": "double",
+                        "exclusiveMaximum": 10000,
+                        "exclusiveMinimum": -10000
+                    },
+                    "error": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "answer",
+                    "cost_usd",
+                    "created_at",
+                    "error",
+                    "id",
+                    "model",
+                    "question",
+                    "scope",
+                    "sources"
+                ]
+            },
+            "AssistantMessageStatusEnum": {
+                "enum": [
+                    "pending",
+                    "answered",
+                    "insufficient_evidence",
+                    "refused",
+                    "error"
+                ],
+                "type": "string",
+                "description": "* `pending` - Pending\n* `answered` - Answered\n* `insufficient_evidence` - Insufficient\n* `refused` - Refused\n* `error` - Error"
+            },
+            "AssistantSource": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "library_item_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "paper_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "paper_title": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/PassageSourceEnum"
+                    },
+                    "file_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "page": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "chunk_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "chunk_id",
+                    "file_id",
+                    "key",
+                    "kind",
+                    "library_item_id",
+                    "page",
+                    "paper_id",
+                    "paper_title",
+                    "text"
+                ]
+            },
             "AssistantStatus": {
                 "type": "object",
                 "properties": {
@@ -3463,15 +3992,34 @@
                         "type": "boolean"
                     },
                     "provider": {
-                        "type": "string"
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
+                    "model": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     },
                     "message": {
+                        "type": "string"
+                    },
+                    "consent": {
+                        "$ref": "#/components/schemas/ConsentState"
+                    },
+                    "budget": {
+                        "$ref": "#/components/schemas/AssistantBudget"
+                    },
+                    "disclosure": {
                         "type": "string"
                     }
                 },
                 "required": [
+                    "budget",
                     "configured",
+                    "consent",
+                    "disclosure",
                     "message",
+                    "model",
                     "provider"
                 ]
             },
@@ -3928,6 +4476,99 @@
                 "required": [
                     "name"
                 ]
+            },
+            "ConsentState": {
+                "type": "object",
+                "properties": {
+                    "accepted": {
+                        "type": "boolean"
+                    },
+                    "accepted_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "accepted",
+                    "accepted_at"
+                ]
+            },
+            "ConsentWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "accept": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "accept"
+                ]
+            },
+            "Conversation": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "project": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/ProjectRef"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "message_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "id",
+                    "message_count",
+                    "project",
+                    "updated_at"
+                ]
+            },
+            "ConversationWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "project_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    }
+                }
             },
             "CountResponse": {
                 "type": "object",
@@ -5676,6 +6317,23 @@
                     }
                 }
             },
+            "PatchedConversationWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "project_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    }
+                }
+            },
             "PatchedDocumentPatchRequest": {
                 "type": "object",
                 "properties": {
@@ -5956,6 +6614,14 @@
                     "provider",
                     "retrieved_at"
                 ]
+            },
+            "ProviderEnum": {
+                "enum": [
+                    "anthropic",
+                    "none"
+                ],
+                "type": "string",
+                "description": "* `anthropic` - anthropic\n* `none` - none"
             },
             "ReadingStatusEnum": {
                 "enum": [
@@ -6412,6 +7078,29 @@
                     "title"
                 ]
             },
+            "Scope": {
+                "type": "object",
+                "properties": {
+                    "project_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "item_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                },
+                "required": [
+                    "item_ids",
+                    "project_id"
+                ]
+            },
             "SearchResponse": {
                 "type": "object",
                 "properties": {
@@ -6481,6 +7170,28 @@
                 ],
                 "type": "string",
                 "description": "* `openalex` - openalex\n* `local` - local"
+            },
+            "Sentence": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "supported": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "sources",
+                    "supported",
+                    "text"
+                ]
             },
             "Snapshot": {
                 "type": "object",

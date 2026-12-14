@@ -4,7 +4,8 @@ import { signUp } from './helpers.ts'
 
 const PDFS = fileURLToPath(new URL('../../backend/tests/fixtures/pdfs/', import.meta.url))
 
-test('evidence finder returns PDF passages with page, opens the reader at that page; AI marked not configured', async ({ page }) => {
+test('assistant: consent, grounded answer citing a PDF page, reload; evidence finder still works without AI', async ({ page }) => {
+  // The Claude API here is the local test stand-in (see playwright.config.ts): no key, no spend, fixed answer text.
   await signUp(page)
   await page.goto('/app/discover?source=local&q=retrieval')
   await page.getByTestId('results-list').getByTestId('save-to-library').first().click()
@@ -13,7 +14,26 @@ test('evidence finder returns PDF passages with page, opens the reader at that p
   await expect(page.getByTestId('item-panel').getByTestId('file-status')).toHaveText('Text ready', { timeout: 20_000 })
 
   await page.goto('/app/assistant')
-  await expect(page.getByTestId('assistant-status')).toContainText('AI answers are not configured')
+  await expect(page.getByTestId('assistant-status')).toContainText('AI answers on (claude-opus-5-5)')
+  // Nothing is sent before consent; the disclosure says what goes where.
+  await expect(page.getByTestId('consent')).toContainText("sent to Anthropic's Claude API")
+  await page.getByTestId('consent-accept').click()
+  await page.getByTestId('question').fill('How are hybrid retrieval lexical scores combined?')
+  await page.getByTestId('ask-submit').click()
+  const msg = page.getByTestId('messages').getByRole('listitem').first()
+  await expect(msg).toContainText('Test provider answer')
+  await msg.getByTestId('source-chip').first().click()
+  await expect(msg.getByTestId('source-detail')).toContainText(/PDF · page [123]/)
+  await expect(msg.getByTestId('message-meta')).toContainText('claude-opus-5-5 ·')
+  await expect(page.getByTestId('budget')).toContainText('This month: $0.0')
+  await page.reload()
+  await expect(page.getByTestId('messages').getByRole('listitem')).toHaveCount(1)
+  await msg.getByTestId('source-chip').first().click()
+  await msg.getByRole('link', { name: /Open at page/ }).click()
+  await expect(page).toHaveURL(/\/app\/read\/[0-9a-f-]{36}\?page=[123]/)
+
+  // Evidence finder (no AI).
+  await page.goto('/app/assistant?tab=passages')
   await page.getByTestId('ask-input').fill('hybrid retrieval lexical scores')
   await page.getByRole('button', { name: 'Find passages' }).click()
   await expect(page).toHaveURL(/q=hybrid/)

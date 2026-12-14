@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.documents",
     "apps.reviews",
     "apps.graphs",
+    "apps.assistant",
 ]
 
 MIDDLEWARE = [
@@ -114,6 +115,8 @@ SPECTACULAR_SETTINGS = {
         "ReviewColumnKindEnum": "apps.reviews.models.Column.Kind",
         "GraphEdgeKindEnum": ["cites"],
         "SnapshotKindEnum": "apps.documents.models.Snapshot.Kind",
+        "PassageSourceEnum": ["pdf", "abstract"],
+        "AssistantMessageStatusEnum": "apps.assistant.models.AssistantMessage.Status",
     },
 }
 
@@ -164,3 +167,10 @@ IRA_ALGORITHM_DEFAULTS = {
     "retrieval": os.environ.get("IRA_RETRIEVAL_ALGORITHM", "pg-fts-passages"),
     "recommendation": os.environ.get("IRA_RECOMMENDATION_ALGORITHM", "lexical-seed"),
 }
+
+# Grounded assistant (B6). Off unless IRA_AI_PROVIDER=anthropic and ANTHROPIC_API_KEY is set in the environment.
+IRA_AI_PROVIDER = os.environ.get("IRA_AI_PROVIDER", "").strip().lower()
+IRA_AI_MODEL = os.environ.get("IRA_AI_MODEL", "claude-opus-5-5")
+IRA_AI_EFFORT = os.environ.get("IRA_AI_EFFORT", "low")
+IRA_AI_MAX_OUTPUT_TOKENS = int(os.environ.get("IRA_AI_MAX_OUTPUT_TOKENS", "6000"))
+IRA_AI_MONTHLY_CAP_USD = os.environ.get("IRA_AI_MONTHLY_CAP_USD", "5")

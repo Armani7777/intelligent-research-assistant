@@ -93,15 +93,3 @@ class RecommendationsView(APIView):
                 "scope": "local-corpus",
             }
         )
-
-
-class AssistantStatusView(APIView):
-    @extend_schema(responses={200: s.AssistantStatusSerializer})
-    def get(self, request):
-        return Response(
-            {
-                "configured": False,
-                "provider": "none",
-                "message": "No AI provider is configured. Evidence search works; generated answers are off.",
-            }
-        )

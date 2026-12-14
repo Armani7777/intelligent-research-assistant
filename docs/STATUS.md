@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 8 — Literature review and exploration (no AI): complete** |
-| Gate | **Phase 8 gate: STOP for owner approval.** MVP is **not** complete: the required AI integration is unverified (no provider, B6) |
+| Current phase | **B6 — Grounded assistant: built, off until a key is added** |
+| Gate | **B6: STOP for owner review.** MVP is **not** complete until one live smoke test with the owner's Claude API key passes |
 | Last updated | 2026-12-14 |
 | Application code | Django API + Celery worker (`backend/`), Vue app (`frontend/`). Real: auth, projects, discover, library, notes, import/export, PDF reader, evidence finder, recommendations, documents with citations, review matrix, citation map. Still labelled prototypes: paper detail fixture pages |
-| Repository | `Armani7777/intelligent-research-assistant` — **public** on GitHub (checked 2026-12-14; D-035). One branch per phase, each built on the previous; latest `phase-8-review` |
+| Repository | `Armani7777/intelligent-research-assistant` — **public** on GitHub (checked 2026-12-14; D-035). One branch per phase, each built on the previous; latest `phase-b6-assistant` |
 
 ## 1. What exists (inspected 2026-12-13)
 
@@ -74,6 +74,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | 2026-12-14 | Phase 7 — **MVP-B gate** (no AI) | Documents with autosave, conflict handling, versions, citations from the library, APA/IEEE via citeproc-py + official CSL, metadata corrections, Markdown/HTML export. Full flow project → discover → library → read → note → cite → document → export passes e2e. **Stopped for owner approval; MVP not marked complete (AI unverified).** |
 | 2026-12-14 | Phase 7 accepted | Owner decision card: "Accept, Phase 8 without AI". |
 | 2026-12-14 | Phase 8 (no AI) | Review matrix with screening reasons, typed columns, PDF evidence, CSV export; citation map from OpenAlex edges with filters, list view and saved maps. **Stopped for owner approval.** |
+| 2026-12-14 | Phase 8 accepted; B6 decided | Owner: AI via a provider for one month now and before the defence, minimal spend, pay later; build now without a key. |
+| 2026-12-14 | B6 (built, AI off) | Grounded assistant with consent, $5 monthly cap, validated citations; fake-provider tests pass. **Live smoke test pending the owner's key.** |
 
 ---
 
@@ -377,3 +379,36 @@ Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter
 | Required AI live integration | **Unverified** → **MVP not complete** |
 
 **Owner inputs still open:** **B6** LLM provider + monthly cap + consent (needed to finish the MVP), B4 OpenAlex key (optional), B5 Crossref email (optional).
+
+---
+
+# B6 handoff — Grounded assistant (built; AI off until the owner adds a key)
+
+**Owner decision (2026-12-14):** use an AI provider for one month now and again before the thesis defence, only for demonstrations, at minimal cost; build it now, pay later. Provider: Claude API (D-039).
+
+**Implemented**
+- `apps/assistant`: consent, conversations, questions with stored sources, answer sentences, model, prompt version, tokens, cost and request id. Endpoints exactly as in `docs/API.md` (B6).
+- **Off by default.** Without `IRA_AI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY` the status says so and asking returns `409 assistant_not_configured`; nothing is called. The key lives only in the server environment and never appears in the API.
+- **Consent** per workspace before any text is sent, with a disclosure (what is sent, to whom, retention per Anthropic's terms); revocable.
+- **Spend cap:** `IRA_AI_MONTHLY_CAP_USD` (default $5) for the installation. Before each call the worst case (estimated input + full output cap) is reserved under a database lock; over the cap → `429 budget_exhausted` with the numbers. Actual cost replaces the reservation; billed-but-unusable responses (cut off, malformed) are still counted.
+- **Grounding:** up to 8 passages from the chosen scope (selected papers, the conversation's project, or the whole library; never wider). Passages go in escaped `<source>` tags with an instruction to ignore instructions inside them. JSON-schema output; every cited id is checked against the passages sent; unknown ids are dropped and the sentence is marked "No source". No passages → "not enough evidence" without calling the provider (cost $0). Refusals and provider errors are shown as such.
+- **UI:** Assistant page has two tabs. *Ask*: consent card, conversations (scope chosen when created, named after the first question), answers with source chips that open the passage and "Open at page N" in the reader, cost per answer, monthly spend. *Find passages*: the Phase 6 evidence finder, unchanged, works without AI and is the default tab while AI is off.
+- `.env.example` documents the settings.
+
+**How to switch on (owner, when needed)**
+1. Create an account at platform.claude.com (separate from a claude.ai subscription), add prepaid credit, and set a spend limit there too.
+2. Create an API key. Put it only in the server `.env`: `IRA_AI_PROVIDER=anthropic` and `ANTHROPIC_API_KEY=…`. Optional: `IRA_AI_MODEL` (default `claude-opus-5-5`; `claude-sonnet-5-5` or `claude-haiku-5-5` are cheaper), `IRA_AI_MONTHLY_CAP_USD`.
+3. Restart the backend (`docker compose … up -d`). Then one question in the app is the live smoke test; after it passes, the MVP gate can be closed.
+To switch off again, empty `IRA_AI_PROVIDER` and restart. Estimated cost per question (8 passages, short answer): about $0.05 on Opus 5.5, $0.02–0.03 on Sonnet 5.5, $0.001 on Haiku 5.5 (prices as of 2026-11; check before buying).
+
+**Commands run and actual results** (2026-12-14)
+| Command | Result |
+|---|---|
+| `pytest` | **190 passed, 1 skipped** (live OpenAlex). New 12 assistant tests, all with a fake provider: off by default and no call; key missing / unknown price → not configured, key never in the API; consent required and revocable; answer with source validation (unknown id dropped, sentence flagged) and exact cost; sources escaped so a passage cannot close its tag; no passages → no call; model says insufficient; scope never wider than asked, outside-project paper refused, cross-user 404; monthly cap blocks before the call; provider error, billed cut-off and refusal are visible and release the reservation; conversation CRUD isolation; the real Anthropic adapter's request shape (model, effort, JSON schema, fallbacks, no sampling params) against a stand-in client |
+| `ruff`, `ruff format --check`, `makemigrations --check`, `spectacular --validate --fail-on-warn` | pass |
+| `pip-audit -r requirements.txt` | 0 vulnerabilities (new: anthropic 2.20.0) |
+| `vue-tsc`, `eslint`, `vitest` | pass, pass, 15/15 |
+| Playwright | **23 passed** (full run). The assistant e2e runs the real SDK adapter over HTTP against a local stand-in for the Messages API (no key, no spend, fixed text "Test provider answer…"): consent → question → cited PDF passage → reload → open at page; evidence finder still works |
+| `SHOTS=1 SHOTS_DIR=phase-b6` | 8 screenshots (consent, answer; 1440/390; light/dark). They show the test stand-in's fixed answer and the e2e cap of $1000, not real output |
+
+**Known limits:** **live integration unverified** (no key yet) → MVP not complete; no streaming or cancel (each answer arrives in one piece; response time not measured without a key); no follow-up context (each question is answered on its own, history is shown but not sent); selecting individual papers is in the API but not yet in the UI; PDF and abstract passages are ranked by full-text search, not embeddings, so a question phrased very differently from the paper can miss evidence; the answer quality has not been evaluated.

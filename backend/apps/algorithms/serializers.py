@@ -69,9 +69,3 @@ class RecommendationResponseSerializer(serializers.Serializer):
     run_id = serializers.IntegerField()
     seeds = serializers.IntegerField()
     scope = serializers.CharField()
-
-
-class AssistantStatusSerializer(serializers.Serializer):
-    configured = serializers.BooleanField()
-    provider = serializers.CharField()
-    message = serializers.CharField()

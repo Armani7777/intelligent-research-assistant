@@ -4,10 +4,14 @@
   A seed lookup answers only for the recorded DPR paper (its ACL DOI, its arXiv DOI or its OpenAlex id) and returns
   the recorded work unchanged; any other seed gets no results, as OpenAlex does for an unknown paper. The fake never
   rewrites a record to match the request, so it cannot merge DPR's identifiers into another paper.
-- Every other request (keyword search) gets 503, so the Discover outage path stays covered.
+- Every other GET (keyword search) gets 503, so the Discover outage path stays covered.
+- `POST /v1/messages` is a stand-in for the Claude Messages API, so e2e runs the real SDK adapter over HTTP with no
+  key and no spend. It does not read or summarise anything: it returns one fixed sentence that cites the first PDF
+  source sent (else the first source), marked as coming from the test provider, and fixed token counts.
 """
 
 import json
+import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -35,6 +39,33 @@ class Handler(BaseHTTPRequestHandler):
         else:
             data = {"meta": {"count": 0, "cost_usd": 0.0001}, "results": []}
         return self._send(200, data)
+
+    def do_POST(self):  # noqa: N802
+        url = urlparse(self.path)
+        n = int(self.headers.get("Content-Length") or 0)
+        req = json.loads(self.rfile.read(n) or b"{}")
+        if url.path != "/v1/messages":
+            return self._send(404, {"type": "error", "error": {"type": "not_found_error", "message": "fake"}})
+        user = req["messages"][0]["content"]
+        keys = re.findall(r'<source id="(S\d+)" kind="pdf"', user) or re.findall(r'<source id="(S\d+)"', user)
+        cites = keys[:1]
+        answer = {
+            "insufficient_evidence": not cites,
+            "sentences": [{"text": "Test provider answer: see the first retrieved passage.", "sources": cites}],
+        }
+        return self._send(
+            200,
+            {
+                "id": "msg_fake",
+                "type": "message",
+                "role": "assistant",
+                "model": req["model"],
+                "content": [{"type": "text", "text": json.dumps(answer)}],
+                "stop_reason": "end_turn",
+                "stop_sequence": None,
+                "usage": {"input_tokens": 1200, "output_tokens": 150},
+            },
+        )
 
     def _send(self, status, body):
         raw = json.dumps(body).encode()

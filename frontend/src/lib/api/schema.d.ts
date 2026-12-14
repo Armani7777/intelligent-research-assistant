@@ -20,6 +20,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assistant/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assistant_consent_create"];
+        delete: operations["assistant_consent_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assistant_conversations_list"];
+        put?: never;
+        post: operations["assistant_conversations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/conversations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assistant_conversations_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["assistant_conversations_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["assistant_conversations_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/assistant/conversations/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assistant_conversations_messages_list"];
+        put?: never;
+        post: operations["assistant_conversations_messages_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/assistant/status": {
         parameters: {
             query?: never;
@@ -968,10 +1032,69 @@ export interface components {
             id: string;
             version: number;
         };
+        AskRequest: {
+            question: string;
+            item_ids?: string[];
+        };
+        AssistantBudget: {
+            month: string;
+            /** Format: double */
+            cap_usd: number;
+            /** Format: double */
+            spent_usd: number;
+            /** Format: double */
+            reserved_usd: number;
+        };
+        AssistantMessage: {
+            /** Format: uuid */
+            readonly id: string;
+            question: string;
+            readonly scope: components["schemas"]["Scope"];
+            status?: components["schemas"]["AssistantMessageStatusEnum"];
+            readonly answer: components["schemas"]["Sentence"][];
+            readonly sources: components["schemas"]["AssistantSource"][];
+            provider?: string;
+            readonly model: string | null;
+            prompt_version?: string;
+            input_tokens?: number;
+            output_tokens?: number;
+            /** Format: double */
+            cost_usd: number;
+            readonly error: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `pending` - Pending
+         *     * `answered` - Answered
+         *     * `insufficient_evidence` - Insufficient
+         *     * `refused` - Refused
+         *     * `error` - Error
+         * @enum {string}
+         */
+        AssistantMessageStatusEnum: "pending" | "answered" | "insufficient_evidence" | "refused" | "error";
+        AssistantSource: {
+            key: string;
+            /** Format: uuid */
+            library_item_id: string;
+            /** Format: uuid */
+            paper_id: string;
+            paper_title: string;
+            kind: components["schemas"]["PassageSourceEnum"];
+            /** Format: uuid */
+            file_id: string | null;
+            page: number | null;
+            chunk_id: number | null;
+            text: string;
+        };
         AssistantStatus: {
             configured: boolean;
-            provider: string;
+            provider: components["schemas"]["ProviderEnum"];
+            model: string | null;
             message: string;
+            consent: components["schemas"]["ConsentState"];
+            budget: components["schemas"]["AssistantBudget"];
+            disclosure: string;
         };
         Author: {
             name: string;
@@ -1100,6 +1223,30 @@ export interface components {
             kind: components["schemas"]["ReviewColumnKindEnum"];
             choices?: string[];
             position?: number;
+        };
+        ConsentState: {
+            accepted: boolean;
+            /** Format: date-time */
+            accepted_at: string | null;
+        };
+        ConsentWriteRequest: {
+            accept: boolean;
+        };
+        Conversation: {
+            /** Format: uuid */
+            readonly id: string;
+            title?: string;
+            readonly project: components["schemas"]["ProjectRef"] | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+            readonly message_count: number;
+        };
+        ConversationWriteRequest: {
+            title?: string;
+            /** Format: uuid */
+            project_id?: string | null;
         };
         CountResponse: {
             affected: number;
@@ -1551,6 +1698,11 @@ export interface components {
             choices?: string[];
             position?: number;
         };
+        PatchedConversationWriteRequest: {
+            title?: string;
+            /** Format: uuid */
+            project_id?: string | null;
+        };
         PatchedDocumentPatchRequest: {
             base_revision?: number;
             title?: string;
@@ -1630,6 +1782,12 @@ export interface components {
             retrieved_at: string;
             licence: string;
         };
+        /**
+         * @description * `anthropic` - anthropic
+         *     * `none` - none
+         * @enum {string}
+         */
+        ProviderEnum: "anthropic" | "none";
         /**
          * @description * `to_read` - To Read
          *     * `reading` - Reading
@@ -1762,6 +1920,11 @@ export interface components {
             /** Format: date-time */
             created_at: string;
         };
+        Scope: {
+            /** Format: uuid */
+            project_id: string | null;
+            item_ids: string[];
+        };
         SearchResponse: {
             results: components["schemas"]["PaperSummary"][];
             page: number;
@@ -1782,6 +1945,11 @@ export interface components {
          * @enum {string}
          */
         SearchResponseSourceEnum: "openalex" | "local";
+        Sentence: {
+            text: string;
+            sources: string[];
+            supported: boolean;
+        };
         Snapshot: {
             /** Format: uuid */
             id: string;
@@ -1885,6 +2053,204 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Algorithm"][];
+                };
+            };
+        };
+    };
+    assistant_consent_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsentWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantStatus"];
+                };
+            };
+        };
+    };
+    assistant_consent_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantStatus"];
+                };
+            };
+        };
+    };
+    assistant_conversations_list: {
+        parameters: {
+            query?: {
+                project?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"][];
+                };
+            };
+        };
+    };
+    assistant_conversations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ConversationWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+        };
+    };
+    assistant_conversations_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+        };
+    };
+    assistant_conversations_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    assistant_conversations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedConversationWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+        };
+    };
+    assistant_conversations_messages_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantMessage"][];
+                };
+            };
+        };
+    };
+    assistant_conversations_messages_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantMessage"];
                 };
             };
         };

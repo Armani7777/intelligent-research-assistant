@@ -43,10 +43,6 @@ def test_registry_lists_algorithms_with_defaults(ac, db):
     }
 
 
-def test_assistant_is_honestly_not_configured(ac, db):
-    assert ac.get(f"{API}/assistant/status").json()["configured"] is False
-
-
 # ---- passage retrieval -------------------------------------------------------------------------
 
 

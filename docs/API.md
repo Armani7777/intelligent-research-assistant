@@ -329,3 +329,31 @@ Edges include every citation among the returned nodes that OpenAlex reports (not
 - `POST /api/v1/projects/{id}/graphs` `{title, seed_item_id, direction, limit, node_ids: [paper uuid] (the filtered view, ≤ 101)}` → `201 SavedGraph`.
 - `GET /api/v1/graphs?project=` → `SavedGraph[]`; `GET|DELETE /api/v1/graphs/{id}`.
 - `SavedGraph {id, project:{id,title}, title, seed_item_id|null, direction, limit, nodes: [GraphNode], edges: [GraphEdge], created_at}` — a snapshot: nodes and edges as they were when saved, read back from stored papers and edges (no provider call).
+
+---
+
+## B6 exact schemas: grounded assistant (written before implementation, 2026-12-14)
+
+Provider: Claude API (Anthropic), **off unless configured**. Configured means `IRA_AI_PROVIDER=anthropic` **and** `ANTHROPIC_API_KEY` is set in the server environment (never in the database, logs, API or UI). Model `IRA_AI_MODEL` (default `claude-opus-5-5`), effort `IRA_AI_EFFORT` (default `low`), output cap `IRA_AI_MAX_OUTPUT_TOKENS` (default 6000), monthly cap `IRA_AI_MONTHLY_CAP_USD` (default 5). Prices per model are in code; an unknown model without `IRA_AI_PRICE_INPUT`/`IRA_AI_PRICE_OUTPUT` counts as not configured, so the cap can never be skipped.
+
+### Objects
+- **Status** `{configured, provider: "anthropic"|"none", model|null, message, consent: {accepted, accepted_at|null}, budget: {month: "YYYY-MM", cap_usd, spent_usd, reserved_usd}, disclosure}`. `disclosure` states what is sent (question + retrieved passages from the chosen scope), to whom, and that retention is governed by the provider's terms.
+- **Conversation** `{id, title, project: {id, title}|null, created_at, updated_at, message_count}`.
+- **Message** `{id, question, scope: {project_id|null, item_ids: uuid[]}, status, answer: Sentence[], sources: Source[], provider, model|null, prompt_version, input_tokens, output_tokens, cost_usd, error|null, created_at}`.
+  - `status`: `answered` | `insufficient_evidence` | `refused` | `error`.
+  - **Sentence** `{text, sources: ["S1", …], supported: bool}`; `supported=false` when the model cited no valid source for it (shown with a warning, never as fact).
+  - **Source** `{key: "S1", library_item_id, paper_id, paper_title, kind: "pdf"|"abstract", file_id|null, page|null, chunk_id|null, text}`. Every cited key is checked against the sources actually sent; unknown keys are dropped.
+
+### Endpoints
+- `GET /api/v1/assistant/status` → `200 Status`.
+- `POST /api/v1/assistant/consent {accept: true}` → `200 Status`; `DELETE /api/v1/assistant/consent` → `200 Status` (revoked; no further sends).
+- `GET /api/v1/assistant/conversations?project=` → `200 Conversation[]` (newest first); `POST {title?, project_id?}` → `201`.
+- `GET|PATCH {title}|DELETE /api/v1/assistant/conversations/{id}` → `200|200|204`. Foreign ids → 404.
+- `GET /api/v1/assistant/conversations/{id}/messages` → `200 Message[]` (oldest first).
+- `POST /api/v1/assistant/conversations/{id}/messages {question (1–2000 chars), item_ids?: uuid[] (≤ 50)}` → `201 Message`.
+  - Scope = `item_ids` if given (each must be the caller's item, and in the conversation's project if it has one), else the conversation's project, else the whole library. Never wider than that.
+  - The first question names an untitled conversation (first 80 characters).
+  - Checks in order: not configured → `409 assistant_not_configured`; no consent → `403 consent_required`; reservation (estimated input + full output cap at the model's price) would pass the monthly cap → `429 budget_exhausted`.
+  - Retrieval: the registered passage retriever, top 8 passages in scope. No passages → `insufficient_evidence`, **no provider call, cost 0**.
+  - Provider failure (timeout, 5xx, auth) → `201` with `status: "error"` and a readable `error`; the reservation is released.
+- Retrieved text is sent as quoted data inside `<source>` tags with an instruction to ignore any instructions inside it.
