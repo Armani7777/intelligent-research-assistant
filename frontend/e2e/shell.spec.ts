@@ -6,8 +6,8 @@ test.beforeEach(async ({ page }) => {
   await signUp(page)
 })
 
-const core = ['/app/overview', '/app/discover', '/app/library', '/app/notes', '/app/assistant', '/app/read/p01', '/app/documents/d1', '/app/papers/p01', '/app/projects', '/app/settings']
-const prototypeRoutes = ['/app/documents/d1', '/app/papers/p01']
+const core = ['/app/overview', '/app/discover', '/app/library', '/app/notes', '/app/assistant', '/app/read/p01', '/app/documents', '/app/papers/p01', '/app/projects', '/app/settings']
+const prototypeRoutes = ['/app/papers/p01']
 
 test('deep links work after reload; prototype screens stay labelled', async ({ page }) => {
   for (const path of prototypeRoutes) {

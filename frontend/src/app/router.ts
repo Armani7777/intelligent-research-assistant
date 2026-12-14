@@ -10,6 +10,7 @@ export const appRoutes: RouteRecordRaw[] = [
   { path: 'papers/:id', name: 'paper', component: () => import('@/features/papers/PaperDetailPage.vue') },
   { path: 'library', name: 'library', component: () => import('@/features/library/LibraryPage.vue') },
   { path: 'read/:assetId', name: 'read', component: () => import('@/features/reader/ReaderPage.vue') },
+  { path: 'documents', name: 'documents', component: () => import('@/features/documents/DocumentsPage.vue') },
   { path: 'documents/:id', name: 'document', component: () => import('@/features/documents/DocumentPage.vue') },
   { path: 'assistant', name: 'assistant', component: () => import('@/features/assistant/AssistantPage.vue') },
   { path: 'notes', name: 'notes', component: () => import('@/features/notes/NotesPage.vue') },

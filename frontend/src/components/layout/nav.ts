@@ -9,7 +9,7 @@ export const navItems: NavItem[] = [
   { key: 'library', to: '/app/library', icon: Library, match: '/app/library' },
   { key: 'notes', to: '/app/notes', icon: NotebookPen, match: '/app/notes' },
   { key: 'assistant', to: '/app/assistant', icon: MessageSquareQuote, match: '/app/assistant' },
-  { key: 'documents', to: '/app/documents/d1', icon: FileText, match: '/app/documents' },
+  { key: 'documents', to: '/app/documents', icon: FileText, match: '/app/documents' },
 ]
 export const futureItems: NavItem[] = [
   { key: 'explore', to: '/app/explore', icon: Network, future: true, match: '/app/explore' },

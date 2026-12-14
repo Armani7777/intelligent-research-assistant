@@ -12,6 +12,7 @@ import ErrorState from '@/components/ui/ErrorState.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import ProjectForm from './ProjectForm.vue'
 import ProjectSources from './ProjectSources.vue'
+import DocumentList from '@/features/documents/DocumentList.vue'
 import ProjectNotes from './ProjectNotes.vue'
 import Recommendations from '@/features/recommendations/Recommendations.vue'
 import { ApiError, type Project } from '@/lib/api/client'
@@ -48,7 +49,6 @@ async function archive() { project.value = await archiveProject(project.value!.i
 async function restore() { project.value = await restoreProject(project.value!.id); await store.refresh() }
 async function onSaved(p: Project) { project.value = p; await store.refresh() }
 const tabCls = '-mb-px border-b-2 border-transparent pb-2 text-sm font-medium text-muted data-[state=active]:border-primary data-[state=active]:text-primary'
-const later = { documents: 'Phase 7 (writing)' } as const
 </script>
 <template>
   <div class="mx-auto flex max-w-5xl flex-col gap-4 p-4 md:p-6">
@@ -79,9 +79,7 @@ const later = { documents: 'Phase 7 (writing)' } as const
         <TabsContent value="sources" class="pt-4"><ProjectSources :project-id="project.id" /></TabsContent>
         <TabsContent value="related" class="pt-4"><Recommendations :project-id="project.id" /></TabsContent>
         <TabsContent value="notes" class="pt-4"><ProjectNotes :project-id="project.id" /></TabsContent>
-        <TabsContent v-for="(when, tb) in later" :key="tb" :value="tb" class="pt-4">
-          <EmptyState :title="$t('projects.comingIn', { when })" />
-        </TabsContent>
+        <TabsContent value="documents" class="pt-4"><DocumentList :project-id="project.id" :archived="project.status === 'archived'" /></TabsContent>
       </TabsRoot>
       <ProjectForm v-model:open="editOpen" :project="project" @saved="onSaved" />
       <ConfirmDialog v-model:open="confirmOpen" :title="$t('projects.archiveTitle')" :body="$t('projects.archiveBody')" :confirm-label="$t('projects.archive')" @confirm="archive" />

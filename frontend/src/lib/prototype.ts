@@ -30,8 +30,6 @@ export interface LibraryItem { paperId: string; status: ReadingStatus; collectio
 export interface Collection { id: string; name: string; parentId: string | null }
 export interface Project { id: string; title: string; question: string; status: 'active' | 'archived'; updatedAt: string; paperIds: string[] }
 export interface Note { id: string; projectId: string | null; paperId: string | null; body: string; updatedAt: string }
-export interface DocumentSummary { id: string; projectId: string; title: string; updatedAt: string; words: number }
-
 export const papers: Paper[] = papersJson as Paper[]
 export const paperById = (id: string): Paper | undefined => papers.find((p) => p.id === id)
 
@@ -62,11 +60,6 @@ export const notes: Note[] = [
   { id: 'n1', projectId: 'pr1', paperId: 'p01', body: 'Plan-guided retrieval: compare their fusion step with our RRF channel.', updatedAt: '2026-12-13' },
   { id: 'n2', projectId: 'pr1', paperId: 'p03', body: 'Sparse coding replaces k-means for multi-vector retrieval — check latency table.', updatedAt: '2026-12-12' },
   { id: 'n3', projectId: 'pr2', paperId: null, body: 'Collect benchmarks that use real repositories, not synthetic tasks.', updatedAt: '2026-12-10' },
-]
-
-export const documents: DocumentSummary[] = [
-  { id: 'd1', projectId: 'pr1', title: 'Paper 2 — Related work draft', updatedAt: '2026-12-13', words: 1840 },
-  { id: 'd2', projectId: 'pr2', title: 'Literature notes: agent benchmarks', updatedAt: '2026-12-09', words: 620 },
 ]
 
 /** Which metadata fields are missing, for honest "Unknown" rendering. */

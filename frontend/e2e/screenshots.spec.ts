@@ -16,7 +16,7 @@ const screens = [
   ['overview', '/app/overview'], ['projects', '/app/projects'],
   ['discover', '/app/discover?q=citation%20recommendation%20graph'],
   ['discover-local', '/app/discover?source=local&q=retrieval&view=table'],
-  ['library', '/app/library'], ['reader', '/app/read/p01'], ['document', '/app/documents/d1'],
+  ['library', '/app/library'], ['reader', '/app/read/p01'], ['documents', '/app/documents'],
   ['explore-future', '/app/explore?future'], ['review-future', '/app/reviews/r1?future'],
 ] as const
 const widths = [1440, 1024, 768, 390]
