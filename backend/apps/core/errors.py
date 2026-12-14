@@ -32,8 +32,13 @@ def exception_handler(exc, context):
     if isinstance(exc, exceptions.ValidationError):
         fields = _flatten(exc.detail)
         code = getattr(exc, "envelope_code", "validation_error")
-        message = "Some fields are invalid." if code == "validation_error" else fields.get("non_field_errors", [""])[0]
-        response.data = envelope(code, message, fields if code == "validation_error" else {})
+        if code == "validation_error":
+            message = "Some fields are invalid."
+        else:
+            # A specific code carries one human message: take it from whichever field raised it.
+            first = fields.get("non_field_errors") or next((v for v in fields.values() if v), [""])
+            message = first[0]
+        response.data = envelope(code, message, fields)
     else:
         code = getattr(exc, "default_code", "error")
         response.data = envelope(code, str(getattr(exc, "detail", "Error")))

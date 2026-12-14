@@ -107,7 +107,11 @@ def test_private_and_unresolvable_seeds_never_call_provider(ac, transport):
     ac.post(f"{API}/library/imports/{imp['id']}/commit", {}, format="json")
     private = ac.get(f"{API}/library/items", {"q": "private draft"}).json()["results"][0]
     r = build(ac, private)
-    assert r.status_code == 400 and r.json()["error"]["code"] == "seed_not_resolvable"
+    err = r.json()["error"]
+    assert r.status_code == 400 and err["code"] == "seed_not_resolvable"
+    # The specific code still carries a readable message for the UI (regression: it used to be empty).
+    assert err["message"].startswith("Imported private records are never sent to OpenAlex")
+    assert err["fields"]["seed_item_id"] == [err["message"]]
     assert transport.filters == []
 
 
@@ -141,3 +145,18 @@ def test_save_and_reload_snapshot_isolated(ac, bc, seed, transport):
     assert bc.get(f"{API}/graphs").json() == []
     assert build(bc, seed).status_code == 404  # Alice's item id
     assert ac.delete(f"{API}/graphs/{saved['id']}").status_code == 204
+
+
+def test_seed_is_always_the_picked_paper_even_if_its_openalex_id_belongs_to_another_record(ac, transport):
+    # Another local record already carries the OpenAlex id that the DOI lookup returns.
+    make_paper(title="Some other record", doi=None)
+    from apps.papers.models import PaperIdentifier
+
+    other = PaperIdentifier.objects.get(paper__title="Some other record", scheme="openalex")
+    other.value = "W3015883388"
+    other.save()
+    picked = save(ac, make_paper(title="My copy of DPR", doi=DPR_DOI)).json()
+    g = build(ac, picked).json()
+    seed_node = next(n for n in g["nodes"] if n["relation"] == "seed")
+    assert seed_node["title"] == "My copy of DPR" and seed_node["library_item_id"] == picked["id"]
+    assert all(n["title"] != "Some other record" for n in g["nodes"])

@@ -9,11 +9,11 @@ export const navItems: NavItem[] = [
   { key: 'library', to: '/app/library', icon: Library, match: '/app/library' },
   { key: 'notes', to: '/app/notes', icon: NotebookPen, match: '/app/notes' },
   { key: 'assistant', to: '/app/assistant', icon: MessageSquareQuote, match: '/app/assistant' },
+  { key: 'explore', to: '/app/explore', icon: Network, match: '/app/explore' },
+  { key: 'reviews', to: '/app/reviews', icon: Table2, match: '/app/reviews' },
   { key: 'documents', to: '/app/documents', icon: FileText, match: '/app/documents' },
 ]
 export const futureItems: NavItem[] = [
-  { key: 'explore', to: '/app/explore', icon: Network, future: true, match: '/app/explore' },
-  { key: 'reviews', to: '/app/reviews/r1', icon: Table2, future: true, match: '/app/reviews' },
 ]
 export const settingsItem: NavItem = { key: 'settings', to: '/app/settings', icon: Settings, match: '/app/settings' }
 export const readerIcon = BookOpen

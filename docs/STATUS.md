@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 7 — Writing workspace (no AI): complete** |
-| Gate | **MVP-B gate: STOP for owner approval.** MVP is **not** complete: the required AI integration is unverified (no provider, B6) |
+| Current phase | **Phase 8 — Literature review and exploration (no AI): complete** |
+| Gate | **Phase 8 gate: STOP for owner approval.** MVP is **not** complete: the required AI integration is unverified (no provider, B6) |
 | Last updated | 2026-12-14 |
-| Application code | Django API + Celery worker (`backend/`), Vue app (`frontend/`). Real: auth, projects, discover, library, notes, import/export, PDF reader, evidence finder, recommendations, documents with citations. Still labelled prototypes: paper detail fixture pages, Explore/Review mockups |
-| Repository | `Armani7777/intelligent-research-assistant` — **public** on GitHub (checked 2026-12-14; D-035). One branch per phase, each built on the previous; latest `phase-7-writing` |
+| Application code | Django API + Celery worker (`backend/`), Vue app (`frontend/`). Real: auth, projects, discover, library, notes, import/export, PDF reader, evidence finder, recommendations, documents with citations, review matrix, citation map. Still labelled prototypes: paper detail fixture pages |
+| Repository | `Armani7777/intelligent-research-assistant` — **public** on GitHub (checked 2026-12-14; D-035). One branch per phase, each built on the previous; latest `phase-8-review` |
 
 ## 1. What exists (inspected 2026-12-13)
 
@@ -72,6 +72,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | 2026-12-14 | Phase 5 | PDF reading complete: real PDF read/annotate/reopen, failed and text-less parses visible, cross-user access denied (e2e with a real Celery worker). Approved by owner (decision card: Phase 6 without AI for now). |
 | 2026-12-14 | Phase 6 (no AI provider) | Algorithm registry + run log, passage retrieval with page provenance, seed recommendations with swap test; assistant honestly "not configured". Approved by owner (decision card: Phase 7 without AI). |
 | 2026-12-14 | Phase 7 — **MVP-B gate** (no AI) | Documents with autosave, conflict handling, versions, citations from the library, APA/IEEE via citeproc-py + official CSL, metadata corrections, Markdown/HTML export. Full flow project → discover → library → read → note → cite → document → export passes e2e. **Stopped for owner approval; MVP not marked complete (AI unverified).** |
+| 2026-12-14 | Phase 7 accepted | Owner decision card: "Accept, Phase 8 without AI". |
+| 2026-12-14 | Phase 8 (no AI) | Review matrix with screening reasons, typed columns, PDF evidence, CSV export; citation map from OpenAlex edges with filters, list view and saved maps. **Stopped for owner approval.** |
 
 ---
 
@@ -329,6 +331,49 @@ Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter
 | APA/IEEE with vetted CSL tooling | **Pass** (citeproc-py + official styles; licences recorded) |
 | Sanitised export | **Pass** (XSS payload test on HTML; Markdown escaping) |
 | AI rewrite/outline suggestions | **Not built** (owner decision; requires grounded assistant) |
+| Required AI live integration | **Unverified** → **MVP not complete** |
+
+**Owner inputs still open:** **B6** LLM provider + monthly cap + consent (needed to finish the MVP), B4 OpenAlex key (optional), B5 Crossref email (optional).
+
+---
+
+# Phase 8 handoff — Literature review and exploration (without AI)
+
+**Owner decision:** "Accept, Phase 8 without AI". Nothing here calls an AI model. Each part below is gated on its own; the MVP stays **not complete** (B6).
+
+**Implemented**
+- **Review matrix** (`apps/reviews`, `/app/reviews`, project **Reviews** tab): a review has a question, criteria and its own list of exclusion reasons. Add papers from the project or the library. Screen each paper as To screen / Included / Maybe / Excluded; **excluding needs a reason**. Counts and "excluded because" totals at the top; filter by decision or title; note per paper.
+  - Typed columns: text, number (comma or dot), choice. A column's type cannot change once it has values (`column_in_use`); a reason in use cannot be removed (`reason_in_use`).
+  - **Evidence:** a cell can hold a quote and page from that paper's own parsed PDF, found with the Phase 6 passage search. The page must exist and the file must belong to that item.
+  - CSV export: bibliographic fields, decision, reason, note, then each column and its evidence (`p. N: "quote"`). Formula-injection-safe.
+- **Citation map** (`apps/graphs`, `/app/explore`): pick a seed paper from your library, direction (references, citing papers, both) and 10–50 papers per side (most cited). Three OpenAlex calls, metered against the daily budget and cached 24 h; edges stored only as OpenAlex reports them (D-036). Deterministic radial layout: references left, citing papers right, size by citation count, filled = in your library. Filters (relation, years, min. citations, only in library), keyboard-reachable nodes, details panel with "Save to library", list view, provenance line ("Showing 10 of 44 references"), save and reopen maps without a provider call. Private imported papers are refused before any call.
+- Explore and Review prototype mockups removed; both are in the main navigation.
+- **Fixed during Phase 8:** (1) the map always centres on the picked paper, even if OpenAlex's id is already attached to another local record; (2) errors with a specific code had an empty message (D-038), which hid e.g. "OpenAlex does not know this paper"; (3) the map was `role="img"`, which hid its node buttons from screen readers (axe `nested-interactive`), now `role="group"`.
+- Test fixtures: `openalex_graph_dpr.json` (real OpenAlex response for DPR, recorded 2026-12-14, CC0, trimmed), `corpus_graph_seed.jsonl` (the DPR record for e2e), `fake_openalex.py` (local stand-in; answers only for DPR, never rewrites records; keyword search 503).
+- Dev dependency: pytest 8.4.2 → **9.0.3** (PYSEC-2026-1845).
+
+**Commands run and actual results** (2026-12-14)
+| Command | Result |
+|---|---|
+| `pytest` | **179 passed, 1 skipped** (live OpenAlex). New 14: reviews (CRUD and isolation, exclusion needs a reason, columns and `column_in_use`, number/choice validation, evidence must be the item's own ready PDF and a real page, empty cell deletes, CSV with formula escaping); graphs (real recorded edges + provenance, cache and no duplicate edges, direction, a private seed never calls the provider and returns a readable message, budget → 429, saved snapshot isolated per user, seed is always the picked paper) |
+| `ruff`, `ruff format --check`, `makemigrations --check`, `spectacular --validate --fail-on-warn` | pass |
+| `pip-audit` | 0 vulnerabilities (after the pytest upgrade) |
+| `npm audit --omit=dev` / full | 0 / 5 moderate in dev-only tooling (unchanged from Phase 7) |
+| `vue-tsc`, `eslint`, `vitest`, `vite build` | pass, pass, **15/15** (new 2: graph filters, deterministic layout), pass |
+| Playwright (real Django + Postgres + Celery worker + local fake OpenAlex) | **23 passed** (full run, clean database). New: **review** — create from project, exclude with reason, include, choice + number columns ("high" rejected, "0,79" → 0.79), evidence from the PDF, reload persists, CSV lines checked, filter, axe 0; **citation map** — unknown paper shows "OpenAlex does not know this paper", DPR map with 20 papers, filters, details → save to library, list view 11 rows, save map, reload, reopen, axe 0 |
+| `SHOTS=1 SHOTS_DIR=phase8` | 30 screenshots in `docs/screenshots/phase8/` (1440/1024/390, light/dark): review matrix, add column, explore empty, citation map, list |
+
+**Known limits:** no automatic extraction or AI screening (needs B6); no topic modelling or corpus analytics (deferred: there is not enough data in a personal library to make topic clusters meaningful, and the master plan requires validation first); no literature monitoring or planner (they need opt-in, quotas and scheduled jobs: not built); citation maps cover one seed and its direct neighbours only, capped at 50 per side and the most-cited first, so recent papers with few citations can be missing; map quality depends on OpenAlex reference lists (gaps in OpenAlex show as missing edges); no PRISMA diagram export (counts are there); the screenshots and e2e use one recorded OpenAlex neighbourhood (DPR), live OpenAlex is checked only by the skipped live test.
+
+# Phase 8 gate report
+
+| Gate item | Status |
+|---|---|
+| Review matrix: screening with reasons, typed extraction, evidence linked to a PDF page, CSV export | **Pass** (backend tests + e2e with reload) |
+| Citation map from real provider edges, with provenance and saved maps | **Pass** (recorded real OpenAlex data; live call path covered by the skipped live test) |
+| Corpus analytics / topic modelling | **Not built** (insufficient data; not validated) |
+| Monitoring / planner | **Not built** |
+| Automatic extraction, AI screening | **Not built** (needs B6) |
 | Required AI live integration | **Unverified** → **MVP not complete** |
 
 **Owner inputs still open:** **B6** LLM provider + monthly cap + consent (needed to finish the MVP), B4 OpenAlex key (optional), B5 Crossref email (optional).

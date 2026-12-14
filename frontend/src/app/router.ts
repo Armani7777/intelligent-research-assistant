@@ -15,8 +15,9 @@ export const appRoutes: RouteRecordRaw[] = [
   { path: 'assistant', name: 'assistant', component: () => import('@/features/assistant/AssistantPage.vue') },
   { path: 'notes', name: 'notes', component: () => import('@/features/notes/NotesPage.vue') },
   { path: 'settings', name: 'settings', component: () => import('@/features/settings/SettingsPage.vue') },
-  { path: 'explore', name: 'explore', meta: { future: true }, component: () => import('@/features/future/ExploreMockup.vue') },
-  { path: 'reviews/:id', name: 'review', meta: { future: true }, component: () => import('@/features/future/ReviewMockup.vue') },
+  { path: 'explore', name: 'explore', component: () => import('@/features/explore/ExplorePage.vue') },
+  { path: 'reviews', name: 'reviews', component: () => import('@/features/reviews/ReviewsPage.vue') },
+  { path: 'reviews/:id', name: 'review', component: () => import('@/features/reviews/ReviewPage.vue') },
 ]
 
 export const router = createRouter({

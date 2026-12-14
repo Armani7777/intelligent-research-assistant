@@ -60,3 +60,12 @@ citeproc-js is CPAL/AGPL and was rejected (D-008). citeproc-py 0.13.1 (BSD-2-Cla
 
 ## D-035 — The GitHub repository is public (observed 2026-12-14)
 D-016 recorded a private repository. On 2026-12-14 the GitHub API reports `visibility: public` (the owner created it). Nothing secret is committed (`.env` is git-ignored; checked), but code and planning docs are readable by anyone. Owner to confirm whether that is intended.
+
+## D-036 — Citation map edges come only from OpenAlex reference lists (2026-12-14)
+A map is built from three OpenAlex list calls around one seed: the seed lookup (DOI first, then OpenAlex id), `cited_by:W` (what the seed cites) and `cites:W` (who cites it), each capped at 10–50 most-cited works. Edges are stored only when OpenAlex reports them (`referenced_works`), with provider and retrieval time; no similarity or inferred edges are drawn. Imported private records are never sent to OpenAlex. The seed node is always the paper the user picked, even if the provider's id is already attached to another local record (dedupe conflict). Saved maps are a snapshot of paper ids; reopening one makes no provider call. In e2e/CI a local fake serves a real recorded OpenAlex response for one paper (DPR, CC0) and returns "unknown" for every other paper; it never rewrites records.
+
+## D-037 — Review extraction is manual; screening reasons are required (2026-12-14)
+The review matrix has no automatic extraction (that needs the AI provider, B6). Users fill typed cells (text, number, choice) and can attach evidence: a quote and page from the paper's own parsed PDF, found with the Phase 6 passage search. Excluding a paper requires a reason from the review's list, so the screening record can be reported (PRISMA-style counts). CSV export is formula-injection-safe, like the library CSV.
+
+## D-038 — Specific error codes keep their message and fields (2026-12-14)
+Found in Phase 8: errors raised with a specific code (e.g. `seed_not_resolvable`, `column_in_use`, `project_archived`) reached the client with an empty `message` and no `fields`, because the handler only read `non_field_errors`. The handler now takes the message from the field that raised it and keeps `fields`. Generic `validation_error` is unchanged. Covered by a regression test.

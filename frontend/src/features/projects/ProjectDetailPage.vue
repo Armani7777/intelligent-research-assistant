@@ -13,6 +13,7 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import ProjectForm from './ProjectForm.vue'
 import ProjectSources from './ProjectSources.vue'
 import DocumentList from '@/features/documents/DocumentList.vue'
+import ReviewList from '@/features/reviews/ReviewList.vue'
 import ProjectNotes from './ProjectNotes.vue'
 import Recommendations from '@/features/recommendations/Recommendations.vue'
 import { ApiError, type Project } from '@/lib/api/client'
@@ -66,7 +67,7 @@ const tabCls = '-mb-px border-b-2 border-transparent pb-2 text-sm font-medium te
       </PageHeader>
       <TabsRoot :model-value="tab" @update:model-value="(v) => setTab(String(v))">
         <TabsList class="flex gap-4 border-b border-border">
-          <TabsTrigger v-for="tb in ['overview', 'sources', 'related', 'notes', 'documents']" :key="tb" :value="tb" :class="tabCls">{{ $t(`projects.tabs.${tb}`) }}</TabsTrigger>
+          <TabsTrigger v-for="tb in ['overview', 'sources', 'related', 'notes', 'reviews', 'documents']" :key="tb" :value="tb" :class="tabCls">{{ $t(`projects.tabs.${tb}`) }}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview" class="pt-4">
           <dl class="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
@@ -79,6 +80,7 @@ const tabCls = '-mb-px border-b-2 border-transparent pb-2 text-sm font-medium te
         <TabsContent value="sources" class="pt-4"><ProjectSources :project-id="project.id" /></TabsContent>
         <TabsContent value="related" class="pt-4"><Recommendations :project-id="project.id" /></TabsContent>
         <TabsContent value="notes" class="pt-4"><ProjectNotes :project-id="project.id" /></TabsContent>
+        <TabsContent value="reviews" class="pt-4"><ReviewList :project-id="project.id" :archived="project.status === 'archived'" /></TabsContent>
         <TabsContent value="documents" class="pt-4"><DocumentList :project-id="project.id" :archived="project.status === 'archived'" /></TabsContent>
       </TabsRoot>
       <ProjectForm v-model:open="editOpen" :project="project" @saved="onSaved" />

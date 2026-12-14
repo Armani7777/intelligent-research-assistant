@@ -65,7 +65,9 @@ def build(ws: Workspace, item: LibraryItem, direction: str, limit: int, client: 
         groups.append(("citation", pl["results"], at))
         totals["citations"] = (pl.get("meta") or {}).get("count")
 
-    by_w: dict[str, tuple] = {}  # openalex id -> (paper, relation, work)
+    # The seed is always the paper the user picked, even if the provider's id is already
+    # attached to another local record (a dedupe conflict): the map must centre on their choice.
+    by_w: dict[str, tuple] = {wid: (item.paper, "seed", seed_w)}  # openalex id -> (paper, relation, work)
     for relation, works, at in groups:
         for w in works:
             dto = to_dto(w, at)
@@ -76,7 +78,7 @@ def build(ws: Workspace, item: LibraryItem, direction: str, limit: int, client: 
                 continue
             paper, _ = upsert_paper(dto)
             by_w[oid] = (paper, relation, w)
-    seed_paper = by_w[wid][0] if wid in by_w else item.paper
+    seed_paper = item.paper
 
     pairs = set()
     for oid, (paper, relation, w) in by_w.items():
