@@ -51,3 +51,12 @@ Both MIT. Writing BibTeX/RIS ourselves keeps escaping and key generation under t
 
 ## D-032 — Phase 6 without an AI provider; embeddings deferred (2026-12-14)
 Owner chose "Phase 6 without AI for now". Built: algorithm registry + run log, lexical passage retrieval over the owner's PDFs/abstracts with provenance, seed-based lexical recommendations, and an honest "not configured" assistant status. Local embeddings + pgvector are **deferred**: the local PostgreSQL has no `vector` extension and a CPU embedding model (bge-small) needs torch (~1 GB+) and a benchmark on the owner's machine (B3). The registry makes adding `embedding-seed` later a new registered implementation, not an API change. Retrieval quality is **not measured** yet (no labelled set); nothing in the UI claims a quality score.
+
+## D-033 — Citing a library item links it to the document's project (2026-12-14)
+Document/source linkage is implicit: when a saved document cites an item that is not yet in the document's project, the item is added to that project. Removing the citation does not unlink it (the user may still need the source). Reversible from the project's Sources tab.
+
+## D-034 — Citations: citeproc-py + official CSL styles, rendered on the server (2026-12-14)
+citeproc-js is CPAL/AGPL and was rejected (D-008). citeproc-py 0.13.1 (BSD-2-Clause-Views) renders the unmodified `apa.csl` and `ieee.csl` from citation-style-language/styles (CC BY-SA 3.0, attribution in `apps/documents/csl/README.md`). The editor stores only item ids and locators; the visible labels and the reference list always come from one server endpoint, so export and screen cannot disagree. Bibliography HTML is limited by `nh3` to `i, b, span, sup, sub`. Document content is ProseMirror JSON validated against an allow-list (TipTap 3.35.2, MIT), never stored HTML.
+
+## D-035 — The GitHub repository is public (observed 2026-12-14)
+D-016 recorded a private repository. On 2026-12-14 the GitHub API reports `visibility: public` (the owner created it). Nothing secret is committed (`.env` is git-ignored; checked), but code and planning docs are readable by anyone. Owner to confirm whether that is intended.

@@ -16,3 +16,4 @@
 .doc-prose p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--text-muted); float: left; height: 0; pointer-events: none; }
 .doc-prose [data-citation] { color: var(--primary); }
 .csl-entry { padding-left: 2em; text-indent: -2em; }
+.ProseMirror.doc-prose:focus, .ProseMirror.doc-prose:focus-visible { outline: none; }

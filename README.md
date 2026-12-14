@@ -9,7 +9,7 @@ research question → discovery → library → reading → synthesis → writin
 
 ```bash
 cp .env.example .env            # set DJANGO_SECRET_KEY and POSTGRES_PASSWORD
-docker compose -f infra/compose.yaml --env-file .env up --build -d   # Postgres + API on :8000
+docker compose -f infra/compose.yaml --env-file .env up --build -d   # Postgres, Redis, API on :8000, worker (set IRA_DB_PORT if 5432 is taken)
 cd frontend && npm ci && npm run dev                                 # app on http://localhost:5173
 ```
 

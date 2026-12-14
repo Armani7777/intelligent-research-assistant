@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Current phase | **Phase 3 — Scientific metadata and search: complete** (owner asked to continue overnight; Phase 4 next) |
-| Gate | Phase 4 → MVP-A gate: **STOP for owner approval** there |
-| Last updated | 2026-12-13 |
-| Application code | Django API (`backend/`) with auth + projects; Vue app (`frontend/`): auth and projects are real, Discover/Library/Reader/Documents still labelled prototypes |
-| Repository | `Armani7777/intelligent-research-assistant` (private); Phase 1 on `phase-1-prototype`, Phase 2 on `phase-2-foundation`, Phase 3 on `phase-3-search` (each branch builds on the previous) |
+| Current phase | **Phase 7 — Writing workspace (no AI): complete** |
+| Gate | **MVP-B gate: STOP for owner approval.** MVP is **not** complete: the required AI integration is unverified (no provider, B6) |
+| Last updated | 2026-12-14 |
+| Application code | Django API + Celery worker (`backend/`), Vue app (`frontend/`). Real: auth, projects, discover, library, notes, import/export, PDF reader, evidence finder, recommendations, documents with citations. Still labelled prototypes: paper detail fixture pages, Explore/Review mockups |
+| Repository | `Armani7777/intelligent-research-assistant` — **public** on GitHub (checked 2026-12-14; D-035). One branch per phase, each built on the previous; latest `phase-7-writing` |
 
 ## 1. What exists (inspected 2026-12-13)
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | CPU / RAM / disk | 4 vCPU, 15 GB RAM, no swap, 61 GB free | **Unknown** — device was not reachable during the audit |
 | Python / Node | 3.13.18 / 22.23.5 | Unknown |
-| Docker | CLI 29.9 present, **no daemon** (Compose cannot run here) | Unknown |
+| Docker | CLI 29.9 present, **no daemon** (Compose cannot run here) | **Windows PC DESKTOP-7838HMA**: Docker 29.9.2 + Compose v5.6.1, Node 20.19.0, git 2.42.0. **Compose stack verified running there 2026-12-14** (phase-6 branch; port 5432 was taken by a local PostgreSQL → `IRA_DB_PORT`) |
 | PostgreSQL / Redis | PostgreSQL 16.15 binaries, `redis-server` present | Unknown |
 | Browser for screenshots | `google-chrome` present (Playwright can use it) | — |
 | Network | Allow-list proxy: PyPI, npm, GitHub, OpenAlex*, Crossref, arXiv, Semantic Scholar reachable; Docker Hub web API blocked | — |
@@ -70,7 +70,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | 2026-12-13 | Phase 3 | Metadata + search complete, checks pass (see Phase 3 handoff). Continuing to Phase 4. |
 | 2026-12-14 | Phase 4 — **MVP-A gate** | Library, notes, import/export complete; find → save → organise → export persists after reload (e2e). Approved by owner (decision card). |
 | 2026-12-14 | Phase 5 | PDF reading complete: real PDF read/annotate/reopen, failed and text-less parses visible, cross-user access denied (e2e with a real Celery worker). Approved by owner (decision card: Phase 6 without AI for now). |
-| 2026-12-14 | Phase 6 (no AI provider) | Algorithm registry + run log, passage retrieval with page provenance, seed recommendations with swap test; assistant honestly "not configured". **Stopped for owner approval.** |
+| 2026-12-14 | Phase 6 (no AI provider) | Algorithm registry + run log, passage retrieval with page provenance, seed recommendations with swap test; assistant honestly "not configured". Approved by owner (decision card: Phase 7 without AI). |
+| 2026-12-14 | Phase 7 — **MVP-B gate** (no AI) | Documents with autosave, conflict handling, versions, citations from the library, APA/IEEE via citeproc-py + official CSL, metadata corrections, Markdown/HTML export. Full flow project → discover → library → read → note → cite → document → export passes e2e. **Stopped for owner approval; MVP not marked complete (AI unverified).** |
 
 ---
 
@@ -285,3 +286,49 @@ Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter
 **Not measured:** retrieval/recommendation quality (no labelled evaluation set yet; no score is shown as "accuracy"). **Not verified:** Docker Compose, GitHub CI, any LLM provider.
 
 **Next (needs owner input):** B6 — provider (e.g. Claude API), monthly cap and consent to send passages, to build grounded answers with citation validation on top of this retrieval; or continue to Phase 7 (writing workspace) without AI.
+
+
+---
+
+# Phase 7 handoff — Writing workspace (MVP-B gate, without AI)
+
+**Owner decision:** Phase 7 without AI suggestions. The editor has no AI controls. The master-plan rule applies: **the MVP is not marked complete**, because the required AI live integration (B6) is unverified.
+
+**Implemented**
+- `apps/documents`: `Document` (project-scoped, ProseMirror JSON, `revision`, style, word/citation counts), `Snapshot` (manual / auto / before_restore / conflict), `DocumentCitation` (derived index of cited items; keeps deleted sources as missing), `CitationMetadata` (per-workspace corrections). Endpoints exactly as in `docs/API.md` (Phase 7).
+- **Content safety:** content is stored as JSON, never HTML. Every save is validated against a fixed node/mark allow-list (links only http/https/mailto, heading 1–3, 2 MB, depth 40, ≤ 2,000 citations, unique citation ids, items must be the workspace's own). Export builds HTML from escaped text, then `nh3` allow-list, plus a CSP meta; Markdown escapes all special characters.
+- **Autosave and conflicts:** every save is a compare-and-set on `revision` (row lock). A stale save gets `409 revision_conflict` and writes nothing. The editor shows the conflict and offers *Load their version* or *Keep my version*; keeping mine first stores their version as a `conflict` snapshot, so nothing is lost. Offline/5xx → "Offline, will retry" with backoff, edits kept; a rejected save stops autosave with the reason and a Retry button. Autosnapshot at most every 10 minutes (50 kept); manual versions with labels; restore snapshots the current text first.
+- **Citations:** inline atomic TipTap node holding only `{id, items: [{item_id, locator}]}`; ids made unique again after copy-paste. Picker searches the project or the whole library, several sources per citation, page locator. Labels and the reference list come from the server: **citeproc-py 0.13.1** (BSD) with the official, unmodified `apa.csl` (APA 7th) and `ieee.csl` (CC BY-SA 3.0, attribution in `backend/apps/documents/csl/README.md`). Deleted sources stay in the text as red "missing source" citations and are listed; they never vanish silently. Citing an item links it to the document's project (D-033).
+- **Metadata correction:** "Fix citation details" edits type, title, authors (Family, Given), year, journal, volume, issue, pages, publisher, DOI, URL for your library only; the shared paper record is unchanged; "Reset to paper record".
+- **Export:** Markdown and standalone HTML (`?style=` APA or IEEE), title as the only level-1 heading.
+- **UI:** `/app/documents` (all documents), project **Documents** tab (replaces "Arrives in Phase 7"), editor with outline, toolbar (text style, bold/italic/strike, lists, quote, link, undo/redo), save status, style switch, versions drawer with preview, sources panel (drawer below 1280 px), Ctrl+S, Ctrl+Alt+C. The old static Documents prototype is removed.
+- Infra: `IRA_DB_PORT` in `.env` for hosts where 5432 is taken (found on the owner's PC).
+
+**Commands run and actual results** (2026-12-14)
+| Command | Result |
+|---|---|
+| `pytest` | **165 passed, 1 skipped** (live OpenAlex). New 25: content allow-list (6 rejections + attr stripping + duplicate ids + depth), escaping in HTML/Markdown, CRUD, **cross-workspace 404 on every document/snapshot/bibliography/export/metadata URL**, cannot cite another workspace's item, archived project, compare-and-set + 409 writes nothing, keep-mine stores theirs, auto-snapshot cadence, manual snapshot + restore + 409, invalid content rejected, linkage to project, **APA and IEEE in-text + reference text**, deleted source → missing (autosave still works), metadata correction private per workspace + validation, export Markdown/HTML (XSS payload neutralised), delete cascades |
+| `ruff`, `makemigrations --check`, `spectacular --validate --fail-on-warn`, fresh-DB `migrate` | pass |
+| `pip-audit` | 0 vulnerabilities (new: citeproc-py 0.13.1, nh3 0.3.8) |
+| `npm audit --omit=dev` / full | 0 / **5 moderate in dev-only tooling** (`@vue/test-utils` → js-beautify → editorconfig/glob → minimatch; new advisories). Not shipped to the browser; the only fix is a breaking downgrade, left for review |
+| `vue-tsc`, `eslint`, `vitest`, `vite build` | pass, pass, **13/13** (new 6: autosave debounce, conflict + keep mine, discard theirs, offline retry, validation stop + retry, edits during a save), pass |
+| Playwright (real Django + Postgres + Celery worker) | **21 passed** (full run). New: **MVP-B flow** — project → discover (local) → save 2 papers → attach PDF → worker "Text ready" → reader 3 pages → project note → new document → heading + text → one citation with 2 sources and page 4 → APA label + 2 references → IEEE switch → reload persists → Markdown export has text, citation and references → save version → edit → restore → axe 0 violations; **two tabs**: conflict banner → keep mine → other tab sees it, theirs kept as a version |
+| `SHOTS=1 SHOTS_DIR=phase7` | 36 screenshots in `docs/screenshots/phase7/` (1440/1024/390, light/dark): document, citation picker, IEEE references, versions, fix metadata, conflict, project documents |
+| Docker Compose on the owner's Windows PC | **Verified** (phase-6 branch): db, redis, backend, worker healthy; app at http://localhost:5173 |
+
+**Known limits:** no DOCX/LaTeX export (Phase 9); no tables, images or footnotes in the editor; citeproc-py does not support every CSL feature (e.g. some disambiguation edge cases) — APA/IEEE output was checked on test records, not against a style manual; author names from providers are split heuristically (last word = family name, lowercase particles kept) and can be fixed per item; no real-time co-editing (conflicts are resolved, not merged); editor chunk is 439 kB (139 kB gzip), lazy-loaded.
+
+---
+
+# MVP-B gate report
+
+| Gate item | Status |
+|---|---|
+| project → discover → library → read → note → cite → document flow | **Pass** (one e2e test, real backend, real worker) |
+| Document reload, citation integrity, conflict handling | **Pass** (reload test, missing-source test, two-tab conflict test) |
+| APA/IEEE with vetted CSL tooling | **Pass** (citeproc-py + official styles; licences recorded) |
+| Sanitised export | **Pass** (XSS payload test on HTML; Markdown escaping) |
+| AI rewrite/outline suggestions | **Not built** (owner decision; requires grounded assistant) |
+| Required AI live integration | **Unverified** → **MVP not complete** |
+
+**Owner inputs still open:** **B6** LLM provider + monthly cap + consent (needed to finish the MVP), B4 OpenAlex key (optional), B5 Crossref email (optional).

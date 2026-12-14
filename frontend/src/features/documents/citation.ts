@@ -1,13 +1,13 @@
 import { Node, mergeAttributes } from '@tiptap/core'
 import { VueNodeViewRenderer } from '@tiptap/vue-3'
 import { Plugin, PluginKey, type Transaction } from '@tiptap/pm/state'
-import type { Ref } from 'vue'
 import type { CitationAttrs } from '@/lib/documents'
 import CitationView from './CitationView.vue'
 
 export interface CiteLabel { text: string; missing: boolean }
 export interface CitationOptions {
-  labels: Ref<Record<string, CiteLabel>>
+  /** A function, not a ref: TipTap deep-merges options, which would copy a ref and lose reactivity. */
+  label: (id: string) => CiteLabel | undefined
   onOpen: (attrs: CitationAttrs, pos: number) => void
 }
 
@@ -32,7 +32,7 @@ export const Citation = Node.create<CitationOptions>({
   draggable: false,
 
   addOptions() {
-    return { labels: undefined as unknown as Ref<Record<string, CiteLabel>>, onOpen: () => {} }
+    return { label: () => undefined, onOpen: () => {} }
   },
 
   addAttributes() {
@@ -48,7 +48,7 @@ export const Citation = Node.create<CitationOptions>({
 
   parseHTML() { return [{ tag: 'span[data-citation]' }] },
   renderHTML({ HTMLAttributes }) { return ['span', mergeAttributes(HTMLAttributes, { 'data-citation': '' }), '[citation]'] },
-  renderText({ node }) { return this.options.labels?.value[node.attrs.id]?.text ?? '[citation]' },
+  renderText({ node }) { return this.options.label(node.attrs.id)?.text ?? '[citation]' },
 
   addNodeView() { return VueNodeViewRenderer(CitationView) },
 

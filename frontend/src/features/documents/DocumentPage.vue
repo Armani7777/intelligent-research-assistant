@@ -59,9 +59,9 @@ const saver = shallowRef<Autosaver | null>(null)
 
 const editor = useEditor({
   extensions: [
-    StarterKit.configure({ heading: { levels: [1, 2, 3] }, underline: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https' } }),
+    StarterKit.configure({ heading: { levels: [1, 2, 3] }, underline: false, trailingNode: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https' } }),
     Placeholder.configure({ placeholder: () => t('documents.placeholder') }),
-    Citation.configure({ labels, onOpen: (attrs, pos) => openPicker(attrs.items, pos) }),
+    Citation.configure({ label: (id) => labels.value[id], onOpen: (attrs, pos) => openPicker(attrs.items, pos) }),
   ],
   editorProps: { attributes: { class: 'doc-prose focus:outline-none min-h-[50vh]', 'aria-label': 'Document body', role: 'textbox', 'aria-multiline': 'true' } },
   onUpdate: ({ editor: e }) => {
@@ -180,7 +180,7 @@ function onInsert(items: CitationAttrs['items']) {
   if (pos !== null) {
     const node = e.state.doc.nodeAt(pos)
     if (node?.type.name === 'citation') e.chain().focus().command(({ tr }) => { tr.setNodeMarkup(pos, undefined, { ...node.attrs, items }); return true }).run()
-  } else e.chain().focus().insertCitation(items).insertContent(' ').run()
+  } else e.chain().focus().insertCitation(items).run()
   void saver.value?.flush()
 }
 function onRemove() {
@@ -270,14 +270,14 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', beforeUnload)
       <div v-show="state === 'ready'" class="flex flex-wrap items-center gap-2 border-b border-border bg-surface px-3 py-2">
         <RouterLink :to="`/app/projects/${doc.project.id}?tab=documents`" class="hidden max-w-40 truncate text-sm text-muted hover:text-fg sm:block">{{ doc.project.title }}</RouterLink>
         <span class="hidden text-muted sm:block" aria-hidden="true">/</span>
-        <label class="min-w-0 flex-1"><span class="sr-only">{{ $t('documents.docTitle') }}</span>
+        <label class="min-w-40 flex-1 basis-48"><span class="sr-only">{{ $t('documents.docTitle') }}</span>
           <input v-model="title" maxlength="300" class="w-full truncate rounded bg-transparent px-1 py-0.5 text-sm font-semibold hover:bg-surface-muted focus:bg-surface-muted" />
         </label>
         <span class="flex items-center gap-1 text-xs" role="status" aria-live="polite" :class="{ 'text-success': saveState === 'saved', 'text-muted': saveState === 'dirty' || saveState === 'saving', 'text-warning': saveState === 'offline' || saveState === 'conflict', 'text-error': saveState === 'error' }">
           <Check v-if="saveState === 'saved'" class="size-3.5" /><Loader2 v-else-if="saveState === 'saving'" class="size-3.5 animate-spin" /><CloudOff v-else-if="saveState === 'offline'" class="size-3.5" /><AlertTriangle v-else-if="saveState === 'conflict' || saveState === 'error'" class="size-3.5" />
           {{ $t(`documents.state.${saveState}`) }}
         </span>
-        <label class="flex items-center gap-1.5 text-xs text-muted">{{ $t('documents.style') }}<Select v-model="style" :options="STYLES" class="h-8" /></label>
+        <label class="flex items-center gap-1.5 text-xs text-muted">{{ $t('documents.style') }}<Select v-model="style" :options="STYLES" class="h-8" :aria-label="$t('documents.citationStyle')" /></label>
         <Button variant="ghost" size="sm" @click="versionsOpen = true"><History />{{ $t('documents.versions') }}</Button>
         <details class="relative">
           <summary class="inline-flex h-8 cursor-pointer list-none items-center gap-2 rounded-md px-3 text-sm font-medium hover:bg-surface-muted [&::-webkit-details-marker]:hidden"><Download class="size-4" />{{ $t('common.export') }}</summary>
@@ -302,7 +302,7 @@ onBeforeUnmount(() => { window.removeEventListener('beforeunload', beforeUnload)
 
       <div v-show="state === 'ready'" class="flex items-center gap-0.5 overflow-x-auto border-b border-border bg-surface px-2 py-1" role="toolbar" :aria-label="$t('documents.formatting')">
         <Select :model-value="blockType" :options="[{ value: 'p', label: $t('documents.paragraph') }, { value: '1', label: $t('documents.heading', { n: 1 }) }, { value: '2', label: $t('documents.heading', { n: 2 }) }, { value: '3', label: $t('documents.heading', { n: 3 }) }]" class="mr-1 h-8" :aria-label="$t('documents.blockType')" @update:model-value="(v) => setBlock(String(v))" />
-        <Button v-for="tl in tools" :key="tl.key" variant="ghost" size="icon-sm" :aria-label="$t(`documents.tools.${tl.key}`)" :title="$t(`documents.tools.${tl.key}`)" :aria-pressed="tl.active" :disabled="tl.disabled" :class="tl.active ? 'bg-primary-soft text-primary' : undefined" @click="tl.run"><component :is="tl.icon" /></Button>
+        <Button v-for="tl in tools" :key="tl.key" variant="ghost" size="icon-sm" class="shrink-0" :aria-label="$t(`documents.tools.${tl.key}`)" :title="$t(`documents.tools.${tl.key}`)" :aria-pressed="tl.active" :disabled="tl.disabled" :class="tl.active ? 'bg-primary-soft text-primary' : undefined" @click="tl.run"><component :is="tl.icon" /></Button>
         <span class="mx-1 h-5 w-px bg-border" aria-hidden="true" />
         <Button variant="ghost" size="sm" :title="$t('documents.insertCitationShortcut')" @click="openPicker()"><Quote />{{ $t('documents.insertCitation') }}</Button>
       </div>

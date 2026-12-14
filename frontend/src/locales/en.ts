@@ -82,7 +82,7 @@ export default {
     page: 'Page', pageFor: 'Page for {title}', removeSource: 'Remove {title}', unknownSource: 'Library item',
     citationLabel: 'Citation {text}. Activate to edit.', citationMissing: 'Broken citation {text}: source missing', citationMissingHint: 'Source deleted from the library', citationEdit: 'Edit citation',
     bibliography: 'References', bibEmpty: 'The reference list fills in as you cite.', bibError: 'Could not format the references.', engine: '{style}, formatted by {engine} with the official CSL style.',
-    style: 'Style', versions: 'Versions', formatting: 'Formatting', blockType: 'Text style', paragraph: 'Paragraph', heading: 'Heading {n}', linkUrl: 'Link address', applyLink: 'Apply',
+    style: 'Style', citationStyle: 'Citation style', versions: 'Versions', formatting: 'Formatting', blockType: 'Text style', paragraph: 'Paragraph', heading: 'Heading {n}', linkUrl: 'Link address', applyLink: 'Apply',
     tools: { undo: 'Undo', redo: 'Redo', bold: 'Bold', italic: 'Italic', strike: 'Strikethrough', bulletList: 'Bulleted list', orderedList: 'Numbered list', blockquote: 'Quote block', link: 'Link' },
     placeholder: 'Start writing. Use headings to build the outline.',
     state: { saved: 'All changes saved', dirty: 'Unsaved changes', saving: 'Saving…', offline: 'Offline, will retry', conflict: 'Edit conflict', error: 'Not saved' },
