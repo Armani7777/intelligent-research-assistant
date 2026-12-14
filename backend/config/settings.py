@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "apps.papers",
     "apps.library",
     "apps.files",
+    "apps.algorithms",
 ]
 
 MIDDLEWARE = [
@@ -150,3 +151,9 @@ CELERY_TASK_TIME_LIMIT = 360
 # ---- Private files: never under a served directory; read only through authorised views.
 PRIVATE_MEDIA_ROOT = Path(os.environ.get("IRA_PRIVATE_MEDIA_ROOT", BASE_DIR / "var" / "files"))
 PDF_MAX_BYTES = int(os.environ.get("IRA_PDF_MAX_BYTES", str(50 * 1024 * 1024)))
+
+# ---- Algorithm layer: defaults are chosen here, never by UI code (D-032)
+IRA_ALGORITHM_DEFAULTS = {
+    "retrieval": os.environ.get("IRA_RETRIEVAL_ALGORITHM", "pg-fts-passages"),
+    "recommendation": os.environ.get("IRA_RECOMMENDATION_ALGORITHM", "lexical-seed"),
+}

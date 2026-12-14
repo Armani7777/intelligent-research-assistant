@@ -183,3 +183,26 @@ Same rules as before: session + CSRF; any id that is unknown or belongs to anoth
 - `POST /api/v1/files/{id}/highlights {page, rects, quote, color?, comment?}` → `201`. `page` must be within `page_count` when known.
 - `PATCH /api/v1/highlights/{id} {color?, comment?}` → `200`; `DELETE /api/v1/highlights/{id}` → `204`.
 - `LibraryItem` gains `files: [{id, filename, status, page_count}]`.
+
+---
+
+## Phase 6 exact schemas (algorithm layer, no AI provider) — written before implementation, 2026-12-14
+
+Every algorithm call goes through the registry and writes an `AlgorithmRun` row (capability, algorithm id, version, params, corpus snapshot, result count, latency, error). Ties are broken by `(score desc, paper/chunk id asc)`.
+
+### Algorithms
+- `GET /api/v1/algorithms` → `[{capability: "retrieval"|"recommendation", id, version, description, default: bool}]`.
+
+### Passage retrieval over the caller's own library (evidence finder)
+- `GET /api/v1/retrieval/passages?q=(1–300)&project=&item=&k=10(1–50)&algorithm=` →
+  `{results: [Passage], algorithm: {id, version}, run_id, total_candidates}`
+- `Passage = {chunk_id|null, library_item_id, paper_id, paper_title, source: "pdf"|"abstract", file_id|null, page|null, char_start|null, char_end|null, text, score}`.
+- Searches extracted PDF text (Phase 5 chunks) of the caller's files and the abstracts of the caller's library papers only. `project` / `item` narrow the scope; foreign ids → 404. Default algorithm `pg-fts-passages` v1 (PostgreSQL `websearch_to_tsquery` + `ts_rank_cd`, english); not BM25.
+
+### Recommendations (seed-based)
+- `POST /api/v1/recommendations {seed_item_ids?: uuid[1..50], project_id?, k: 20(1–50), algorithm?}` — exactly one of `seed_item_ids` / `project_id` (project → its library items are the seeds). Seeds with no title/abstract text → `400`.
+- → `200 {results: [{paper: PaperSummary, score, reasons: [string]}], algorithm: {id, version}, run_id, seeds: int, scope: "local-corpus"}`.
+- Candidates: public papers in the imported local corpus; **papers already in the caller's library are excluded**. Default `lexical-seed` v1: weighted terms from seed titles (×2) and abstracts, OR-query over the FTS index, `ts_rank`. `reasons` lists the top shared terms. Alternative `recency` v1 exists only to prove that algorithms can be swapped without API or UI changes.
+
+### Assistant
+- `GET /api/v1/assistant/status` → `{configured: false, provider: "none", message}`. No generation endpoint exists until a provider is configured with consent (Phase 6 B6).

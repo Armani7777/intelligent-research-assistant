@@ -2,6 +2,8 @@
 
 import uuid
 
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.db import models
 
 from apps.accounts.models import Workspace
@@ -46,10 +48,14 @@ class Chunk(models.Model):
     text = models.TextField()
     char_start = models.PositiveIntegerField()  # offsets within the page's extracted text
     char_end = models.PositiveIntegerField()
+    search_vector = models.GeneratedField(
+        expression=SearchVector("text", config="english"), output_field=SearchVectorField(), db_persist=True
+    )
 
     class Meta:
         ordering = ["index"]
         constraints = [models.UniqueConstraint(fields=["file", "index"], name="unique_chunk_index")]
+        indexes = [GinIndex(fields=["search_vector"])]
 
 
 class Highlight(models.Model):

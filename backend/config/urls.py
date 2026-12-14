@@ -12,4 +12,5 @@ urlpatterns = [
     path("api/v1/", include("apps.papers.urls")),
     path("api/v1/", include("apps.library.urls")),
     path("api/v1/", include("apps.files.urls")),
+    path("api/v1/", include("apps.algorithms.urls")),
 ]
