@@ -795,6 +795,142 @@
                 }
             }
         },
+        "/api/v1/graphs": {
+            "get": {
+                "operationId": "graphs_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "project",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "tags": [
+                    "graphs"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SavedGraphSummary"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/graphs/{id}": {
+            "get": {
+                "operationId": "graphs_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "graphs"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SavedGraph"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "graphs_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "graphs"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/graphs/build": {
+            "post": {
+                "operationId": "graphs_build_create",
+                "tags": [
+                    "graphs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BuildRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Graph"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/highlights/{id}": {
             "patch": {
                 "operationId": "highlights_partial_update",
@@ -2366,6 +2502,98 @@
                 }
             }
         },
+        "/api/v1/projects/{project_id}/graphs": {
+            "post": {
+                "operationId": "projects_graphs_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "project_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "projects"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SaveGraphRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SavedGraph"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/projects/{project_id}/reviews": {
+            "post": {
+                "operationId": "projects_reviews_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "project_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "projects"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReviewWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Review"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/recommendations": {
             "post": {
                 "operationId": "recommendations_create",
@@ -2472,6 +2700,589 @@
                 }
             }
         },
+        "/api/v1/review-columns/{id}": {
+            "patch": {
+                "operationId": "review_columns_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "review-columns"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedColumnWriteRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Column"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "review_columns_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "review-columns"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/review-entries/{id}": {
+            "patch": {
+                "operationId": "review_entries_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "review-entries"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedEntryPatchRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Entry"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "review_entries_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "review-entries"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/review-entries/{id}/cells/{column_id}": {
+            "put": {
+                "operationId": "review_entries_cells_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "column_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "review-entries"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CellPutRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Cell"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/reviews": {
+            "get": {
+                "operationId": "reviews_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "project",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Review"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/reviews/{id}": {
+            "get": {
+                "operationId": "reviews_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Review"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "reviews_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedReviewWriteRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Review"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "reviews_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/reviews/{id}/columns": {
+            "get": {
+                "operationId": "reviews_columns_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Column"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "reviews_columns_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ColumnWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Column"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/reviews/{id}/entries": {
+            "get": {
+                "operationId": "reviews_entries_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "decision",
+                        "schema": {
+                            "enum": [
+                                "pending",
+                                "included",
+                                "excluded",
+                                "maybe"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `pending` - Pending\n* `included` - Included\n* `excluded` - Excluded\n* `maybe` - Maybe"
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 200
+                        }
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Entry"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "reviews_entries_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddEntriesRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AddEntriesResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/reviews/{id}/export": {
+            "get": {
+                "operationId": "reviews_export_retrieve",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "format",
+                        "schema": {
+                            "enum": [
+                                "csv"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `csv` - csv",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reviews"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "text/csv"
+                    }
+                }
+            }
+        },
         "/api/v1/snapshots/{id}": {
             "get": {
                 "operationId": "snapshots_retrieve",
@@ -2570,6 +3381,38 @@
                 ],
                 "type": "string",
                 "description": "* `set_status` - set_status\n* `add_tag` - add_tag\n* `remove_tag` - remove_tag\n* `add_to_collection` - add_to_collection\n* `remove_from_collection` - remove_from_collection\n* `add_to_project` - add_to_project\n* `remove_from_project` - remove_from_project\n* `delete` - delete"
+            },
+            "AddEntriesRequest": {
+                "type": "object",
+                "properties": {
+                    "item_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 500
+                    },
+                    "from_project": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            },
+            "AddEntriesResult": {
+                "type": "object",
+                "properties": {
+                    "added": {
+                        "type": "integer"
+                    },
+                    "skipped": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "added",
+                    "skipped"
+                ]
             },
             "Algorithm": {
                 "type": "object",
@@ -2742,6 +3585,32 @@
                     "spent_today_usd"
                 ]
             },
+            "BuildRequest": {
+                "type": "object",
+                "properties": {
+                    "seed_item_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "direction": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/DirectionEnum"
+                            }
+                        ],
+                        "default": "both"
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "maximum": 50,
+                        "minimum": 10,
+                        "default": 30
+                    }
+                },
+                "required": [
+                    "seed_item_id"
+                ]
+            },
             "BulkActionRequest": {
                 "type": "object",
                 "properties": {
@@ -2829,6 +3698,56 @@
                 ],
                 "type": "string",
                 "description": "* `retrieval` - retrieval\n* `recommendation` - recommendation"
+            },
+            "Cell": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    },
+                    "evidence": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Evidence"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "evidence",
+                    "updated_at",
+                    "value"
+                ]
+            },
+            "CellPutRequest": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string",
+                        "maxLength": 5000
+                    },
+                    "evidence": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EvidenceInRequest"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "value"
+                ]
             },
             "CitationMetadata": {
                 "type": "object",
@@ -2945,6 +3864,71 @@
                 "type": "string",
                 "description": "* `yellow` - Yellow\n* `green` - Green\n* `blue` - Blue\n* `pink` - Pink"
             },
+            "Column": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ReviewColumnKindEnum"
+                    },
+                    "choices": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "position": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "choices",
+                    "id",
+                    "kind",
+                    "name",
+                    "position"
+                ]
+            },
+            "ColumnWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                    },
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ReviewColumnKindEnum"
+                            }
+                        ],
+                        "default": "text"
+                    },
+                    "choices": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                        },
+                        "maxItems": 30
+                    },
+                    "position": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "name"
+                ]
+            },
             "CountResponse": {
                 "type": "object",
                 "properties": {
@@ -2954,6 +3938,40 @@
                 },
                 "required": [
                     "affected"
+                ]
+            },
+            "Counts": {
+                "type": "object",
+                "properties": {
+                    "total": {
+                        "type": "integer"
+                    },
+                    "pending": {
+                        "type": "integer"
+                    },
+                    "included": {
+                        "type": "integer"
+                    },
+                    "excluded": {
+                        "type": "integer"
+                    },
+                    "maybe": {
+                        "type": "integer"
+                    },
+                    "excluded_by_reason": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "required": [
+                    "excluded",
+                    "excluded_by_reason",
+                    "included",
+                    "maybe",
+                    "pending",
+                    "total"
                 ]
             },
             "CslFieldsRequest": {
@@ -3036,6 +4054,25 @@
                         "maxLength": 300
                     }
                 }
+            },
+            "DecisionEnum": {
+                "enum": [
+                    "pending",
+                    "included",
+                    "excluded",
+                    "maybe"
+                ],
+                "type": "string",
+                "description": "* `pending` - Pending\n* `included` - Included\n* `excluded` - Excluded\n* `maybe` - Maybe"
+            },
+            "DirectionEnum": {
+                "enum": [
+                    "both",
+                    "references",
+                    "citations"
+                ],
+                "type": "string",
+                "description": "* `both` - Both\n* `references` - References\n* `citations` - Citations"
             },
             "Document": {
                 "type": "object",
@@ -3152,6 +4189,145 @@
                     "word_count"
                 ]
             },
+            "Entry": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "item": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EntryItem"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "decision": {
+                        "$ref": "#/components/schemas/DecisionEnum"
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "note": {
+                        "type": "string"
+                    },
+                    "decided_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    },
+                    "cells": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/Cell"
+                        },
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "cells",
+                    "decided_at",
+                    "decision",
+                    "id",
+                    "item",
+                    "note",
+                    "reason"
+                ]
+            },
+            "EntryItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "authors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "year": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "venue": {
+                        "type": "string"
+                    },
+                    "files": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "authors",
+                    "files",
+                    "id",
+                    "title",
+                    "venue",
+                    "year"
+                ]
+            },
+            "Evidence": {
+                "type": "object",
+                "properties": {
+                    "file_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "quote": {
+                        "type": "string",
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "file_id",
+                    "page",
+                    "quote"
+                ]
+            },
+            "EvidenceInRequest": {
+                "type": "object",
+                "properties": {
+                    "file_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "page": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "quote": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "file_id",
+                    "page",
+                    "quote"
+                ]
+            },
             "FileSearchHit": {
                 "type": "object",
                 "properties": {
@@ -3197,6 +4373,168 @@
                 ],
                 "type": "string",
                 "description": "* `bibtex` - bibtex\n* `ris` - ris\n* `csv` - csv"
+            },
+            "Graph": {
+                "type": "object",
+                "properties": {
+                    "seed": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nodes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphNode"
+                        }
+                    },
+                    "edges": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphEdge"
+                        }
+                    },
+                    "provenance": {
+                        "$ref": "#/components/schemas/GraphProvenance"
+                    },
+                    "truncated": {
+                        "$ref": "#/components/schemas/Truncated"
+                    }
+                },
+                "required": [
+                    "edges",
+                    "nodes",
+                    "provenance",
+                    "seed",
+                    "truncated"
+                ]
+            },
+            "GraphEdge": {
+                "type": "object",
+                "properties": {
+                    "source": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "target": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/GraphEdgeKindEnum"
+                    }
+                },
+                "required": [
+                    "kind",
+                    "source",
+                    "target"
+                ]
+            },
+            "GraphEdgeKindEnum": {
+                "enum": [
+                    "cites"
+                ],
+                "type": "string",
+                "description": "* `cites` - cites"
+            },
+            "GraphNode": {
+                "type": "object",
+                "properties": {
+                    "paper_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "authors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "authors_total": {
+                        "type": "integer"
+                    },
+                    "year": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "venue": {
+                        "type": "string"
+                    },
+                    "cited_by_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "relation": {
+                        "$ref": "#/components/schemas/RelationEnum"
+                    },
+                    "library_item_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "authors",
+                    "authors_total",
+                    "cited_by_count",
+                    "library_item_id",
+                    "paper_id",
+                    "relation",
+                    "title",
+                    "venue",
+                    "year"
+                ]
+            },
+            "GraphProvenance": {
+                "type": "object",
+                "properties": {
+                    "provider": {
+                        "type": "string"
+                    },
+                    "licence": {
+                        "type": "string"
+                    },
+                    "retrieved_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "cached": {
+                        "type": "boolean"
+                    },
+                    "cost_usd": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "references_total": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "citations_total": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "cached",
+                    "citations_total",
+                    "cost_usd",
+                    "licence",
+                    "provider",
+                    "references_total",
+                    "retrieved_at"
+                ]
             },
             "Highlight": {
                 "type": "object",
@@ -3566,16 +4904,6 @@
                     "results",
                     "total"
                 ]
-            },
-            "KindEnum": {
-                "enum": [
-                    "manual",
-                    "auto",
-                    "before_restore",
-                    "conflict"
-                ],
-                "type": "string",
-                "description": "* `manual` - Manual\n* `auto` - Auto\n* `before_restore` - Before Restore\n* `conflict` - Conflict"
             },
             "LibraryItem": {
                 "type": "object",
@@ -4317,6 +5645,37 @@
                     }
                 }
             },
+            "PatchedColumnWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                    },
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ReviewColumnKindEnum"
+                            }
+                        ],
+                        "default": "text"
+                    },
+                    "choices": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                        },
+                        "maxItems": 30
+                    },
+                    "position": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                }
+            },
             "PatchedDocumentPatchRequest": {
                 "type": "object",
                 "properties": {
@@ -4336,6 +5695,22 @@
                     "keep_mine": {
                         "type": "boolean",
                         "default": false
+                    }
+                }
+            },
+            "PatchedEntryPatchRequest": {
+                "type": "object",
+                "properties": {
+                    "decision": {
+                        "$ref": "#/components/schemas/DecisionEnum"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "note": {
+                        "type": "string",
+                        "maxLength": 2000
                     }
                 }
             },
@@ -4427,6 +5802,33 @@
                     "description": {
                         "type": "string",
                         "maxLength": 10000
+                    }
+                }
+            },
+            "PatchedReviewWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "question": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "criteria": {
+                        "type": "string",
+                        "maxLength": 5000
+                    },
+                    "exclusion_reasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                        },
+                        "maxItems": 30
                     }
                 }
             },
@@ -4688,6 +6090,15 @@
                     "password"
                 ]
             },
+            "RelationEnum": {
+                "enum": [
+                    "seed",
+                    "reference",
+                    "citation"
+                ],
+                "type": "string",
+                "description": "* `seed` - seed\n* `reference` - reference\n* `citation` - citation"
+            },
             "RenderedCitation": {
                 "type": "object",
                 "properties": {
@@ -4722,6 +6133,134 @@
                     "base_revision"
                 ]
             },
+            "Review": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "project": {
+                        "$ref": "#/components/schemas/ProjectRef"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "criteria": {
+                        "type": "string"
+                    },
+                    "exclusion_reasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "counts": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Counts"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "counts",
+                    "created_at",
+                    "criteria",
+                    "exclusion_reasons",
+                    "id",
+                    "project",
+                    "question",
+                    "title",
+                    "updated_at"
+                ]
+            },
+            "ReviewColumnKindEnum": {
+                "enum": [
+                    "text",
+                    "number",
+                    "choice"
+                ],
+                "type": "string",
+                "description": "* `text` - Text\n* `number` - Number\n* `choice` - Choice"
+            },
+            "ReviewWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "question": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "criteria": {
+                        "type": "string",
+                        "maxLength": 5000
+                    },
+                    "exclusion_reasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                        },
+                        "maxItems": 30
+                    }
+                },
+                "required": [
+                    "title"
+                ]
+            },
+            "SaveGraphRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "seed_item_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/DirectionEnum"
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "maximum": 50,
+                        "minimum": 10
+                    },
+                    "nodes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SaveNodeRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "direction",
+                    "limit",
+                    "nodes",
+                    "seed_item_id",
+                    "title"
+                ]
+            },
             "SaveItemRequest": {
                 "type": "object",
                 "properties": {
@@ -4749,6 +6288,128 @@
                 },
                 "required": [
                     "paper_id"
+                ]
+            },
+            "SaveNodeRequest": {
+                "type": "object",
+                "properties": {
+                    "paper_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "relation": {
+                        "$ref": "#/components/schemas/RelationEnum"
+                    }
+                },
+                "required": [
+                    "paper_id",
+                    "relation"
+                ]
+            },
+            "SavedGraph": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "project": {
+                        "$ref": "#/components/schemas/ProjectRef"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "seed_item_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/DirectionEnum"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "node_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "nodes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphNode"
+                        }
+                    },
+                    "edges": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GraphEdge"
+                        }
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "direction",
+                    "edges",
+                    "id",
+                    "limit",
+                    "node_count",
+                    "nodes",
+                    "project",
+                    "seed_item_id",
+                    "title"
+                ]
+            },
+            "SavedGraphSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "project": {
+                        "$ref": "#/components/schemas/ProjectRef"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "seed_item_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/DirectionEnum"
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "node_count": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "direction",
+                    "id",
+                    "limit",
+                    "node_count",
+                    "project",
+                    "seed_item_id",
+                    "title"
                 ]
             },
             "SearchResponse": {
@@ -4832,7 +6493,7 @@
                         "type": "integer"
                     },
                     "kind": {
-                        "$ref": "#/components/schemas/KindEnum"
+                        "$ref": "#/components/schemas/SnapshotKindEnum"
                     },
                     "label": {
                         "type": "string"
@@ -4875,7 +6536,7 @@
                         "type": "integer"
                     },
                     "kind": {
-                        "$ref": "#/components/schemas/KindEnum"
+                        "$ref": "#/components/schemas/SnapshotKindEnum"
                     },
                     "label": {
                         "type": "string"
@@ -4902,6 +6563,16 @@
                     "title",
                     "word_count"
                 ]
+            },
+            "SnapshotKindEnum": {
+                "enum": [
+                    "manual",
+                    "auto",
+                    "before_restore",
+                    "conflict"
+                ],
+                "type": "string",
+                "description": "* `manual` - Manual\n* `auto` - Auto\n* `before_restore` - Before Restore\n* `conflict` - Conflict"
             },
             "Summary": {
                 "type": "object",
@@ -4947,6 +6618,21 @@
                     "id",
                     "item_count",
                     "name"
+                ]
+            },
+            "Truncated": {
+                "type": "object",
+                "properties": {
+                    "references": {
+                        "type": "boolean"
+                    },
+                    "citations": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "citations",
+                    "references"
                 ]
             },
             "TypeEnum": {

@@ -270,3 +270,62 @@ Attachment (`text/markdown` / `text/html`, UTF-8), filename from the title (ASCI
 
 ### Assistant in the editor
 None in this phase (owner decision 2026-12-14). The editor shows no AI controls.
+
+---
+
+## Phase 8 exact schemas, part 1: literature review (no AI) — written before implementation, 2026-12-14
+
+A review belongs to a project. Its rows are library items; its columns are what the owner extracts. Every value is typed by a person. Evidence is an optional link to a passage of the item's own PDF (file, page, quote), found with the existing in-file search. **No machine-suggested values exist in this phase**, so nothing is marked "suggested".
+
+### Objects
+```
+Review       {id, project: {id,title}, title (1–200), question (≤2000), criteria (≤5000, free text),
+              exclusion_reasons: [string ≤80] (≤30, unique, default ["Off-topic","Wrong study type","Wrong population or data","Duplicate","No full text"]),
+              counts: {total, pending, included, excluded, maybe, excluded_by_reason: {reason: n}},
+              created_at, updated_at}
+Column       {id, name (1–80, unique per review), kind: "text"|"number"|"choice", choices: [string ≤80] (≤30, only for choice), position}
+Entry        {id, item: {id, title, authors[], year, venue, has_pdf}, decision: "pending"|"included"|"excluded"|"maybe",
+              reason: string (required when excluded; must be one of exclusion_reasons), note (≤2000), decided_at|null,
+              cells: {<column_id>: Cell}}
+Cell         {value: string (≤5000; number kind: decimal text; choice kind: one of choices), evidence: Evidence|null, updated_at}
+Evidence     {file_id, page (≥1), quote (1–1000 chars)}   — file must be a ready PDF attached to this entry's item
+```
+
+### Endpoints
+- `GET /api/v1/reviews?project=<uuid>` → `200 Review[]`; `POST /api/v1/projects/{id}/reviews` `{title, question?, criteria?, exclusion_reasons?}` → `201 Review` (archived project → `400 project_archived`).
+- `GET|PATCH|DELETE /api/v1/reviews/{id}` (PATCH: title, question, criteria, exclusion_reasons; removing a reason that is in use → `400 reason_in_use`).
+- `POST /api/v1/reviews/{id}/entries` `{"item_ids": [uuid] (≤500)}` or `{"from_project": true}` → `200 {"added": n, "skipped": n}` (already present skipped; items must be the workspace's).
+- `GET /api/v1/reviews/{id}/entries?decision=&q=` → `200 Entry[]` (order: added order). 
+- `PATCH /api/v1/review-entries/{id}` `{decision?, reason?, note?}` → `200 Entry`. `decided_at` is set when the decision leaves `pending`, cleared when it returns to `pending`; `reason` is cleared unless excluded.
+- `DELETE /api/v1/review-entries/{id}` → `204` (item stays in the library).
+- `POST /api/v1/reviews/{id}/columns` `{name, kind, choices?}` → `201 Column`; `PATCH|DELETE /api/v1/review-columns/{id}` (kind cannot change once any cell has a value → `400 column_in_use`; delete removes its cells).
+- `PUT /api/v1/review-entries/{id}/cells/{column_id}` `{value, evidence?}` → `200 Cell`; empty value with no evidence deletes the cell (`204`).
+- `GET /api/v1/reviews/{id}/export?format=csv` → CSV attachment: `title, authors, year, venue, doi, decision, reason, note`, then per column `<name>`, `<name> — evidence` (`p. N: "quote"`). Formula-injection-safe like the library CSV.
+
+All ids from another workspace → 404.
+
+## Phase 8 exact schemas, part 2: citation graph — written before implementation, 2026-12-14
+
+Edges are **real citations reported by OpenAlex** (`referenced_works`, CC0), stored with provider and retrieval time. No similarity ("semantic") edges exist yet; when added they will be a separate edge kind and drawn differently.
+
+Building a graph for one seed costs 3 OpenAlex list calls (seed, its references via `filter=cited_by:W…`, its citers via `filter=cites:W…`, each ≤ 50 works, most cited first) — about $0.0003 at current prices, checked against the daily budget before each call, cached 24 h. Retrieved works become shared public `Paper` records (same upsert as search).
+
+### `POST /api/v1/graphs/build`
+Body `{"seed_item_id": uuid, "direction": "both"|"references"|"citations" (default both), "limit": 10–50 (default 30)}`.
+- Seed must be one of the workspace's library items with a public paper that has an OpenAlex id or DOI; otherwise `400 seed_not_resolvable`. Private (imported, unmatched) papers are never sent to OpenAlex.
+- Budget exhausted → `429 budget_exhausted`; provider failure → `502 provider_error` (same envelopes as search).
+```json
+{"seed": "paper uuid",
+ "nodes": [{"paper_id","title","authors":[..3],"authors_total","year","venue","cited_by_count",
+            "relation": "seed"|"reference"|"citation", "library_item_id": uuid|null}],
+ "edges": [{"source": "paper uuid (citing)", "target": "paper uuid (cited)", "kind": "cites"}],
+ "provenance": {"provider": "openalex", "licence": "CC0", "retrieved_at": "...", "cached": bool, "cost_usd": 0.0003,
+                "references_total": int|null, "citations_total": int|null},
+ "truncated": {"references": bool, "citations": bool}}
+```
+Edges include every citation among the returned nodes that OpenAlex reports (not only edges to the seed). Filters (year range, minimum citations, in library) are applied in the browser on this response.
+
+### Saved graphs
+- `POST /api/v1/projects/{id}/graphs` `{title, seed_item_id, direction, limit, node_ids: [paper uuid] (the filtered view, ≤ 101)}` → `201 SavedGraph`.
+- `GET /api/v1/graphs?project=` → `SavedGraph[]`; `GET|DELETE /api/v1/graphs/{id}`.
+- `SavedGraph {id, project:{id,title}, title, seed_item_id|null, direction, limit, nodes: [GraphNode], edges: [GraphEdge], created_at}` — a snapshot: nodes and edges as they were when saved, read back from stored papers and edges (no provider call).

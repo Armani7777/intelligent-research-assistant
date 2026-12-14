@@ -276,6 +276,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/graphs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["graphs_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/graphs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["graphs_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["graphs_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/graphs/build": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["graphs_build_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/highlights/{id}": {
         parameters: {
             query?: never;
@@ -660,6 +708,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/graphs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["projects_graphs_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["projects_reviews_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/recommendations": {
         parameters: {
             query?: never;
@@ -684,6 +764,134 @@ export interface paths {
             cookie?: never;
         };
         get: operations["retrieval_passages_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/review-columns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["review_columns_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["review_columns_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/review-entries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["review_entries_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["review_entries_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/review-entries/{id}/cells/{column_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["review_entries_cells_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reviews_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reviews_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["reviews_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["reviews_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/reviews/{id}/columns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reviews_columns_list"];
+        put?: never;
+        post: operations["reviews_columns_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reviews/{id}/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reviews_entries_list"];
+        put?: never;
+        post: operations["reviews_entries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reviews/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["reviews_export_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -740,6 +948,15 @@ export interface components {
          * @enum {string}
          */
         ActionEnum: "set_status" | "add_tag" | "remove_tag" | "add_to_collection" | "remove_from_collection" | "add_to_project" | "remove_from_project" | "delete";
+        AddEntriesRequest: {
+            item_ids?: string[];
+            /** @default false */
+            from_project: boolean;
+        };
+        AddEntriesResult: {
+            added: number;
+            skipped: number;
+        };
         Algorithm: {
             capability: components["schemas"]["CapabilityEnum"];
             id: string;
@@ -783,6 +1000,14 @@ export interface components {
             resets_at: string;
             keyed: boolean;
         };
+        BuildRequest: {
+            /** Format: uuid */
+            seed_item_id: string;
+            /** @default both */
+            direction: components["schemas"]["DirectionEnum"];
+            /** @default 30 */
+            limit: number;
+        };
         BulkActionRequest: {
             item_ids: string[];
             action: components["schemas"]["ActionEnum"];
@@ -807,6 +1032,16 @@ export interface components {
          * @enum {string}
          */
         CapabilityEnum: "retrieval" | "recommendation";
+        Cell: {
+            value: string;
+            readonly evidence: components["schemas"]["Evidence"] | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        CellPutRequest: {
+            value: string;
+            evidence?: components["schemas"]["EvidenceInRequest"] | null;
+        };
         CitationMetadata: {
             effective: {
                 [key: string]: unknown;
@@ -851,8 +1086,33 @@ export interface components {
          * @enum {string}
          */
         ColorEnum: "yellow" | "green" | "blue" | "pink";
+        Column: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            kind: components["schemas"]["ReviewColumnKindEnum"];
+            choices: string[];
+            position: number;
+        };
+        ColumnWriteRequest: {
+            name: string;
+            /** @default text */
+            kind: components["schemas"]["ReviewColumnKindEnum"];
+            choices?: string[];
+            position?: number;
+        };
         CountResponse: {
             affected: number;
+        };
+        Counts: {
+            total: number;
+            pending: number;
+            included: number;
+            excluded: number;
+            maybe: number;
+            excluded_by_reason: {
+                [key: string]: number;
+            };
         };
         CslFieldsRequest: {
             type?: components["schemas"]["TypeEnum"];
@@ -872,6 +1132,21 @@ export interface components {
             given?: string;
             literal?: string;
         };
+        /**
+         * @description * `pending` - Pending
+         *     * `included` - Included
+         *     * `excluded` - Excluded
+         *     * `maybe` - Maybe
+         * @enum {string}
+         */
+        DecisionEnum: "pending" | "included" | "excluded" | "maybe";
+        /**
+         * @description * `both` - Both
+         *     * `references` - References
+         *     * `citations` - Citations
+         * @enum {string}
+         */
+        DirectionEnum: "both" | "references" | "citations";
         Document: {
             /** Format: uuid */
             id: string;
@@ -906,6 +1181,42 @@ export interface components {
             /** Format: date-time */
             updated_at: string;
         };
+        Entry: {
+            /** Format: uuid */
+            id: string;
+            readonly item: components["schemas"]["EntryItem"];
+            decision: components["schemas"]["DecisionEnum"];
+            reason: string;
+            note: string;
+            /** Format: date-time */
+            decided_at: string | null;
+            readonly cells: {
+                [key: string]: components["schemas"]["Cell"];
+            };
+        };
+        EntryItem: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            authors: string[];
+            year: number | null;
+            venue: string;
+            files: {
+                [key: string]: unknown;
+            }[];
+        };
+        Evidence: {
+            /** Format: uuid */
+            file_id: string | null;
+            page: number;
+            quote: string;
+        };
+        EvidenceInRequest: {
+            /** Format: uuid */
+            file_id: string;
+            page: number;
+            quote: string;
+        };
         FileSearchHit: {
             page: number;
             snippet: string;
@@ -922,6 +1233,50 @@ export interface components {
          * @enum {string}
          */
         FormatEnum: "bibtex" | "ris" | "csv";
+        Graph: {
+            /** Format: uuid */
+            seed: string;
+            nodes: components["schemas"]["GraphNode"][];
+            edges: components["schemas"]["GraphEdge"][];
+            provenance: components["schemas"]["GraphProvenance"];
+            truncated: components["schemas"]["Truncated"];
+        };
+        GraphEdge: {
+            /** Format: uuid */
+            source: string;
+            /** Format: uuid */
+            target: string;
+            kind: components["schemas"]["GraphEdgeKindEnum"];
+        };
+        /**
+         * @description * `cites` - cites
+         * @enum {string}
+         */
+        GraphEdgeKindEnum: "cites";
+        GraphNode: {
+            /** Format: uuid */
+            paper_id: string;
+            title: string;
+            authors: string[];
+            authors_total: number;
+            year: number | null;
+            venue: string;
+            cited_by_count: number | null;
+            relation: components["schemas"]["RelationEnum"];
+            /** Format: uuid */
+            library_item_id: string | null;
+        };
+        GraphProvenance: {
+            provider: string;
+            licence: string;
+            /** Format: date-time */
+            retrieved_at: string;
+            cached: boolean;
+            /** Format: double */
+            cost_usd: number;
+            references_total: number | null;
+            citations_total: number | null;
+        };
         Highlight: {
             /** Format: uuid */
             readonly id: string;
@@ -1015,14 +1370,6 @@ export interface components {
             page: number;
             per_page: number;
         };
-        /**
-         * @description * `manual` - Manual
-         *     * `auto` - Auto
-         *     * `before_restore` - Before Restore
-         *     * `conflict` - Conflict
-         * @enum {string}
-         */
-        KindEnum: "manual" | "auto" | "before_restore" | "conflict";
         LibraryItem: {
             /** Format: uuid */
             id: string;
@@ -1197,6 +1544,13 @@ export interface components {
             /** Format: uuid */
             parent_id?: string | null;
         };
+        PatchedColumnWriteRequest: {
+            name?: string;
+            /** @default text */
+            kind: components["schemas"]["ReviewColumnKindEnum"];
+            choices?: string[];
+            position?: number;
+        };
         PatchedDocumentPatchRequest: {
             base_revision?: number;
             title?: string;
@@ -1204,6 +1558,11 @@ export interface components {
             citation_style?: components["schemas"]["CitationStyleEnum"];
             /** @default false */
             keep_mine: boolean;
+        };
+        PatchedEntryPatchRequest: {
+            decision?: components["schemas"]["DecisionEnum"];
+            reason?: string;
+            note?: string;
         };
         PatchedHighlightPatchRequest: {
             color?: components["schemas"]["ColorEnum"];
@@ -1227,6 +1586,12 @@ export interface components {
             title?: string;
             question?: string;
             description?: string;
+        };
+        PatchedReviewWriteRequest: {
+            title?: string;
+            question?: string;
+            criteria?: string;
+            exclusion_reasons?: string[];
         };
         Project: {
             /** Format: uuid */
@@ -1305,6 +1670,13 @@ export interface components {
             /** @default  */
             display_name: string;
         };
+        /**
+         * @description * `seed` - seed
+         *     * `reference` - reference
+         *     * `citation` - citation
+         * @enum {string}
+         */
+        RelationEnum: "seed" | "reference" | "citation";
         RenderedCitation: {
             id: string;
             text: string;
@@ -1312,6 +1684,41 @@ export interface components {
         };
         RestoreRequest: {
             base_revision: number;
+        };
+        Review: {
+            /** Format: uuid */
+            id: string;
+            project: components["schemas"]["ProjectRef"];
+            title: string;
+            question: string;
+            criteria: string;
+            exclusion_reasons: string[];
+            readonly counts: components["schemas"]["Counts"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /**
+         * @description * `text` - Text
+         *     * `number` - Number
+         *     * `choice` - Choice
+         * @enum {string}
+         */
+        ReviewColumnKindEnum: "text" | "number" | "choice";
+        ReviewWriteRequest: {
+            title: string;
+            question?: string;
+            criteria?: string;
+            exclusion_reasons?: string[];
+        };
+        SaveGraphRequest: {
+            title: string;
+            /** Format: uuid */
+            seed_item_id: string;
+            direction: components["schemas"]["DirectionEnum"];
+            limit: number;
+            nodes: components["schemas"]["SaveNodeRequest"][];
         };
         SaveItemRequest: {
             /** Format: uuid */
@@ -1321,6 +1728,39 @@ export interface components {
             /** Format: uuid */
             collection_id?: string | null;
             status?: components["schemas"]["ReadingStatusEnum"];
+        };
+        SaveNodeRequest: {
+            /** Format: uuid */
+            paper_id: string;
+            relation: components["schemas"]["RelationEnum"];
+        };
+        SavedGraph: {
+            /** Format: uuid */
+            id: string;
+            project: components["schemas"]["ProjectRef"];
+            title: string;
+            /** Format: uuid */
+            seed_item_id: string | null;
+            direction: components["schemas"]["DirectionEnum"];
+            limit: number;
+            readonly node_count: number;
+            /** Format: date-time */
+            created_at: string;
+            nodes: components["schemas"]["GraphNode"][];
+            edges: components["schemas"]["GraphEdge"][];
+        };
+        SavedGraphSummary: {
+            /** Format: uuid */
+            id: string;
+            project: components["schemas"]["ProjectRef"];
+            title: string;
+            /** Format: uuid */
+            seed_item_id: string | null;
+            direction: components["schemas"]["DirectionEnum"];
+            limit: number;
+            readonly node_count: number;
+            /** Format: date-time */
+            created_at: string;
         };
         SearchResponse: {
             results: components["schemas"]["PaperSummary"][];
@@ -1346,7 +1786,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             revision: number;
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["SnapshotKindEnum"];
             label: string;
             word_count: number;
             /** Format: date-time */
@@ -1360,7 +1800,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             revision: number;
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["SnapshotKindEnum"];
             label: string;
             word_count: number;
             /** Format: date-time */
@@ -1368,6 +1808,14 @@ export interface components {
             title: string;
             content: unknown;
         };
+        /**
+         * @description * `manual` - Manual
+         *     * `auto` - Auto
+         *     * `before_restore` - Before Restore
+         *     * `conflict` - Conflict
+         * @enum {string}
+         */
+        SnapshotKindEnum: "manual" | "auto" | "before_restore" | "conflict";
         Summary: {
             total: number;
             by_status: {
@@ -1381,6 +1829,10 @@ export interface components {
             id: string;
             name: string;
             item_count: number;
+        };
+        Truncated: {
+            references: boolean;
+            citations: boolean;
         };
         /**
          * @description * `article-journal` - article-journal
@@ -1899,6 +2351,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileSearchResponse"];
+                };
+            };
+        };
+    };
+    graphs_list: {
+        parameters: {
+            query?: {
+                project?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedGraphSummary"][];
+                };
+            };
+        };
+    };
+    graphs_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedGraph"];
+                };
+            };
+        };
+    };
+    graphs_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    graphs_build_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BuildRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Graph"];
                 };
             };
         };
@@ -2784,6 +3321,56 @@ export interface operations {
             };
         };
     };
+    projects_graphs_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveGraphRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedGraph"];
+                };
+            };
+        };
+    };
+    projects_reviews_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+        };
+    };
     recommendations_create: {
         parameters: {
             query?: never;
@@ -2828,6 +3415,342 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PassageResponse"];
+                };
+            };
+        };
+    };
+    review_columns_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    review_columns_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedColumnWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Column"];
+                };
+            };
+        };
+    };
+    review_entries_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    review_entries_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEntryPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entry"];
+                };
+            };
+        };
+    };
+    review_entries_cells_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                column_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CellPutRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Cell"];
+                };
+            };
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    reviews_list: {
+        parameters: {
+            query?: {
+                project?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"][];
+                };
+            };
+        };
+    };
+    reviews_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+        };
+    };
+    reviews_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    reviews_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedReviewWriteRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+        };
+    };
+    reviews_columns_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Column"][];
+                };
+            };
+        };
+    };
+    reviews_columns_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ColumnWriteRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Column"];
+                };
+            };
+        };
+    };
+    reviews_entries_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `pending` - Pending
+                 *     * `included` - Included
+                 *     * `excluded` - Excluded
+                 *     * `maybe` - Maybe
+                 */
+                decision?: "pending" | "included" | "excluded" | "maybe";
+                q?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Entry"][];
+                };
+            };
+        };
+    };
+    reviews_entries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AddEntriesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AddEntriesResult"];
+                };
+            };
+        };
+    };
+    reviews_export_retrieve: {
+        parameters: {
+            query: {
+                /** @description * `csv` - csv */
+                format: "csv";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/csv */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
                 };
             };
         };

@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     "apps.files",
     "apps.algorithms",
     "apps.documents",
+    "apps.reviews",
+    "apps.graphs",
 ]
 
 MIDDLEWARE = [
@@ -109,6 +111,9 @@ SPECTACULAR_SETTINGS = {
         "ProjectStatusEnum": "apps.projects.models.Project.Status",
         "ImportEntryStatusEnum": ["new", "duplicate_in_library", "duplicate_in_file", "error"],
         "CitationStyleEnum": "apps.documents.models.Document.Style",
+        "ReviewColumnKindEnum": "apps.reviews.models.Column.Kind",
+        "GraphEdgeKindEnum": ["cites"],
+        "SnapshotKindEnum": "apps.documents.models.Snapshot.Kind",
     },
 }
 

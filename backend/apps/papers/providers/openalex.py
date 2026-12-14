@@ -154,26 +154,39 @@ class OpenAlexClient:
         self._sleep = sleep
 
     def search(self, q: str, **opts) -> SearchPage:
-        params = build_params(q, **opts)
+        payload, fetched_at, cost, cached = self._cached_list(build_params(q, **opts))
+        return self._page(payload, fetched_at, cost=cost, cached=cached)
+
+    def list_works(
+        self, filter_: str, *, per_page: int = 50, sort: str = "cited_by_count:desc", extra_select: str = ""
+    ):
+        """A filtered /works list (e.g. `cites:W1`, `cited_by:W1`, `doi:10.x`), metered and cached like search.
+        Returns (payload, fetched_at, cost_usd, cached)."""
+        select = SELECT + ("," + extra_select if extra_select else "")
+        params = {"filter": filter_, "per_page": per_page, "page": 1, "select": select}
+        if sort:
+            params["sort"] = sort
+        return self._cached_list(params)
+
+    def _cached_list(self, params: dict):
         key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()
         ttl = timedelta(hours=settings.OPENALEX_CACHE_HOURS)
         now = datetime.now(UTC)
         hit = ProviderCacheEntry.objects.filter(key=key, fetched_at__gte=now - ttl).first()
         if hit:
-            return self._page(hit.payload, hit.fetched_at, cost=0.0, cached=True)
+            return hit.payload, hit.fetched_at, 0.0, True
 
         status = budget_status()
         if Decimal(str(status["spent_today_usd"])) + SEARCH_COST_ESTIMATE > daily_limit():
             raise BudgetExhausted("Today's OpenAlex budget is used up. It resets at 00:00 UTC.")
-        if settings.OPENALEX_API_KEY:
-            params = {**params, "api_key": settings.OPENALEX_API_KEY}
-        payload = self._get_with_retries("/works", params)
+        send = {**params, "api_key": settings.OPENALEX_API_KEY} if settings.OPENALEX_API_KEY else params
+        payload = self._get_with_retries("/works", send)
         cost = Decimal(str((payload.get("meta") or {}).get("cost_usd", SEARCH_COST_ESTIMATE)))
         _record_spend(cost, now.date())
         ProviderCacheEntry.objects.update_or_create(
             key=key, defaults={"provider": PROVIDER, "payload": payload, "fetched_at": now}
         )
-        return self._page(payload, now, cost=float(cost), cached=False)
+        return payload, now, float(cost), False
 
     def _get_with_retries(self, path: str, params: dict, attempts: int = 3) -> dict:
         for attempt in range(attempts):

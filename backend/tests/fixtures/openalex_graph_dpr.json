@@ -1,0 +1,6081 @@
+{
+ "doi:10.18653/v1/2020.emnlp-main.550": {
+  "meta": {
+   "count": 1,
+   "cost_usd": 0.0001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/W3015883388",
+    "doi": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "display_name": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "publication_year": 2020,
+    "publication_date": "2020-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 9757,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://www.aclweb.org/anthology/2020.emnlp-main.550.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/2020.emnlp-main.550",
+     "doi": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+     "pdf_url": "https://www.aclweb.org/anthology/2020.emnlp-main.550.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/2020.emnlp-main.550",
+     "doi": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+     "pdf_url": "https://www.aclweb.org/anthology/2020.emnlp-main.550.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W3015883388",
+     "doi": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+     "mag": "3015883388",
+     "arxiv": "https://arxiv.org/abs/2004.04906"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5032508066",
+       "display_name": "Vladimir Karpukhin",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Vladimir Karpukhin",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5071728146",
+       "display_name": "Barlas Oğuz",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Barlas Oguz",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5039158419",
+       "display_name": "Sewon Min",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201448701",
+        "display_name": "University of Washington",
+        "ror": "https://ror.org/00cvxb145",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Sewon Min",
+      "raw_affiliation_strings": [
+       "University of Washington",
+       "University of Washington, Seattle, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "University of Washington",
+        "institution_ids": [
+         "https://openalex.org/I201448701"
+        ]
+       },
+       {
+        "raw_affiliation_string": "University of Washington, Seattle, United States",
+        "institution_ids": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5063377058",
+       "display_name": "Patrick Lewis",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-2192-9543",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-2192-9543"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Patrick Lewis",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5082046914",
+       "display_name": "Ledell Wu",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-3576-8920",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-3576-8920"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ledell Wu",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2143331230",
+     "https://openalex.org/W2147152072",
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2912924812",
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2963748441",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W2982399380",
+     "https://openalex.org/W3039017601",
+     "https://openalex.org/W3098425262",
+     "https://openalex.org/W4252076394"
+    ]
+   }
+  ],
+  "group_by": []
+ },
+ "cited_by:W3015883388": {
+  "meta": {
+   "count": 44,
+   "cost_usd": 0.0001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/W2963341956",
+    "doi": "https://doi.org/10.18653/v1/n19-1423",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "display_name": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "publication_year": 2019,
+    "publication_date": "2019-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 157829,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.18653/v1/n19-1423",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/n19-1423",
+     "doi": "https://doi.org/10.18653/v1/n19-1423",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/n19-1423",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4363608774",
+      "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [],
+      "host_organization_lineage_names": [],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/n19-1423",
+     "doi": "https://doi.org/10.18653/v1/n19-1423",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/n19-1423",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4363608774",
+      "display_name": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [],
+      "host_organization_lineage_names": [],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W2963341956",
+     "doi": "https://doi.org/10.18653/v1/n19-1423",
+     "mag": "2963341956",
+     "arxiv": "https://arxiv.org/abs/1810.04805"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5057457287",
+       "display_name": "Jacob Devlin",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jacob Devlin",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5127838054",
+       "display_name": "Ming-Wei Chang",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ming-Wei Chang",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5081862885",
+       "display_name": "Kenton Lee",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-9534-5970",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-9534-5970"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Kenton Lee",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5053947885",
+       "display_name": "Kristina Toutanova",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0005-3458-9049",
+       "observed_orcids": [
+        "https://orcid.org/0009-0005-3458-9049"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Kristina Toutanova",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2963748441"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W2981852735",
+    "doi": "https://doi.org/10.48550/arxiv.1910.10683",
+    "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "display_name": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "publication_year": 2019,
+    "publication_date": "2019-10-23",
+    "type": "article",
+    "cited_by_count": 33150,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://jmlr.org/papers/volume21/20-074/20-074.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "mag:3082274269",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "https://jmlr.org/papers/volume21/20-074/20-074.pdf",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S118988714",
+      "display_name": "Journal of Machine Learning Research",
+      "issn_l": "1532-4435",
+      "issn": [
+       "1532-4435",
+       "1533-7928"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "anvur-class-a",
+       "anvur-scientific",
+       "ccf-a",
+       "cwts-core",
+       "dongbi-a",
+       "jufo-3",
+       "ki-jl-2",
+       "norway-2",
+       "poland-140",
+       "russia-white-list-1",
+       "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310315718",
+      "host_organization_name": "The MIT Press",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310315718",
+       "https://openalex.org/P4310316440"
+      ],
+      "host_organization_lineage_names": [
+       "The MIT Press",
+       "Massachusetts Institute of Technology"
+      ],
+      "type": "journal"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Journal of Machine Learning Research",
+     "raw_type": null
+    },
+    "best_oa_location": {
+     "id": "mag:3082274269",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "https://jmlr.org/papers/volume21/20-074/20-074.pdf",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S118988714",
+      "display_name": "Journal of Machine Learning Research",
+      "issn_l": "1532-4435",
+      "issn": [
+       "1532-4435",
+       "1533-7928"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "anvur-class-a",
+       "anvur-scientific",
+       "ccf-a",
+       "cwts-core",
+       "dongbi-a",
+       "jufo-3",
+       "ki-jl-2",
+       "norway-2",
+       "poland-140",
+       "russia-white-list-1",
+       "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310315718",
+      "host_organization_name": "The MIT Press",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310315718",
+       "https://openalex.org/P4310316440"
+      ],
+      "host_organization_lineage_names": [
+       "The MIT Press",
+       "Massachusetts Institute of Technology"
+      ],
+      "type": "journal"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Journal of Machine Learning Research",
+     "raw_type": null
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W2981852735",
+     "doi": "https://doi.org/10.48550/arxiv.1910.10683",
+     "mag": "2981852735",
+     "arxiv": "https://arxiv.org/abs/1910.10683"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5045077843",
+       "display_name": "Colin Raffel",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-5009-8048",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-5009-8048"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Raffel, Colin",
+      "raw_affiliation_strings": [
+       "Google , Mountain View , CA 94043 , USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google , Mountain View , CA 94043 , USA",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5021878400",
+       "display_name": "Noam Shazeer",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Shazeer, Noam",
+      "raw_affiliation_strings": [
+       "Google , Mountain View , CA 94043 , USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google , Mountain View , CA 94043 , USA",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5052454696",
+       "display_name": "Adam Roberts",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-1621-1964",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-1621-1964"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Roberts, Adam",
+      "raw_affiliation_strings": [
+       "Google , Mountain View , CA 94043 , USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google , Mountain View , CA 94043 , USA",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5101561897",
+       "display_name": "Katherine Lee",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-9537-6195",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-9537-6195"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lee, Katherine",
+      "raw_affiliation_strings": [
+       "Google , Mountain View , CA 94043 , USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google , Mountain View , CA 94043 , USA",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5079540764",
+       "display_name": "Sharan Narang",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Narang, Sharan",
+      "raw_affiliation_strings": [
+       "Google , Mountain View , CA 94043 , USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google , Mountain View , CA 94043 , USA",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2963748441"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W3098425262",
+    "doi": "https://doi.org/10.48550/arxiv.2005.11401",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "display_name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "publication_year": 2020,
+    "publication_date": "2020-12-06",
+    "type": "conference-paper",
+    "cited_by_count": 31131,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:proceedings.neurips.cc:2020/6b493230205f780e1bc26945df7481e5",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+     "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363606243",
+      "display_name": "neural information processing systems",
+      "issn_l": "1049-5258",
+      "issn": [
+       "1049-5258"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "cwts-core",
+       "norway-2"
+      ],
+      "host_organization": "https://openalex.org/P4404678063",
+      "host_organization_name": "Neural Information Processing Systems Foundation",
+      "host_organization_lineage": [
+       "https://openalex.org/P4404678063"
+      ],
+      "host_organization_lineage_names": [
+       "Neural Information Processing Systems Foundation"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Advances in Neural Information Processing Systems 33",
+     "raw_type": "info:eu-repo/semantics/conferenceObject"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:proceedings.neurips.cc:2020/6b493230205f780e1bc26945df7481e5",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+     "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363606243",
+      "display_name": "neural information processing systems",
+      "issn_l": "1049-5258",
+      "issn": [
+       "1049-5258"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "cwts-core",
+       "norway-2"
+      ],
+      "host_organization": "https://openalex.org/P4404678063",
+      "host_organization_name": "Neural Information Processing Systems Foundation",
+      "host_organization_lineage": [
+       "https://openalex.org/P4404678063"
+      ],
+      "host_organization_lineage_names": [
+       "Neural Information Processing Systems Foundation"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Advances in Neural Information Processing Systems 33",
+     "raw_type": "info:eu-repo/semantics/conferenceObject"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W3098425262",
+     "doi": "https://doi.org/10.48550/arxiv.2005.11401",
+     "mag": "3098425262",
+     "arxiv": "https://arxiv.org/abs/2005.11401"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5063377058",
+       "display_name": "Patrick Lewis",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-2192-9543",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-2192-9543"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lewis, Patrick",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5091112967",
+       "display_name": "Ethan Perez",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Perez, Ethan",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "New York University, New York, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "New York University, New York, United States",
+        "institution_ids": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5055847471",
+       "display_name": "Aleksandra Piktus",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Piktus, Aleksandra",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5093091829",
+       "display_name": "Fabio Petroni",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0005-5996-9830",
+       "observed_orcids": [
+        "https://orcid.org/0009-0005-5996-9830"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Petroni, Fabio",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5032508066",
+       "display_name": "Vladimir Karpukhin",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Karpukhin, Vladimir",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2912924812",
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W2982399380",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W4252076394"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W2982399380",
+    "doi": "https://doi.org/10.18653/v1/2020.acl-main.703",
+    "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+    "display_name": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+    "publication_year": 2020,
+    "publication_date": "2020-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 15754,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://www.aclweb.org/anthology/2020.acl-main.703.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/2020.acl-main.703",
+     "doi": "https://doi.org/10.18653/v1/2020.acl-main.703",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2020.acl-main.703",
+     "pdf_url": "https://www.aclweb.org/anthology/2020.acl-main.703.pdf",
+     "source": {
+      "id": "https://openalex.org/S4393915740",
+      "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "issn_l": "0736-587X",
+      "issn": [
+       "0736-587X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/2020.acl-main.703",
+     "doi": "https://doi.org/10.18653/v1/2020.acl-main.703",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2020.acl-main.703",
+     "pdf_url": "https://www.aclweb.org/anthology/2020.acl-main.703.pdf",
+     "source": {
+      "id": "https://openalex.org/S4393915740",
+      "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "issn_l": "0736-587X",
+      "issn": [
+       "0736-587X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W2982399380",
+     "doi": "https://doi.org/10.18653/v1/2020.acl-main.703",
+     "mag": "2982399380",
+     "arxiv": "https://arxiv.org/abs/1910.13461"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5004412943",
+       "display_name": "Mike Lewis",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-0679-6612",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-0679-6612"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Mike Lewis",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5019081674",
+       "display_name": "Yinhan Liu",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Yinhan Liu",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5075834790",
+       "display_name": "Naman Goyal",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-7565-4303",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-7565-4303"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Naman Goyal",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5011974509",
+       "display_name": "Marjan Ghazvininejad",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Marjan Ghazvininejad",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5103742478",
+       "display_name": "Abdelrahman Mohamed",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "IL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Abdelrahman Mohamed",
+      "raw_affiliation_strings": [
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2963748441",
+     "https://openalex.org/W2981852735"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W2147152072",
+    "doi": "https://doi.org/10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+    "title": "Indexing by latent semantic analysis",
+    "display_name": "Indexing by latent semantic analysis",
+    "publication_year": 1990,
+    "publication_date": "1990-09-01",
+    "type": "article",
+    "cited_by_count": 15103,
+    "open_access": {
+     "is_oa": false,
+     "oa_status": "closed",
+     "oa_url": null,
+     "any_repository_has_fulltext": false
+    },
+    "primary_location": {
+     "id": "doi:10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+     "doi": "https://doi.org/10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+     "is_oa": false,
+     "landing_page_url": "https://doi.org/10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4210220780",
+      "display_name": "Journal of the American Society for Information Science",
+      "issn_l": "0002-8231",
+      "issn": [
+       "0002-8231",
+       "1097-4571"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "cwts-core"
+      ],
+      "host_organization": "https://openalex.org/P4310320595",
+      "host_organization_name": "Wiley",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320595"
+      ],
+      "host_organization_lineage_names": [
+       "Wiley"
+      ],
+      "type": "journal"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Journal of the American Society for Information Science",
+     "raw_type": "journal-article"
+    },
+    "best_oa_location": null,
+    "ids": {
+     "openalex": "https://openalex.org/W2147152072",
+     "doi": "https://doi.org/10.1002/(sici)1097-4571(199009)41:6<391::aid-asi1>3.0.co;2-9",
+     "mag": "2147152072"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5074017238",
+       "display_name": "Scott C. Deerwester",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I40347166",
+        "display_name": "University of Chicago",
+        "ror": "https://ror.org/024mw5h28",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I40347166"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Scott Deerwester",
+      "raw_affiliation_strings": [
+       "Center for Information and Language Studies, University of Chicago, Chicago, IL 60637"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Center for Information and Language Studies, University of Chicago, Chicago, IL 60637",
+        "institution_ids": [
+         "https://openalex.org/I40347166"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5111638399",
+       "display_name": "Susan Dumais",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210107053",
+        "display_name": "Core Competence",
+        "ror": "https://ror.org/012cc0c94",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210107053"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Susan T. Dumais",
+      "raw_affiliation_strings": [
+       "Bell Communications Research, 445 South St., Morristown, NJ 07960"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Bell Communications Research, 445 South St., Morristown, NJ 07960",
+        "institution_ids": [
+         "https://openalex.org/I4210107053"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5063719314",
+       "display_name": "George W. Furnas",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210107053",
+        "display_name": "Core Competence",
+        "ror": "https://ror.org/012cc0c94",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210107053"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "George W. Furnas",
+      "raw_affiliation_strings": [
+       "Bell Communications Research, 445 South St., Morristown, NJ 07960"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Bell Communications Research, 445 South St., Morristown, NJ 07960",
+        "institution_ids": [
+         "https://openalex.org/I4210107053"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5112868485",
+       "display_name": "Thomas K. Landauer",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210107053",
+        "display_name": "Core Competence",
+        "ror": "https://ror.org/012cc0c94",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210107053"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Thomas K. Landauer",
+      "raw_affiliation_strings": [
+       "Bell Communications Research, 445 South St., Morristown, NJ 07960"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Bell Communications Research, 445 South St., Morristown, NJ 07960",
+        "institution_ids": [
+         "https://openalex.org/I4210107053"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5049816685",
+       "display_name": "Richard A. Harshman",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-9171-5906",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-9171-5906"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I125749732",
+        "display_name": "Western University",
+        "ror": "https://ror.org/02grkyz14",
+        "country_code": "CA",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I125749732"
+        ]
+       }
+      ],
+      "countries": [
+       "CA"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Richard Harshman",
+      "raw_affiliation_strings": [
+       "(University of Western Ontario, London, Ontario, Canada.)"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "(University of Western Ontario, London, Ontario, Canada.)",
+        "institution_ids": [
+         "https://openalex.org/I125749732"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": []
+   },
+   {
+    "id": "https://openalex.org/W2963748441",
+    "doi": "https://doi.org/10.18653/v1/d16-1264",
+    "title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+    "display_name": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+    "publication_year": 2016,
+    "publication_date": "2016-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 11197,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://aclanthology.org/D16-1264.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/d16-1264",
+     "doi": "https://doi.org/10.18653/v1/d16-1264",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/d16-1264",
+     "pdf_url": "https://aclanthology.org/D16-1264.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/d16-1264",
+     "doi": "https://doi.org/10.18653/v1/d16-1264",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/d16-1264",
+     "pdf_url": "https://aclanthology.org/D16-1264.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W2963748441",
+     "doi": "https://doi.org/10.18653/v1/d16-1264",
+     "mag": "2963748441",
+     "arxiv": "https://arxiv.org/abs/1606.05250"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5001094226",
+       "display_name": "Pranav Rajpurkar",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-8030-3727",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-8030-3727"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I97018004",
+        "display_name": "Stanford University",
+        "ror": "https://ror.org/00f54p054",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Pranav Rajpurkar",
+      "raw_affiliation_strings": [
+       "Computer Science Department Stanford University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Computer Science Department Stanford University",
+        "institution_ids": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5100409994",
+       "display_name": "Jian Zhang",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-7240-3541",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-7240-3541",
+        "https://orcid.org/0009-0004-9281-8869"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I97018004",
+        "display_name": "Stanford University",
+        "ror": "https://ror.org/00f54p054",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jian Zhang",
+      "raw_affiliation_strings": [
+       "Computer Science Department Stanford University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Computer Science Department Stanford University",
+        "institution_ids": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5060537142",
+       "display_name": "Konstantin Lopyrev",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I97018004",
+        "display_name": "Stanford University",
+        "ror": "https://ror.org/00f54p054",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Konstantin Lopyrev",
+      "raw_affiliation_strings": [
+       "Computer Science Department Stanford University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Computer Science Department Stanford University",
+        "institution_ids": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5025255782",
+       "display_name": "Percy Liang",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-0458-6139",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-0458-6139"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I97018004",
+        "display_name": "Stanford University",
+        "ror": "https://ror.org/00f54p054",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Percy Liang",
+      "raw_affiliation_strings": [
+       "Computer Science Department Stanford University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Computer Science Department Stanford University",
+        "institution_ids": [
+         "https://openalex.org/I97018004"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": []
+   },
+   {
+    "id": "https://openalex.org/W4252076394",
+    "doi": "https://doi.org/10.1561/1500000019",
+    "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+    "display_name": "The Probabilistic Relevance Framework: BM25 and Beyond",
+    "publication_year": 2009,
+    "publication_date": "2009-09-17",
+    "type": "article",
+    "cited_by_count": 8663,
+    "open_access": {
+     "is_oa": false,
+     "oa_status": "closed",
+     "oa_url": null,
+     "any_repository_has_fulltext": false
+    },
+    "primary_location": {
+     "id": "doi:10.1561/1500000019",
+     "doi": "https://doi.org/10.1561/1500000019",
+     "is_oa": false,
+     "landing_page_url": "https://doi.org/10.1561/1500000019",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S197106261",
+      "display_name": "Foundations and Trends® in Information Retrieval",
+      "issn_l": "1554-0669",
+      "issn": [
+       "1554-0669",
+       "1554-0677"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "cwts-core",
+       "dongbi-c",
+       "jufo-3",
+       "norway-1",
+       "poland-140",
+       "russia-white-list-1"
+      ],
+      "host_organization": "https://openalex.org/P4310318575",
+      "host_organization_name": "Now Publishers",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310318575",
+       "https://openalex.org/P4310319811"
+      ],
+      "host_organization_lineage_names": [
+       "Now Publishers",
+       "Emerald Publishing Limited"
+      ],
+      "type": "journal"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Foundations and Trends® in Information Retrieval",
+     "raw_type": "journal-article"
+    },
+    "best_oa_location": null,
+    "ids": {
+     "openalex": "https://openalex.org/W4252076394",
+     "doi": "https://doi.org/10.1561/1500000019"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5081925956",
+       "display_name": "Stephen E. Robertson",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-4115-6215",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-4115-6215"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210164937",
+        "display_name": "Microsoft Research (United Kingdom)",
+        "ror": "https://ror.org/05k87vq12",
+        "country_code": "GB",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1290206253",
+         "https://openalex.org/I4210164937"
+        ]
+       }
+      ],
+      "countries": [
+       "GB"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Stephen Robertson",
+      "raw_affiliation_strings": [
+       "Microsoft Research , 7 J J Thomson Avenue, Cambridge CB3 0FB, UK",
+       "Microsoft Research, UK"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Microsoft Research , 7 J J Thomson Avenue, Cambridge CB3 0FB, UK",
+        "institution_ids": [
+         "https://openalex.org/I4210164937"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Microsoft Research, UK",
+        "institution_ids": [
+         "https://openalex.org/I4210164937"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5086495684",
+       "display_name": "Hugo Zaragoza",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2800095910",
+        "display_name": "Yahoo (Spain)",
+        "ror": "https://ror.org/03gq8sg42",
+        "country_code": "ES",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2800095910",
+         "https://openalex.org/I4210134091"
+        ]
+       }
+      ],
+      "countries": [
+       "ES"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Hugo Zaragoza",
+      "raw_affiliation_strings": [
+       "Yahoo! Research, Av. Diagonal 177, Barcelona 08028, Spain",
+       "Yahoo! Research, Spain"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Yahoo! Research, Av. Diagonal 177, Barcelona 08028, Spain",
+        "institution_ids": []
+       },
+       {
+        "raw_affiliation_string": "Yahoo! Research, Spain",
+        "institution_ids": [
+         "https://openalex.org/I2800095910"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2143331230"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W2912924812",
+    "doi": "https://doi.org/10.1162/tacl_a_00276",
+    "title": "Natural Questions: A Benchmark for Question Answering Research",
+    "display_name": "Natural Questions: A Benchmark for Question Answering Research",
+    "publication_year": 2019,
+    "publication_date": "2019-08-02",
+    "type": "article",
+    "cited_by_count": 5946,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://www.mitpressjournals.org/doi/pdf/10.1162/tacl_a_00276",
+     "any_repository_has_fulltext": false
+    },
+    "primary_location": {
+     "id": "doi:10.1162/tacl_a_00276",
+     "doi": "https://doi.org/10.1162/tacl_a_00276",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.1162/tacl_a_00276",
+     "pdf_url": "https://www.mitpressjournals.org/doi/pdf/10.1162/tacl_a_00276",
+     "source": {
+      "id": "https://openalex.org/S2729999759",
+      "display_name": "Transactions of the Association for Computational Linguistics",
+      "issn_l": "2307-387X",
+      "issn": [
+       "2307-387X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "ccf-b",
+       "cwts-core",
+       "doaj",
+       "dongbi-b",
+       "jufo-1",
+       "norway-2",
+       "poland-20",
+       "russia-white-list-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Transactions of the Association for Computational Linguistics",
+     "raw_type": "journal-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.1162/tacl_a_00276",
+     "doi": "https://doi.org/10.1162/tacl_a_00276",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.1162/tacl_a_00276",
+     "pdf_url": "https://www.mitpressjournals.org/doi/pdf/10.1162/tacl_a_00276",
+     "source": {
+      "id": "https://openalex.org/S2729999759",
+      "display_name": "Transactions of the Association for Computational Linguistics",
+      "issn_l": "2307-387X",
+      "issn": [
+       "2307-387X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "ccf-b",
+       "cwts-core",
+       "doaj",
+       "dongbi-b",
+       "jufo-1",
+       "norway-2",
+       "poland-20",
+       "russia-white-list-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Transactions of the Association for Computational Linguistics",
+     "raw_type": "journal-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W2912924812",
+     "doi": "https://doi.org/10.1162/tacl_a_00276",
+     "mag": "2912924812"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5011150187",
+       "display_name": "Tom Kwiatkowski",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Tom Kwiatkowski",
+      "raw_affiliation_strings": [
+       "Google Research",
+       "Google Research, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google Research",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Google Research, United States",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5019552678",
+       "display_name": "Jennimaria Palomaki",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jennimaria Palomaki",
+      "raw_affiliation_strings": [
+       "Google Research",
+       "Google Research, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google Research",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Google Research, United States",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5085764332",
+       "display_name": "Olivia Redfield",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Olivia Redfield",
+      "raw_affiliation_strings": [
+       "Google Research",
+       "Google Research, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google Research",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Google Research, United States",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5079061237",
+       "display_name": "Michael Collins",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-0997-1527",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-0997-1527"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Michael Collins",
+      "raw_affiliation_strings": [
+       "Google Research",
+       "Google Research, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google Research",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Google Research, United States",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5109937799",
+       "display_name": "Ankur P. Parikh",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1291425158",
+        "display_name": "Google (United States)",
+        "ror": "https://ror.org/00njsd438",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1291425158",
+         "https://openalex.org/I4210128969"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ankur Parikh",
+      "raw_affiliation_strings": [
+       "Google Research",
+       "Google Research, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Google Research",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Google Research, United States",
+        "institution_ids": [
+         "https://openalex.org/I1291425158"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2963748441"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W2612431505",
+    "doi": "https://doi.org/10.18653/v1/p17-1147",
+    "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension",
+    "display_name": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension",
+    "publication_year": 2017,
+    "publication_date": "2017-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 5151,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://www.aclweb.org/anthology/P17-1147.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/p17-1147",
+     "doi": "https://doi.org/10.18653/v1/p17-1147",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/p17-1147",
+     "pdf_url": "https://www.aclweb.org/anthology/P17-1147.pdf",
+     "source": {
+      "id": "https://openalex.org/S4393915740",
+      "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "issn_l": "0736-587X",
+      "issn": [
+       "0736-587X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/p17-1147",
+     "doi": "https://doi.org/10.18653/v1/p17-1147",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/p17-1147",
+     "pdf_url": "https://www.aclweb.org/anthology/P17-1147.pdf",
+     "source": {
+      "id": "https://openalex.org/S4393915740",
+      "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+      "issn_l": "0736-587X",
+      "issn": [
+       "0736-587X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W2612431505",
+     "doi": "https://doi.org/10.18653/v1/p17-1147",
+     "mag": "2612431505",
+     "arxiv": "https://arxiv.org/abs/1705.03551"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": null,
+       "display_name": "Mandar Joshi",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201448701",
+        "display_name": "University of Washington",
+        "ror": "https://ror.org/00cvxb145",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Mandar Joshi",
+      "raw_affiliation_strings": [
+       "School of Computer Science & Engineering , Univ. of Washington , Seattle , WA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "School of Computer Science & Engineering , Univ. of Washington , Seattle , WA",
+        "institution_ids": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5035142405",
+       "display_name": "Eunsol Choi",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-3607-9104",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-3607-9104"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201448701",
+        "display_name": "University of Washington",
+        "ror": "https://ror.org/00cvxb145",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Eunsol Choi",
+      "raw_affiliation_strings": [
+       "School of Computer Science & Engineering , Univ. of Washington , Seattle , WA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "School of Computer Science & Engineering , Univ. of Washington , Seattle , WA",
+        "institution_ids": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5085011940",
+       "display_name": "Daniel S. Weld",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-3255-0109",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-3255-0109"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201448701",
+        "display_name": "University of Washington",
+        "ror": "https://ror.org/00cvxb145",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Daniel Weld",
+      "raw_affiliation_strings": [
+       "School of Computer Science & Engineering , Univ. of Washington , Seattle , WA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "School of Computer Science & Engineering , Univ. of Washington , Seattle , WA",
+        "institution_ids": [
+         "https://openalex.org/I201448701"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5067919401",
+       "display_name": "Luke Zettlemoyer",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0008-8296-0764",
+       "observed_orcids": [
+        "https://orcid.org/0009-0008-8296-0764"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210156221",
+        "display_name": "Allen Institute for Artificial Intelligence",
+        "ror": "https://ror.org/05w520734",
+        "country_code": "US",
+        "type": "nonprofit",
+        "lineage": [
+         "https://openalex.org/I4210156221"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Luke Zettlemoyer",
+      "raw_affiliation_strings": [
+       "Allen Institute for Artificial Intelligence , Seattle , WA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Allen Institute for Artificial Intelligence , Seattle , WA",
+        "institution_ids": [
+         "https://openalex.org/I4210156221"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2963748441"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W2143331230",
+    "doi": "https://doi.org/10.1145/1102351.1102363",
+    "title": "Learning to rank using gradient descent",
+    "display_name": "Learning to rank using gradient descent",
+    "publication_year": 2005,
+    "publication_date": "2005-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 3709,
+    "open_access": {
+     "is_oa": false,
+     "oa_status": "closed",
+     "oa_url": null,
+     "any_repository_has_fulltext": false
+    },
+    "primary_location": {
+     "id": "doi:10.1145/1102351.1102363",
+     "doi": "https://doi.org/10.1145/1102351.1102363",
+     "is_oa": false,
+     "landing_page_url": "https://doi.org/10.1145/1102351.1102363",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4306419644",
+      "display_name": "International Conference on Machine Learning",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [],
+      "host_organization_lineage_names": [],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 22nd international conference on Machine learning - ICML '05",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": null,
+    "ids": {
+     "openalex": "https://openalex.org/W2143331230",
+     "doi": "https://doi.org/10.1145/1102351.1102363",
+     "mag": "2143331230"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5069708056",
+       "display_name": "Chris J. C. Burges",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1290206253",
+        "display_name": "Microsoft (United States)",
+        "ror": "https://ror.org/00d0nc645",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Chris Burges",
+      "raw_affiliation_strings": [
+       "Microsoft Research, One Microsoft Way, Redmond, WA,"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Microsoft Research, One Microsoft Way, Redmond, WA,",
+        "institution_ids": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5021611531",
+       "display_name": "Tal Shaked",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1290206253",
+        "display_name": "Microsoft (United States)",
+        "ror": "https://ror.org/00d0nc645",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Tal Shaked",
+      "raw_affiliation_strings": [
+       "Microsoft Research, One Microsoft Way, Redmond, WA,"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Microsoft Research, One Microsoft Way, Redmond, WA,",
+        "institution_ids": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5051521472",
+       "display_name": "Erin Renshaw",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1290206253",
+        "display_name": "Microsoft (United States)",
+        "ror": "https://ror.org/00d0nc645",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Erin Renshaw",
+      "raw_affiliation_strings": [
+       "Microsoft Research, One Microsoft Way, Redmond, WA,"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Microsoft Research, One Microsoft Way, Redmond, WA,",
+        "institution_ids": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5041359459",
+       "display_name": "Ari Lazier",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1290206253",
+        "display_name": "Microsoft (United States)",
+        "ror": "https://ror.org/00d0nc645",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ari Lazier",
+      "raw_affiliation_strings": [
+       "[Microsoft, One Microsoft Way, Redmond, WA]"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "[Microsoft, One Microsoft Way, Redmond, WA]",
+        "institution_ids": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5074486494",
+       "display_name": "Matt Deeds",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1290206253",
+        "display_name": "Microsoft (United States)",
+        "ror": "https://ror.org/00d0nc645",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Matt Deeds",
+      "raw_affiliation_strings": [
+       "[Microsoft, One Microsoft Way, Redmond, WA]"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "[Microsoft, One Microsoft Way, Redmond, WA]",
+        "institution_ids": [
+         "https://openalex.org/I1290206253"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": []
+   }
+  ],
+  "group_by": []
+ },
+ "cites:W3015883388": {
+  "meta": {
+   "count": 9401,
+   "cost_usd": 0.0001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/W3098425262",
+    "doi": "https://doi.org/10.48550/arxiv.2005.11401",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "display_name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "publication_year": 2020,
+    "publication_date": "2020-12-06",
+    "type": "conference-paper",
+    "cited_by_count": 31131,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:proceedings.neurips.cc:2020/6b493230205f780e1bc26945df7481e5",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+     "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363606243",
+      "display_name": "neural information processing systems",
+      "issn_l": "1049-5258",
+      "issn": [
+       "1049-5258"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "cwts-core",
+       "norway-2"
+      ],
+      "host_organization": "https://openalex.org/P4404678063",
+      "host_organization_name": "Neural Information Processing Systems Foundation",
+      "host_organization_lineage": [
+       "https://openalex.org/P4404678063"
+      ],
+      "host_organization_lineage_names": [
+       "Neural Information Processing Systems Foundation"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Advances in Neural Information Processing Systems 33",
+     "raw_type": "info:eu-repo/semantics/conferenceObject"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:proceedings.neurips.cc:2020/6b493230205f780e1bc26945df7481e5",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+     "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363606243",
+      "display_name": "neural information processing systems",
+      "issn_l": "1049-5258",
+      "issn": [
+       "1049-5258"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "cwts-core",
+       "norway-2"
+      ],
+      "host_organization": "https://openalex.org/P4404678063",
+      "host_organization_name": "Neural Information Processing Systems Foundation",
+      "host_organization_lineage": [
+       "https://openalex.org/P4404678063"
+      ],
+      "host_organization_lineage_names": [
+       "Neural Information Processing Systems Foundation"
+      ],
+      "type": "conference"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Advances in Neural Information Processing Systems 33",
+     "raw_type": "info:eu-repo/semantics/conferenceObject"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W3098425262",
+     "doi": "https://doi.org/10.48550/arxiv.2005.11401",
+     "mag": "3098425262",
+     "arxiv": "https://arxiv.org/abs/2005.11401"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5063377058",
+       "display_name": "Patrick Lewis",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-2192-9543",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-2192-9543"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lewis, Patrick",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5091112967",
+       "display_name": "Ethan Perez",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Perez, Ethan",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "New York University, New York, United States"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "New York University, New York, United States",
+        "institution_ids": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5055847471",
+       "display_name": "Aleksandra Piktus",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Piktus, Aleksandra",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5093091829",
+       "display_name": "Fabio Petroni",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0005-5996-9830",
+       "observed_orcids": [
+        "https://orcid.org/0009-0005-5996-9830"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Petroni, Fabio",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5032508066",
+       "display_name": "Vladimir Karpukhin",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2252078561",
+        "display_name": "Meta (Israel)",
+        "ror": "https://ror.org/02388em19",
+        "country_code": "IL",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2252078561",
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I45129253",
+        "display_name": "University College London",
+        "ror": "https://ror.org/02jx3x895",
+        "country_code": "GB",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I124357947",
+         "https://openalex.org/I45129253"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I57206974",
+        "display_name": "New York University",
+        "ror": "https://ror.org/0190ak572",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I57206974"
+        ]
+       }
+      ],
+      "countries": [
+       "GB",
+       "IL",
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Karpukhin, Vladimir",
+      "raw_affiliation_strings": [
+       "Facebook AI Research ; University College London ; New York University ;",
+       "Meta (Israel), Tel Aviv, Israel"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook AI Research ; University College London ; New York University ;",
+        "institution_ids": [
+         "https://openalex.org/I4210114444",
+         "https://openalex.org/I45129253",
+         "https://openalex.org/I57206974"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Meta (Israel), Tel Aviv, Israel",
+        "institution_ids": [
+         "https://openalex.org/I2252078561"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2912924812",
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W2982399380",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W4252076394"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W3195577433",
+    "doi": "https://doi.org/10.48550/arxiv.2108.07258",
+    "title": "On the Opportunities and Risks of Foundation Models",
+    "display_name": "On the Opportunities and Risks of Foundation Models",
+    "publication_year": 2021,
+    "publication_date": "2021-08-16",
+    "type": "preprint",
+    "cited_by_count": 13258,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2108.07258",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:arXiv.org:2108.07258",
+     "doi": "https://doi.org/10.48550/arxiv.2108.07258",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2108.07258",
+     "pdf_url": "https://arxiv.org/pdf/2108.07258",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "other-oa",
+     "license_id": "https://openalex.org/licenses/other-oa",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:arXiv.org:2108.07258",
+     "doi": "https://doi.org/10.48550/arxiv.2108.07258",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2108.07258",
+     "pdf_url": "https://arxiv.org/pdf/2108.07258",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "other-oa",
+     "license_id": "https://openalex.org/licenses/other-oa",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W3195577433",
+     "doi": "https://doi.org/10.48550/arxiv.2108.07258",
+     "mag": "3195577433",
+     "arxiv": "https://arxiv.org/abs/2108.07258"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5069576651",
+       "display_name": "Rishi Bommasani",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-9616-5138",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-9616-5138"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Bommasani, Rishi",
+      "raw_affiliation_strings": [
+       "Center for Research on Foundation Models (CRFM)"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Center for Research on Foundation Models (CRFM)",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5027693232",
+       "display_name": "Drew A. Hudson",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Hudson, Drew A.",
+      "raw_affiliation_strings": [
+       "Center for Research on Foundation Models (CRFM)"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Center for Research on Foundation Models (CRFM)",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5015355317",
+       "display_name": "Ehsan Adeli",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-0579-7763",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-0579-7763"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Adeli, Ehsan",
+      "raw_affiliation_strings": [
+       "Center for Research on Foundation Models (CRFM)"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Center for Research on Foundation Models (CRFM)",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5084043782",
+       "display_name": "Russ Biagio Altman",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-3859-2905",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-3859-2905"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Altman, Russ",
+      "raw_affiliation_strings": [
+       "Center for Research on Foundation Models (CRFM)"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Center for Research on Foundation Models (CRFM)",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5055978130",
+       "display_name": "Simran Arora",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0002-5271-2117",
+       "observed_orcids": [
+        "https://orcid.org/0009-0002-5271-2117"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Arora, Simran",
+      "raw_affiliation_strings": [
+       "Center for Research on Foundation Models (CRFM)"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Center for Research on Foundation Models (CRFM)",
+        "institution_ids": []
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2963748441",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W2982399380",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3098425262"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W4389984066",
+    "doi": "https://doi.org/10.48550/arxiv.2312.10997",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "display_name": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "publication_year": 2023,
+    "publication_date": "2023-12-18",
+    "type": "preprint",
+    "cited_by_count": 9419,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2312.10997",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:arXiv.org:2312.10997",
+     "doi": "https://doi.org/10.48550/arxiv.2312.10997",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2312.10997",
+     "pdf_url": "https://arxiv.org/pdf/2312.10997",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:arXiv.org:2312.10997",
+     "doi": "https://doi.org/10.48550/arxiv.2312.10997",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2312.10997",
+     "pdf_url": "https://arxiv.org/pdf/2312.10997",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W4389984066",
+     "doi": "https://doi.org/10.48550/arxiv.2312.10997",
+     "arxiv": "https://arxiv.org/abs/2312.10997"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5102001778",
+       "display_name": "Yunfan Gao",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-7932-2752",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-7932-2752"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I116953780",
+        "display_name": "Tongji University",
+        "ror": "https://ror.org/03rc6as71",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I116953780"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Gao, Yunfan",
+      "raw_affiliation_strings": [
+       "Shanghai Research Institute for Intelligent Autonomous Systems , Tongji University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Shanghai Research Institute for Intelligent Autonomous Systems , Tongji University",
+        "institution_ids": [
+         "https://openalex.org/I116953780"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5001877137",
+       "display_name": "Yun Xiong",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-8575-5415",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-8575-5415"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I24943067",
+        "display_name": "Fudan University",
+        "ror": "https://ror.org/013q1eq08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Xiong, Yun",
+      "raw_affiliation_strings": [
+       "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University",
+        "institution_ids": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5101581913",
+       "display_name": "Xinyu Gao",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-7654-3800",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-7654-3800"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I24943067",
+        "display_name": "Fudan University",
+        "ror": "https://ror.org/013q1eq08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Gao, Xinyu",
+      "raw_affiliation_strings": [
+       "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University",
+        "institution_ids": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5109666673",
+       "display_name": "Kangxiang Jia",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0001-0054-5049",
+       "observed_orcids": [
+        "https://orcid.org/0009-0001-0054-5049"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I24943067",
+        "display_name": "Fudan University",
+        "ror": "https://ror.org/013q1eq08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jia, Kangxiang",
+      "raw_affiliation_strings": [
+       "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University",
+        "institution_ids": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5104217086",
+       "display_name": "Jinliu Pan",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I24943067",
+        "display_name": "Fudan University",
+        "ror": "https://ror.org/013q1eq08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Pan, Jinliu",
+      "raw_affiliation_strings": [
+       "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Shanghai Key Laboratory of Data Science , School of Computer Science , Fudan University",
+        "institution_ids": [
+         "https://openalex.org/I24943067"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2912924812",
+     "https://openalex.org/W2963748441",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3098425262",
+     "https://openalex.org/W4226227340",
+     "https://openalex.org/W4387636003"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W4404534210",
+    "doi": "https://doi.org/10.1145/3703155",
+    "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+    "display_name": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+    "publication_year": 2025,
+    "publication_date": "2025-01-24",
+    "type": "article",
+    "cited_by_count": 7822,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2311.05232",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.1145/3703155",
+     "doi": "https://doi.org/10.1145/3703155",
+     "is_oa": false,
+     "landing_page_url": "https://doi.org/10.1145/3703155",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4394735545",
+      "display_name": "ACM Transactions on Information Systems",
+      "issn_l": "1046-8188",
+      "issn": [
+       "1046-8188",
+       "1558-2868"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+       "abdc-c",
+       "anvur-class-a",
+       "anvur-scientific",
+       "ccf-a",
+       "cwts-core",
+       "dongbi-a",
+       "jufo-3",
+       "norway-2",
+       "poland-140",
+       "russia-white-list-1",
+       "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319798",
+      "host_organization_name": "Association for Computing Machinery",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310319798"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computing Machinery"
+      ],
+      "type": "journal"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "ACM Transactions on Information Systems",
+     "raw_type": "journal-article"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:arXiv.org:2311.05232",
+     "doi": "https://doi.org/10.48550/arxiv.2311.05232",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2311.05232",
+     "pdf_url": "https://arxiv.org/pdf/2311.05232",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W4404534210",
+     "doi": "https://doi.org/10.1145/3703155",
+     "arxiv": "https://arxiv.org/abs/2311.05232"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": null,
+       "display_name": "Lei Huang",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0002-9650-8353",
+       "observed_orcids": [
+        "https://orcid.org/0009-0002-9650-8353"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I204983213",
+        "display_name": "Harbin Institute of Technology",
+        "ror": "https://ror.org/01yqg2h08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lei Huang",
+      "raw_affiliation_strings": [
+       "Harbin Institute of Technology, Harbin, China",
+       "Harbin Institute of Technology, China"
+      ],
+      "raw_orcid": "https://orcid.org/0009-0002-9650-8353",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, Harbin, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5055989750",
+       "display_name": "Weijiang Yu",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-7449-3093",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-7449-3093"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I2250955327",
+        "display_name": "Huawei Technologies (China)",
+        "ror": "https://ror.org/00cmhce21",
+        "country_code": "CN",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I2250955327"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Weijiang Yu",
+      "raw_affiliation_strings": [
+       "Huawei Inc., Shenzhen, China",
+       "Huawei Inc., China"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-7449-3093",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Huawei Inc., Shenzhen, China",
+        "institution_ids": [
+         "https://openalex.org/I2250955327"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Huawei Inc., China",
+        "institution_ids": [
+         "https://openalex.org/I2250955327"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5111073904",
+       "display_name": "Weitao Ma",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0007-8631-3858",
+       "observed_orcids": [
+        "https://orcid.org/0009-0007-8631-3858"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I204983213",
+        "display_name": "Harbin Institute of Technology",
+        "ror": "https://ror.org/01yqg2h08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Weitao Ma",
+      "raw_affiliation_strings": [
+       "Harbin Institute of Technology, Harbin, China",
+       "Harbin Institute of Technology, China"
+      ],
+      "raw_orcid": "https://orcid.org/0009-0007-8631-3858",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, Harbin, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5125706790",
+       "display_name": "Weihong Zhong",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0002-4063-668X",
+       "observed_orcids": [
+        "https://orcid.org/0009-0002-4063-668X"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I204983213",
+        "display_name": "Harbin Institute of Technology",
+        "ror": "https://ror.org/01yqg2h08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Weihong Zhong",
+      "raw_affiliation_strings": [
+       "Harbin Institute of Technology, Harbin, China",
+       "Harbin Institute of Technology, China"
+      ],
+      "raw_orcid": "https://orcid.org/0009-0002-4063-668X",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, Harbin, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5007059246",
+       "display_name": "Zhangyin Feng",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5909-1339",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5909-1339",
+        "https://orcid.org/0009-0002-8126-8190"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I204983213",
+        "display_name": "Harbin Institute of Technology",
+        "ror": "https://ror.org/01yqg2h08",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Zhangyin Feng",
+      "raw_affiliation_strings": [
+       "Harbin Institute of Technology, Harbin, China",
+       "Harbin Institute of Technology, China"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0001-5909-1339",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, Harbin, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Harbin Institute of Technology, China",
+        "institution_ids": [
+         "https://openalex.org/I204983213"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W2982399380",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3098425262",
+     "https://openalex.org/W3156636935",
+     "https://openalex.org/W4392679398"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W4392679398",
+    "doi": "https://doi.org/10.48550/arxiv.2403.05530",
+    "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+    "display_name": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+    "publication_year": 2024,
+    "publication_date": "2024-03-08",
+    "type": "preprint",
+    "cited_by_count": 5880,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2403.05530",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:arXiv.org:2403.05530",
+     "doi": "https://doi.org/10.48550/arxiv.2403.05530",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2403.05530",
+     "pdf_url": "https://arxiv.org/pdf/2403.05530",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:arXiv.org:2403.05530",
+     "doi": "https://doi.org/10.48550/arxiv.2403.05530",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2403.05530",
+     "pdf_url": "https://arxiv.org/pdf/2403.05530",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W4392679398",
+     "doi": "https://doi.org/10.48550/arxiv.2403.05530",
+     "arxiv": "https://arxiv.org/abs/2403.05530"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5113077259",
+       "display_name": "Gemini Robotics Team",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Gemini Team",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5040662871",
+       "display_name": "Petko Georgiev",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Georgiev, Petko",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5098085577",
+       "display_name": "Ving Ian Lei",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lei, Ving Ian",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5049033662",
+       "display_name": "Ryan Burnell",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-1851-6000",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-1851-6000"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Burnell, Ryan",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5166002965",
+       "display_name": "Libin Bai",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Bai, Libin",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W3015883388"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W3156636935",
+    "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.552",
+    "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+    "display_name": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
+    "publication_year": 2021,
+    "publication_date": "2021-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 5782,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://aclanthology.org/2021.emnlp-main.552.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/2021.emnlp-main.552",
+     "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.552",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2021.emnlp-main.552",
+     "pdf_url": "https://aclanthology.org/2021.emnlp-main.552.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/2021.emnlp-main.552",
+     "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.552",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2021.emnlp-main.552",
+     "pdf_url": "https://aclanthology.org/2021.emnlp-main.552.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363608991",
+      "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W3156636935",
+     "doi": "https://doi.org/10.18653/v1/2021.emnlp-main.552",
+     "mag": "3156636935",
+     "arxiv": "https://arxiv.org/abs/2104.08821"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5006863331",
+       "display_name": "Tianyu Gao",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-5178-0866",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-5178-0866"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I99065089",
+        "display_name": "Tsinghua University",
+        "ror": "https://ror.org/03cve4549",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I99065089"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Tianyu Gao",
+      "raw_affiliation_strings": [
+       "Institute for Interdisciplinary Information Sciences , Tsinghua University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Institute for Interdisciplinary Information Sciences , Tsinghua University",
+        "institution_ids": [
+         "https://openalex.org/I99065089"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5065739587",
+       "display_name": "Xingcheng Yao",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5065-3016",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5065-3016"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I20089843",
+        "display_name": "Princeton University",
+        "ror": "https://ror.org/00hx57361",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I20089843"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Xingcheng Yao",
+      "raw_affiliation_strings": [
+       "Department of Computer Science , Princeton University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Computer Science , Princeton University",
+        "institution_ids": [
+         "https://openalex.org/I20089843"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5051064208",
+       "display_name": "Danqi Chen",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-6226-6838",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-6226-6838"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I99065089",
+        "display_name": "Tsinghua University",
+        "ror": "https://ror.org/03cve4549",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I99065089"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Danqi Chen",
+      "raw_affiliation_strings": [
+       "Institute for Interdisciplinary Information Sciences , Tsinghua University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Institute for Interdisciplinary Information Sciences , Tsinghua University",
+        "institution_ids": [
+         "https://openalex.org/I99065089"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W3015883388"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W4402670856",
+    "doi": "https://doi.org/10.18653/v1/2024.findings-acl.137",
+    "title": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+    "display_name": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+    "publication_year": 2024,
+    "publication_date": "2024-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 3568,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://aclanthology.org/2024.findings-acl.137.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/2024.findings-acl.137",
+     "doi": "https://doi.org/10.18653/v1/2024.findings-acl.137",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2024.findings-acl.137",
+     "pdf_url": "https://aclanthology.org/2024.findings-acl.137.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363605144",
+      "display_name": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Findings of the Association for Computational Linguistics ACL 2024",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/2024.findings-acl.137",
+     "doi": "https://doi.org/10.18653/v1/2024.findings-acl.137",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2024.findings-acl.137",
+     "pdf_url": "https://aclanthology.org/2024.findings-acl.137.pdf",
+     "source": {
+      "id": "https://openalex.org/S4363605144",
+      "display_name": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Findings of the Association for Computational Linguistics ACL 2024",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W4402670856",
+     "doi": "https://doi.org/10.18653/v1/2024.findings-acl.137",
+     "arxiv": "https://arxiv.org/abs/2402.03216"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5036245980",
+       "display_name": "Jianlyu Chen",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I126520041",
+        "display_name": "University of Science and Technology of China",
+        "ror": "https://ror.org/04c4dkn09",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I126520041",
+         "https://openalex.org/I19820366"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jianlyu Chen",
+      "raw_affiliation_strings": [
+       "♣ University of Science and Technology of China"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "♣ University of Science and Technology of China",
+        "institution_ids": [
+         "https://openalex.org/I126520041"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5044147794",
+       "display_name": "Shitao Xiao",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-2567-6843",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-2567-6843"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I126520041",
+        "display_name": "University of Science and Technology of China",
+        "ror": "https://ror.org/04c4dkn09",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I126520041",
+         "https://openalex.org/I19820366"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Shitao Xiao",
+      "raw_affiliation_strings": [
+       "♣ University of Science and Technology of China"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "♣ University of Science and Technology of China",
+        "institution_ids": [
+         "https://openalex.org/I126520041"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5074258457",
+       "display_name": "Peitian Zhang",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0007-1926-7433",
+       "observed_orcids": [
+        "https://orcid.org/0009-0007-1926-7433"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I126520041",
+        "display_name": "University of Science and Technology of China",
+        "ror": "https://ror.org/04c4dkn09",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I126520041",
+         "https://openalex.org/I19820366"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Peitian Zhang",
+      "raw_affiliation_strings": [
+       "♣ University of Science and Technology of China"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "♣ University of Science and Technology of China",
+        "institution_ids": [
+         "https://openalex.org/I126520041"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5126970740",
+       "display_name": "Kun Luo",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I126520041",
+        "display_name": "University of Science and Technology of China",
+        "ror": "https://ror.org/04c4dkn09",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I126520041",
+         "https://openalex.org/I19820366"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Kun Luo",
+      "raw_affiliation_strings": [
+       "♣ University of Science and Technology of China"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "♣ University of Science and Technology of China",
+        "institution_ids": [
+         "https://openalex.org/I126520041"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5085254654",
+       "display_name": "Defu Lian",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-3507-9607",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-3507-9607"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I126520041",
+        "display_name": "University of Science and Technology of China",
+        "ror": "https://ror.org/04c4dkn09",
+        "country_code": "CN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I126520041",
+         "https://openalex.org/I19820366"
+        ]
+       }
+      ],
+      "countries": [
+       "CN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Defu Lian",
+      "raw_affiliation_strings": [
+       "♣ University of Science and Technology of China"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "♣ University of Science and Technology of China",
+        "institution_ids": [
+         "https://openalex.org/I126520041"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2912924812",
+     "https://openalex.org/W2963748441",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3156636935",
+     "https://openalex.org/W4252076394"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W4387636003",
+    "doi": "https://doi.org/10.48550/arxiv.2310.08560",
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "display_name": "MemGPT: Towards LLMs as Operating Systems",
+    "publication_year": 2023,
+    "publication_date": "2023-10-12",
+    "type": "preprint",
+    "cited_by_count": 3065,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2310.08560",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:arXiv.org:2310.08560",
+     "doi": "https://doi.org/10.48550/arxiv.2310.08560",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2310.08560",
+     "pdf_url": "https://arxiv.org/pdf/2310.08560",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:arXiv.org:2310.08560",
+     "doi": "https://doi.org/10.48550/arxiv.2310.08560",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2310.08560",
+     "pdf_url": "https://arxiv.org/pdf/2310.08560",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W4387636003",
+     "doi": "https://doi.org/10.48550/arxiv.2310.08560",
+     "arxiv": "https://arxiv.org/abs/2310.08560"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5051213537",
+       "display_name": "Charles Packer",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Packer, Charles",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5069391235",
+       "display_name": "Sarah Wooders",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Wooders, Sarah",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5074764224",
+       "display_name": "Kevin Lin",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-1236-9847",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-1236-9847",
+        "https://orcid.org/0009-0006-9293-2498"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lin, Kevin",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5093063172",
+       "display_name": "Vivian Fang",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Fang, Vivian",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5022259826",
+       "display_name": "Shishir G. Patil",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-6835-388X",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-6835-388X"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Patil, Shishir G.",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3039017601",
+     "https://openalex.org/W3098425262",
+     "https://openalex.org/W4226227340"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W3039017601",
+    "doi": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+    "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+    "display_name": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+    "publication_year": 2021,
+    "publication_date": "2021-01-01",
+    "type": "conference-paper",
+    "cited_by_count": 2891,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "doi:10.18653/v1/2021.eacl-main.74",
+     "doi": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4306418011",
+      "display_name": "Conference of the European Chapter of the Association for Computational Linguistics",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume",
+     "raw_type": "proceedings-article"
+    },
+    "best_oa_location": {
+     "id": "doi:10.18653/v1/2021.eacl-main.74",
+     "doi": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4306418011",
+      "display_name": "Conference of the European Chapter of the Association for Computational Linguistics",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+       "Association for Computational Linguistics"
+      ],
+      "type": "conference"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume",
+     "raw_type": "proceedings-article"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W3039017601",
+     "doi": "https://doi.org/10.18653/v1/2021.eacl-main.74",
+     "mag": "3039017601",
+     "arxiv": "https://arxiv.org/abs/2007.01282"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5007815326",
+       "display_name": "Gautier Izacard",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Gautier Izacard",
+      "raw_affiliation_strings": [
+       "Facebook"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook",
+        "institution_ids": [
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5069316249",
+       "display_name": "Édouard Grave",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210114444",
+        "display_name": "Meta (United States)",
+        "ror": "https://ror.org/01zbnvs85",
+        "country_code": "US",
+        "type": "company",
+        "lineage": [
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Edouard Grave",
+      "raw_affiliation_strings": [
+       "Facebook"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Facebook",
+        "institution_ids": [
+         "https://openalex.org/I4210114444"
+        ]
+       }
+      ]
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W2912924812",
+     "https://openalex.org/W2963341956",
+     "https://openalex.org/W2963748441",
+     "https://openalex.org/W2981852735",
+     "https://openalex.org/W2982399380",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3098425262"
+    ]
+   },
+   {
+    "id": "https://openalex.org/W4226227340",
+    "doi": "https://doi.org/10.48550/arxiv.2112.09332",
+    "title": "WebGPT: Browser-assisted question-answering with human feedback",
+    "display_name": "WebGPT: Browser-assisted question-answering with human feedback",
+    "publication_year": 2021,
+    "publication_date": "2021-12-17",
+    "type": "preprint",
+    "cited_by_count": 2880,
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://arxiv.org/pdf/2112.09332",
+     "any_repository_has_fulltext": true
+    },
+    "primary_location": {
+     "id": "pmh:oai:arXiv.org:2112.09332",
+     "doi": "https://doi.org/10.48550/arxiv.2112.09332",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2112.09332",
+     "pdf_url": "https://arxiv.org/pdf/2112.09332",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "best_oa_location": {
+     "id": "pmh:oai:arXiv.org:2112.09332",
+     "doi": "https://doi.org/10.48550/arxiv.2112.09332",
+     "is_oa": true,
+     "landing_page_url": "http://arxiv.org/abs/2112.09332",
+     "pdf_url": "https://arxiv.org/pdf/2112.09332",
+     "source": {
+      "id": "https://openalex.org/S4306400194",
+      "display_name": "arXiv",
+      "issn_l": "2331-8422",
+      "issn": [
+       "2331-8422"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4402554005",
+      "host_organization_name": "arXiv",
+      "host_organization_lineage": [
+       "https://openalex.org/I4402554005"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": "text"
+    },
+    "ids": {
+     "openalex": "https://openalex.org/W4226227340",
+     "doi": "https://doi.org/10.48550/arxiv.2112.09332",
+     "arxiv": "https://arxiv.org/abs/2112.09332"
+    },
+    "language": "en",
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5165941552",
+       "display_name": "Reiichiro Nakano",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Nakano, Reiichiro",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5165941474",
+       "display_name": "Jacob Hilton",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Hilton, Jacob",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5082224513",
+       "display_name": "Suchir Balaji",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Balaji, Suchir",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5007570707",
+       "display_name": "Jeff Wu",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0004-6129-4425",
+       "observed_orcids": [
+        "https://orcid.org/0009-0004-6129-4425"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Wu, Jeff",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5068949174",
+       "display_name": "Long Ouyang",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Ouyang, Long",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "abstract_inverted_index": null,
+    "referenced_works": [
+     "https://openalex.org/W2612431505",
+     "https://openalex.org/W3015883388",
+     "https://openalex.org/W3098425262"
+    ]
+   }
+  ],
+  "group_by": []
+ },
+ "_note": "Recorded from api.openalex.org on 2026-12-14 (CC0). Trimmed for size: abstracts removed, authorships cut to 5, referenced_works kept only for works inside this fixture."
+}
