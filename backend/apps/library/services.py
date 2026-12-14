@@ -16,7 +16,15 @@ from apps.projects.models import Project
 from . import formats
 from .models import Collection, ImportBatch, LibraryItem, Note, Tag
 
-ITEM_PREFETCH = ("paper__authorships", "paper__identifiers", "paper__corpora", "collections", "tags", "projects")
+ITEM_PREFETCH = (
+    "paper__authorships",
+    "paper__identifiers",
+    "paper__corpora",
+    "collections",
+    "tags",
+    "projects",
+    "files",
+)
 
 
 # ---------------------------------------------------------------- lookups

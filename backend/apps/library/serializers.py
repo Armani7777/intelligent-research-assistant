@@ -13,6 +13,13 @@ class RefSerializer(serializers.Serializer):
     name = serializers.CharField()
 
 
+class ItemFileSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    filename = serializers.CharField()
+    status = serializers.CharField()
+    page_count = serializers.IntegerField(allow_null=True)
+
+
 class LibraryItemSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     status = serializers.ChoiceField(choices=LibraryItem.Status.choices)
@@ -21,6 +28,7 @@ class LibraryItemSerializer(serializers.Serializer):
     tags = RefSerializer(many=True)
     projects = serializers.SerializerMethodField()
     note_count = serializers.SerializerMethodField()
+    files = ItemFileSerializer(many=True)
     added_at = serializers.DateTimeField()
     updated_at = serializers.DateTimeField()
 

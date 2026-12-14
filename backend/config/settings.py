@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.projects",
     "apps.papers",
     "apps.library",
+    "apps.files",
 ]
 
 MIDDLEWARE = [
@@ -134,3 +135,18 @@ OPENALEX_BASE_URL = os.environ.get(
 
 # Reference imports send the file as JSON text (capped at 5 MB by the serializer).
 DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
+
+# ---- Background jobs (Redis is broker only; PostgreSQL stays authoritative)
+CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", "redis://localhost:6379/0")
+CELERY_TASK_ALWAYS_EAGER = os.environ.get("CELERY_TASK_ALWAYS_EAGER", "") == "1" or bool(
+    os.environ.get("PYTEST_VERSION")
+)
+CELERY_TASK_EAGER_PROPAGATES = False
+CELERY_TASK_ACKS_LATE = True
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_TASK_SOFT_TIME_LIMIT = 300
+CELERY_TASK_TIME_LIMIT = 360
+
+# ---- Private files: never under a served directory; read only through authorised views.
+PRIVATE_MEDIA_ROOT = Path(os.environ.get("IRA_PRIVATE_MEDIA_ROOT", BASE_DIR / "var" / "files"))
+PDF_MAX_BYTES = int(os.environ.get("IRA_PDF_MAX_BYTES", str(50 * 1024 * 1024)))

@@ -8,3 +8,7 @@ gunicorn==23.0.0
 httpx==0.29.0
 bibtexparser==2.1.0
 rispy==0.10.0
+celery==5.7.0
+redis==8.2.0
+pypdf==7.3.1
+cryptography==51.0.1  # pypdf AES decryption (Apache-2.0/BSD)

@@ -8,3 +8,5 @@ media/
 staticfiles/
 .pytest_cache/
 .ruff_cache/
+backend/var/
+test-results/

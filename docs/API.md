@@ -156,3 +156,30 @@ Every endpoint needs a session; unsafe methods need CSRF. Any id that is unknown
 
 ### Export
 - `GET /api/v1/library/export?format=bibtex|ris|csv&ids=<comma-separated item ids>&collection=&tag=&project=` → file download (`Content-Disposition: attachment`). BibTeX escapes `\ { } & % $ # _ ~ ^` and generates unique keys `<lastname><year><word>`; RIS uses `TY/TI/AU/PY/T2/DO/UR/AB/ER`; CSV columns `title,authors,year,venue,doi,arxiv_id,type,abstract,url,status,tags` with formula-injection protection (cells starting `= + - @ TAB CR` are prefixed with `'`).
+
+---
+
+## Phase 5 exact schemas (PDF files, parsing, highlights) — written before implementation, 2026-12-14
+
+Same rules as before: session + CSRF; any id that is unknown or belongs to another workspace → `404 not_found`.
+
+### Files
+`PaperFile = {id, library_item_id, filename, size_bytes, sha256, page_count|null, status, status_detail|null, parser: "pypdf-7.3.1"|null, text_pages|null, created_at, parsed_at|null}`
+- `status`: `queued` → `processing` → `ready` | `no_text` (no extractable text on any page; typically a scan — **OCR is not performed**) | `failed` (`status_detail` says why: encrypted, damaged, parser error).
+- `POST /api/v1/library/items/{item_id}/files` — `multipart/form-data` field `file`. Accepted only if: ≤ 50 MB, filename ends `.pdf`, bytes start with `%PDF-`, and pypdf can open it. → `201 PaperFile` (parsing queued). The same bytes already attached to this item → `200` with the existing file. Rejections → `400 fields.file`.
+- `GET /api/v1/library/items/{item_id}/files` → `PaperFile[]`.
+- `GET /api/v1/files/{id}` → `PaperFile`.
+- `GET /api/v1/files/{id}/content` → the PDF bytes; `Content-Type: application/pdf`, `Content-Disposition: inline`, `X-Content-Type-Options: nosniff`, `Cache-Control: private, no-store`, `Content-Security-Policy: sandbox`. No public URL exists; files are stored outside any served directory.
+- `POST /api/v1/files/{id}/reparse` → `202 PaperFile` (only when `failed` or `no_text`; otherwise `400`).
+- `DELETE /api/v1/files/{id}` → `204` (deletes highlights and stored bytes when no other file row uses them).
+
+### Extracted text (page-aware chunks, for search now and grounded answers in Phase 6)
+- `GET /api/v1/files/{id}/search?q=` (1–200 chars) → `{results: [{page, snippet, chunk_id}], total}` — case-insensitive substring over extracted text, max 100 hits, page order.
+- `Chunk = {id, page (1-based), index, text, char_start, char_end}`; provenance = (file id, sha256, page, character span, parser version).
+
+### Highlights
+`Highlight = {id, file_id, page, rects: [[x, y, w, h] …] (fractions of the page box, 0–1, ≤ 50 rects), quote (≤ 5000), color: yellow|green|blue|pink, comment (≤ 5000, plain text), created_at, updated_at}`
+- `GET /api/v1/files/{id}/highlights` → `Highlight[]` (page, then position order).
+- `POST /api/v1/files/{id}/highlights {page, rects, quote, color?, comment?}` → `201`. `page` must be within `page_count` when known.
+- `PATCH /api/v1/highlights/{id} {color?, comment?}` → `200`; `DELETE /api/v1/highlights/{id}` → `204`.
+- `LibraryItem` gains `files: [{id, filename, status, page_count}]`.
