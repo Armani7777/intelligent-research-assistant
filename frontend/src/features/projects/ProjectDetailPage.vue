@@ -13,6 +13,7 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import ProjectForm from './ProjectForm.vue'
 import ProjectSources from './ProjectSources.vue'
 import ProjectNotes from './ProjectNotes.vue'
+import Recommendations from '@/features/recommendations/Recommendations.vue'
 import { ApiError, type Project } from '@/lib/api/client'
 import { archiveProject, getProject, restoreProject, useProjectsStore } from '@/lib/projects'
 import { useWorkspaceStore } from '@/lib/workspace'
@@ -65,7 +66,7 @@ const later = { documents: 'Phase 7 (writing)' } as const
       </PageHeader>
       <TabsRoot :model-value="tab" @update:model-value="(v) => setTab(String(v))">
         <TabsList class="flex gap-4 border-b border-border">
-          <TabsTrigger v-for="tb in ['overview', 'sources', 'notes', 'documents']" :key="tb" :value="tb" :class="tabCls">{{ $t(`projects.tabs.${tb}`) }}</TabsTrigger>
+          <TabsTrigger v-for="tb in ['overview', 'sources', 'related', 'notes', 'documents']" :key="tb" :value="tb" :class="tabCls">{{ $t(`projects.tabs.${tb}`) }}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview" class="pt-4">
           <dl class="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
@@ -76,6 +77,7 @@ const later = { documents: 'Phase 7 (writing)' } as const
           </dl>
         </TabsContent>
         <TabsContent value="sources" class="pt-4"><ProjectSources :project-id="project.id" /></TabsContent>
+        <TabsContent value="related" class="pt-4"><Recommendations :project-id="project.id" /></TabsContent>
         <TabsContent value="notes" class="pt-4"><ProjectNotes :project-id="project.id" /></TabsContent>
         <TabsContent v-for="(when, tb) in later" :key="tb" :value="tb" class="pt-4">
           <EmptyState :title="$t('projects.comingIn', { when })" />

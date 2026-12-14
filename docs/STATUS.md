@@ -69,7 +69,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | 2026-12-13 | Phase 2 | Foundation complete; owner approved and asked to continue ("do everything necessary", 00:22 local). |
 | 2026-12-13 | Phase 3 | Metadata + search complete, checks pass (see Phase 3 handoff). Continuing to Phase 4. |
 | 2026-12-14 | Phase 4 — **MVP-A gate** | Library, notes, import/export complete; find → save → organise → export persists after reload (e2e). Approved by owner (decision card). |
-| 2026-12-14 | Phase 5 | PDF reading complete: real PDF read/annotate/reopen, failed and text-less parses visible, cross-user access denied (e2e with a real Celery worker). **Stopped for owner approval.** |
+| 2026-12-14 | Phase 5 | PDF reading complete: real PDF read/annotate/reopen, failed and text-less parses visible, cross-user access denied (e2e with a real Celery worker). Approved by owner (decision card: Phase 6 without AI for now). |
+| 2026-12-14 | Phase 6 (no AI provider) | Algorithm registry + run log, passage retrieval with page provenance, seed recommendations with swap test; assistant honestly "not configured". **Stopped for owner approval.** |
 
 ---
 
@@ -257,3 +258,30 @@ Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter
 **Known limits:** no OCR; find marks whole text lines, not exact characters; highlights cannot span two pages; no thumbnails/outline panel yet; one worker process in e2e.
 
 **Owner inputs still open:** B3 machine/Docker, B4 OpenAlex key (optional), B5 Crossref email (optional), **B6 LLM provider + monthly cap + consent — needed for Phase 6 (grounded assistant)**; without it Phase 6 can build retrieval and the recommendation baseline but must mark AI answers as unverified.
+
+
+---
+
+# Phase 6 handoff — Algorithm layer and assistant (without an AI provider)
+
+**Owner decision:** start Phase 6 without AI (D-032). Generated answers are therefore **not implemented and not claimed**; the master-plan gate item "real provider smoke test" is explicitly **unverified** until a provider, cap and consent are given (B6).
+
+**Implemented**
+- `apps/algorithms`: typed, versioned contracts (`PassageQuery/Passage`, `RecommendationRequest/RecommendedPaper`), a registry keyed by (capability, id) with the default chosen in settings (`IRA_RETRIEVAL_ALGORITHM`, `IRA_RECOMMENDATION_ALGORITHM`), and an `AlgorithmRun` log for every call (id, version, contract version, params, corpus snapshot, result count, latency, error — also on failure).
+- Retrieval `pg-fts-passages` v1: PostgreSQL FTS (`ts_rank_cd`, english) over your PDF chunks (new GIN index) and the abstracts of your saved papers; scope = whole library / project / one item; each PDF passage carries file, page and character span. Never crosses workspaces.
+- Recommendation `lexical-seed` v1: weighted seed terms (title ×2, abstract, stopwords removed) → OR query over the local corpus, `ts_rank`, `(score desc, id asc)`; excludes everything already in your library; returns the shared terms as reasons. `recency` v1 is a second registered algorithm used to prove that swapping needs no API/UI change.
+- `GET /assistant/status` → not configured. Frontend: new **Assistant** page (evidence finder: passages with highlighted terms, "PDF · page N", "Open at page N" into the reader), **Related** tab in projects, **Related papers** in the library side panel with Save buttons. No screen implies AI output.
+- Embeddings/pgvector **deferred** (no `vector` extension in the local PostgreSQL; model benchmark needs your machine, B3).
+
+**Commands run and actual results** (2026-12-14)
+| Command | Result |
+|---|---|
+| `pytest` | **140 passed, 1 skipped**. New 11: registry/defaults, assistant not configured, PDF passages with exact chunk provenance + deterministic order + run log, abstracts + item/project scope, **no cross-workspace passages, foreign scope ids 404**, stopword/term determinism, recommendations exclude library + seeds, sorted, reasons, repeatable, run log with corpus snapshot, **swap to `recency` with identical response shape**, unknown algorithm 400, default from settings, project seeds / empty project 400 / foreign 404, failed run logged |
+| `ruff`, `makemigrations --check`, `spectacular --validate --fail-on-warn` | pass |
+| `vue-tsc`, `eslint`, `vitest` | pass, pass, **7/7** (new: safe term marking) |
+| Playwright (real Django + Postgres + Celery worker) | **19 passed** on the final full run. New: attach PDF → Assistant shows "not configured", finds PDF passages with page and marked terms → "Open at page" opens the reader; no-match state; project Related → save one → next run has 2 seeds and excludes it; library panel shows 5 related papers. Axe check now includes `/app/assistant`. One earlier full run had a single failure in the older project flow test that did not reproduce in 4 further full/parallel runs; recorded as a possible flake to watch in CI. |
+| `SHOTS=1 SHOTS_DIR=phase6` | 12 screenshots in `docs/screenshots/phase6/` |
+
+**Not measured:** retrieval/recommendation quality (no labelled evaluation set yet; no score is shown as "accuracy"). **Not verified:** Docker Compose, GitHub CI, any LLM provider.
+
+**Next (needs owner input):** B6 — provider (e.g. Claude API), monthly cap and consent to send passages, to build grounded answers with citation validation on top of this retrieval; or continue to Phase 7 (writing workspace) without AI.

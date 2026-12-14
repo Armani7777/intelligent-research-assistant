@@ -6,6 +6,7 @@ import Badge from '@/components/ui/Badge.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import ItemNotes from '@/features/notes/ItemNotes.vue'
 import FileAttachments from '@/features/reader/FileAttachments.vue'
+import Recommendations from '@/features/recommendations/Recommendations.vue'
 import { deleteItem, READING_STATUSES, updateItem, useLibraryStore, type LibraryItem } from '@/lib/library'
 import { useProjectsStore } from '@/lib/projects'
 import { toast } from '@/lib/toast'
@@ -95,6 +96,11 @@ async function remove() {
     <FileAttachments :item-id="item.id" />
 
     <ItemNotes :item-id="item.id" />
+
+    <div>
+      <h2 class="mb-2 text-sm font-semibold">{{ $t('recs.similar') }}</h2>
+      <Recommendations :key="item.id" :seed-item-ids="[item.id]" :k="5" compact />
+    </div>
 
     <Button variant="ghost" size="sm" class="self-start text-error" @click="confirm = true"><Trash2 />{{ $t('library.deleteEntry') }}</Button>
     <ConfirmDialog v-model:open="confirm" :title="$t('library.deleteOneTitle')" :body="$t('library.deleteBody')" :confirm-label="$t('library.deleteEntry')" @confirm="remove" />

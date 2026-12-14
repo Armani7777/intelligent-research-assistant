@@ -5,6 +5,59 @@
         "version": "0.4.0"
     },
     "paths": {
+        "/api/v1/algorithms": {
+            "get": {
+                "operationId": "algorithms_list",
+                "tags": [
+                    "algorithms"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Algorithm"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/assistant/status": {
+            "get": {
+                "operationId": "assistant_status_retrieve",
+                "tags": [
+                    "assistant"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AssistantStatus"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/auth/csrf": {
             "get": {
                 "operationId": "auth_csrf_retrieve",
@@ -1848,6 +1901,112 @@
                     }
                 }
             }
+        },
+        "/api/v1/recommendations": {
+            "post": {
+                "operationId": "recommendations_create",
+                "tags": [
+                    "recommendations"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecommendationRequestRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecommendationResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/retrieval/passages": {
+            "get": {
+                "operationId": "retrieval_passages_retrieve",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "algorithm",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "item",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "k",
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 50,
+                            "minimum": 1,
+                            "default": 10
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "project",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 300
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "retrieval"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PassageResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1865,6 +2024,67 @@
                 ],
                 "type": "string",
                 "description": "* `set_status` - set_status\n* `add_tag` - add_tag\n* `remove_tag` - remove_tag\n* `add_to_collection` - add_to_collection\n* `remove_from_collection` - remove_from_collection\n* `add_to_project` - add_to_project\n* `remove_from_project` - remove_from_project\n* `delete` - delete"
+            },
+            "Algorithm": {
+                "type": "object",
+                "properties": {
+                    "capability": {
+                        "$ref": "#/components/schemas/CapabilityEnum"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "default": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "capability",
+                    "default",
+                    "description",
+                    "id",
+                    "version"
+                ]
+            },
+            "AlgorithmRef": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "version"
+                ]
+            },
+            "AssistantStatus": {
+                "type": "object",
+                "properties": {
+                    "configured": {
+                        "type": "boolean"
+                    },
+                    "provider": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "configured",
+                    "message",
+                    "provider"
+                ]
             },
             "Author": {
                 "type": "object",
@@ -1996,6 +2216,14 @@
                     "item_ids",
                     "saved"
                 ]
+            },
+            "CapabilityEnum": {
+                "enum": [
+                    "retrieval",
+                    "recommendation"
+                ],
+                "type": "string",
+                "description": "* `retrieval` - retrieval\n* `recommendation` - recommendation"
             },
             "Collection": {
                 "type": "object",
@@ -3109,6 +3337,110 @@
                     "year"
                 ]
             },
+            "Passage": {
+                "type": "object",
+                "properties": {
+                    "chunk_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "library_item_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "paper_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "paper_title": {
+                        "type": "string"
+                    },
+                    "source": {
+                        "$ref": "#/components/schemas/PassageSourceEnum"
+                    },
+                    "file_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "page": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "char_start": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "char_end": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "text": {
+                        "type": "string"
+                    },
+                    "score": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                },
+                "required": [
+                    "char_end",
+                    "char_start",
+                    "chunk_id",
+                    "file_id",
+                    "library_item_id",
+                    "page",
+                    "paper_id",
+                    "paper_title",
+                    "score",
+                    "source",
+                    "text"
+                ]
+            },
+            "PassageResponse": {
+                "type": "object",
+                "properties": {
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Passage"
+                        }
+                    },
+                    "algorithm": {
+                        "$ref": "#/components/schemas/AlgorithmRef"
+                    },
+                    "run_id": {
+                        "type": "integer"
+                    },
+                    "total_candidates": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "algorithm",
+                    "results",
+                    "run_id",
+                    "total_candidates"
+                ]
+            },
+            "PassageSourceEnum": {
+                "enum": [
+                    "pdf",
+                    "abstract"
+                ],
+                "type": "string",
+                "description": "* `pdf` - pdf\n* `abstract` - abstract"
+            },
             "PatchedCollectionPatchRequest": {
                 "type": "object",
                 "properties": {
@@ -3335,6 +3667,88 @@
                 "type": "string",
                 "description": "* `to_read` - To Read\n* `reading` - Reading\n* `read` - Read"
             },
+            "Recommendation": {
+                "type": "object",
+                "properties": {
+                    "paper": {
+                        "$ref": "#/components/schemas/PaperSummary"
+                    },
+                    "score": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "reasons": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "paper",
+                    "reasons",
+                    "score"
+                ]
+            },
+            "RecommendationRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "seed_item_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 50,
+                        "minItems": 1
+                    },
+                    "project_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "k": {
+                        "type": "integer",
+                        "maximum": 50,
+                        "minimum": 1,
+                        "default": 20
+                    },
+                    "algorithm": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    }
+                }
+            },
+            "RecommendationResponse": {
+                "type": "object",
+                "properties": {
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Recommendation"
+                        }
+                    },
+                    "algorithm": {
+                        "$ref": "#/components/schemas/AlgorithmRef"
+                    },
+                    "run_id": {
+                        "type": "integer"
+                    },
+                    "seeds": {
+                        "type": "integer"
+                    },
+                    "scope": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "algorithm",
+                    "results",
+                    "run_id",
+                    "scope",
+                    "seeds"
+                ]
+            },
             "Ref": {
                 "type": "object",
                 "properties": {
@@ -3428,7 +3842,7 @@
                         ]
                     },
                     "source": {
-                        "$ref": "#/components/schemas/SourceEnum"
+                        "$ref": "#/components/schemas/SearchResponseSourceEnum"
                     },
                     "algorithm": {
                         "type": "string"
@@ -3468,7 +3882,7 @@
                     "total"
                 ]
             },
-            "SourceEnum": {
+            "SearchResponseSourceEnum": {
                 "enum": [
                     "openalex",
                     "local"

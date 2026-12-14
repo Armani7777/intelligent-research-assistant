@@ -4,6 +4,38 @@
  */
 
 export interface paths {
+    "/api/v1/algorithms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["algorithms_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assistant/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["assistant_status_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/csrf": {
         parameters: {
             query?: never;
@@ -516,6 +548,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recommendations_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/retrieval/passages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["retrieval_passages_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -532,6 +596,22 @@ export interface components {
          * @enum {string}
          */
         ActionEnum: "set_status" | "add_tag" | "remove_tag" | "add_to_collection" | "remove_from_collection" | "add_to_project" | "remove_from_project" | "delete";
+        Algorithm: {
+            capability: components["schemas"]["CapabilityEnum"];
+            id: string;
+            version: number;
+            description: string;
+            default: boolean;
+        };
+        AlgorithmRef: {
+            id: string;
+            version: number;
+        };
+        AssistantStatus: {
+            configured: boolean;
+            provider: string;
+            message: string;
+        };
         Author: {
             name: string;
             position: number;
@@ -564,6 +644,12 @@ export interface components {
             created: number;
             item_ids: string[];
         };
+        /**
+         * @description * `retrieval` - retrieval
+         *     * `recommendation` - recommendation
+         * @enum {string}
+         */
+        CapabilityEnum: "retrieval" | "recommendation";
         Collection: {
             /** Format: uuid */
             readonly id: string;
@@ -840,6 +926,35 @@ export interface components {
             readonly missing: string[];
             readonly library_item_id: string | null;
         };
+        Passage: {
+            chunk_id: number | null;
+            /** Format: uuid */
+            library_item_id: string;
+            /** Format: uuid */
+            paper_id: string;
+            paper_title: string;
+            source: components["schemas"]["PassageSourceEnum"];
+            /** Format: uuid */
+            file_id: string | null;
+            page: number | null;
+            char_start: number | null;
+            char_end: number | null;
+            text: string;
+            /** Format: double */
+            score: number;
+        };
+        PassageResponse: {
+            results: components["schemas"]["Passage"][];
+            algorithm: components["schemas"]["AlgorithmRef"];
+            run_id: number;
+            total_candidates: number;
+        };
+        /**
+         * @description * `pdf` - pdf
+         *     * `abstract` - abstract
+         * @enum {string}
+         */
+        PassageSourceEnum: "pdf" | "abstract";
         PatchedCollectionPatchRequest: {
             name?: string;
             /** Format: uuid */
@@ -907,6 +1022,27 @@ export interface components {
          * @enum {string}
          */
         ReadingStatusEnum: "to_read" | "reading" | "read";
+        Recommendation: {
+            paper: components["schemas"]["PaperSummary"];
+            /** Format: double */
+            score: number;
+            reasons: string[];
+        };
+        RecommendationRequestRequest: {
+            seed_item_ids?: string[];
+            /** Format: uuid */
+            project_id?: string;
+            /** @default 20 */
+            k: number;
+            algorithm?: string;
+        };
+        RecommendationResponse: {
+            results: components["schemas"]["Recommendation"][];
+            algorithm: components["schemas"]["AlgorithmRef"];
+            run_id: number;
+            seeds: number;
+            scope: string;
+        };
         Ref: {
             /** Format: uuid */
             id: string;
@@ -933,7 +1069,7 @@ export interface components {
             page: number;
             per_page: number;
             total: number | null;
-            source: components["schemas"]["SourceEnum"];
+            source: components["schemas"]["SearchResponseSourceEnum"];
             algorithm: string;
             cached: boolean;
             /** Format: double */
@@ -947,7 +1083,7 @@ export interface components {
          *     * `local` - local
          * @enum {string}
          */
-        SourceEnum: "openalex" | "local";
+        SearchResponseSourceEnum: "openalex" | "local";
         Summary: {
             total: number;
             by_status: {
@@ -986,6 +1122,44 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    algorithms_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Algorithm"][];
+                };
+            };
+        };
+    };
+    assistant_status_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantStatus"];
+                };
+            };
+        };
+    };
     auth_csrf_retrieve: {
         parameters: {
             query?: never;
@@ -2046,6 +2220,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Project"];
+                };
+            };
+        };
+    };
+    recommendations_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RecommendationRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecommendationResponse"];
+                };
+            };
+        };
+    };
+    retrieval_passages_retrieve: {
+        parameters: {
+            query: {
+                algorithm?: string;
+                item?: string;
+                k?: number;
+                project?: string;
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PassageResponse"];
                 };
             };
         };

@@ -68,8 +68,21 @@ export default {
     deleteHighlight: 'Delete highlight', comment: 'Comment', commentPlaceholder: 'Add a comment…', highlightOn: 'Highlight: {quote}',
   },
   documents: { title: 'Documents', outline: 'Outline', sources: 'Sources', ai: 'AI', saved: 'All changes saved', insertCitation: 'Insert citation', bibliography: 'References', aiDisabled: 'AI suggestions arrive after the grounded assistant works (Phase 7).', editorPlaceholder: 'Rich-text editing arrives in Phase 7 (TipTap). This is a static layout.' },
-  projects: { title: 'Projects', new: 'New project', edit: 'Edit', restore: 'Restore', description: 'Description', created: 'Created', noQuestion: 'No research question yet', formHint: 'Frame the project around one research question. You can change it later.', emptyActive: 'No active projects', emptyArchived: 'No archived projects', notFound: 'Project not found', notFoundBody: 'It does not exist or belongs to another account.', comingIn: 'Arrives in {when}', archivedToast: 'Archived "{title}"', restoredToast: 'Restored "{title}"', question: 'Research question', archive: 'Archive', archiveTitle: 'Archive this project?', archiveBody: 'Archived projects are hidden from the sidebar. Papers stay in your library. You can restore it at any time.', active: 'Active', archived: 'Archived', tabs: { overview: 'Overview', sources: 'Sources', notes: 'Notes', documents: 'Documents' },
+  projects: { title: 'Projects', new: 'New project', edit: 'Edit', restore: 'Restore', description: 'Description', created: 'Created', noQuestion: 'No research question yet', formHint: 'Frame the project around one research question. You can change it later.', emptyActive: 'No active projects', emptyArchived: 'No archived projects', notFound: 'Project not found', notFoundBody: 'It does not exist or belongs to another account.', comingIn: 'Arrives in {when}', archivedToast: 'Archived "{title}"', restoredToast: 'Restored "{title}"', question: 'Research question', archive: 'Archive', archiveTitle: 'Archive this project?', archiveBody: 'Archived projects are hidden from the sidebar. Papers stay in your library. You can restore it at any time.', active: 'Active', archived: 'Archived', tabs: { overview: 'Overview', sources: 'Sources', related: 'Related', notes: 'Notes', documents: 'Documents' },
     sourceCount: '{n} papers in this project', findPapers: 'Find papers', noSources: 'No papers in this project yet', noSourcesHint: 'Select this project in the sidebar, then save papers from search; or add papers from the library.', removeSource: 'Remove from project', sourceRemoved: 'Removed from project. The paper stays in your library.' },
+  assistant: {
+    title: 'Assistant', subtitle: 'Find passages in your own papers: PDFs you attached and abstracts of saved papers.',
+    notConfigured: 'AI answers are not configured.', notConfiguredBody: 'Nothing here is generated: you see the matching passages from your library, ranked by full-text search, with their page.',
+    placeholder: 'Ask about your papers, e.g. how is must-cite recall evaluated?', scope: 'Search in', wholeLibrary: 'Whole library', find: 'Find passages',
+    emptyTitle: 'Search your own papers', emptyBody: 'Results come only from your library. Attach PDFs to search their full text.',
+    noResults: 'No passage matches', noResultsBody: 'Try other words, widen the scope, or attach PDFs so their full text can be searched.',
+    count: '{n} passages shown ({total} matched)', pdfPage: 'PDF · page {n}', abstract: 'Abstract', openAtPage: 'Open at page {n}', algorithm: 'Ranking: {id} v{v} (PostgreSQL full-text search, not BM25).',
+  },
+  recs: {
+    find: 'Find related papers', refresh: 'Refresh', how: 'Uses the words of your seed papers to rank the local corpus. Papers already in your library are left out.',
+    none: 'No related papers found', noneBody: 'The local corpus has no paper sharing enough terms with these seeds.', shares: 'Shares:',
+    meta: '{n} papers from the local corpus, {seeds} seed papers · {id} v{v}', tab: 'Related', similar: 'Related papers',
+  },
   notes: {
     title: 'Notes', subtitle: 'Your notes on papers and projects. Stored as plain text.', empty: 'No notes yet', emptyHint: 'Write a note here, on a paper in your library, or in a project.',
     emptyItem: 'No notes on this paper yet.', emptyProject: 'No notes in this project yet.', new: 'New note', add: 'Add note', noteTitle: 'Title (optional)', body: 'Note',

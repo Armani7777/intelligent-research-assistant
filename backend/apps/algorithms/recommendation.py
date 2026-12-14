@@ -20,7 +20,8 @@ STOP = set(
     paper papers per propose proposed present results same several should show shows so some such than that the their
     them then there these they this those through thus to too under until up upon use used using very via was we were
     what when where which while who whom why will with within without would yet approach method methods model models
-    based new task tasks work study""".split()
+    based new task tasks work study existing framework frameworks novel recent across large first various
+    achieve achieves enable enables provide provides""".split()
 )
 
 

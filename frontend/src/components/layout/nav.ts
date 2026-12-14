@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { BookOpen, Compass, FileText, FolderKanban, LayoutDashboard, Library, Network, NotebookPen, Settings, Table2 } from 'lucide-vue-next'
+import { BookOpen, Compass, FileText, FolderKanban, LayoutDashboard, Library, MessageSquareQuote, Network, NotebookPen, Settings, Table2 } from 'lucide-vue-next'
 
 export interface NavItem { key: string; to: string; icon: Component; future?: boolean; match: string }
 export const navItems: NavItem[] = [
@@ -8,6 +8,7 @@ export const navItems: NavItem[] = [
   { key: 'discover', to: '/app/discover', icon: Compass, match: '/app/discover' },
   { key: 'library', to: '/app/library', icon: Library, match: '/app/library' },
   { key: 'notes', to: '/app/notes', icon: NotebookPen, match: '/app/notes' },
+  { key: 'assistant', to: '/app/assistant', icon: MessageSquareQuote, match: '/app/assistant' },
   { key: 'documents', to: '/app/documents/d1', icon: FileText, match: '/app/documents' },
 ]
 export const futureItems: NavItem[] = [
