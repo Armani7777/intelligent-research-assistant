@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "apps.library",
     "apps.files",
     "apps.algorithms",
+    "apps.documents",
 ]
 
 MIDDLEWARE = [
@@ -107,6 +108,7 @@ SPECTACULAR_SETTINGS = {
         "ReadingStatusEnum": "apps.library.models.LibraryItem.Status",
         "ProjectStatusEnum": "apps.projects.models.Project.Status",
         "ImportEntryStatusEnum": ["new", "duplicate_in_library", "duplicate_in_file", "error"],
+        "CitationStyleEnum": "apps.documents.models.Document.Style",
     },
 }
 

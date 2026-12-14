@@ -12,3 +12,5 @@ celery==5.7.0
 redis==8.2.0
 pypdf==7.3.1
 cryptography==51.0.1  # pypdf AES decryption (Apache-2.0/BSD)
+citeproc-py==0.13.1
+nh3==0.3.8

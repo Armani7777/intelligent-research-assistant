@@ -206,3 +206,67 @@ Every algorithm call goes through the registry and writes an `AlgorithmRun` row 
 
 ### Assistant
 - `GET /api/v1/assistant/status` → `{configured: false, provider: "none", message}`. No generation endpoint exists until a provider is configured with consent (Phase 6 B6).
+
+---
+
+## Phase 7 exact schemas (writing workspace, no AI) — written before implementation, 2026-12-14
+
+### Document content format
+Content is stored as ProseMirror JSON (what the TipTap editor produces), never as HTML.
+The server validates it on every save against a fixed allow-list and rejects anything else with `400 validation_error` (`fields.content`):
+
+- Nodes: `doc`, `paragraph`, `heading` (`attrs.level` 1–3), `text`, `bulletList`, `orderedList` (`attrs.start` ≥ 1), `listItem`, `blockquote`, `codeBlock`, `hardBreak`, `horizontalRule`, `citation`.
+- Marks: `bold`, `italic`, `strike`, `code`, `link` (`attrs.href` must be `http:`, `https:` or `mailto:`).
+- Limits: serialized size ≤ 2 MB, nesting depth ≤ 40, ≤ 2,000 citation nodes.
+- Unknown attributes are dropped. Text nodes need non-empty `text`.
+
+Citation node (inline atom):
+```json
+{"type": "citation", "attrs": {"id": "<uuid, made by the client, stable>",
+  "items": [{"item_id": "<library item uuid>", "locator": "4"}]}}
+```
+`items`: 1–20 entries; `locator` ≤ 40 chars, optional, a page or page range ("4", "p. 4" and "pp. 4–6" are all read as pages). Item ids must be library items of the same workspace when saved; otherwise `400 validation_error` with `fields.content: ["Unknown library item …"]`.
+A library item deleted later does **not** silently disappear: its citations are reported as `missing` by the bibliography endpoint and shown as broken in the editor.
+
+### `Document`
+```json
+{"id": "uuid", "project": {"id": "uuid", "title": "string"}, "title": "string (1–300)",
+ "content": {ProseMirror doc}, "revision": 7, "citation_style": "apa" | "ieee",
+ "word_count": 1234, "citation_count": 12, "created_at": "...", "updated_at": "..."}
+```
+`DocumentSummary` is the same without `content`.
+
+### Endpoints
+- `GET /api/v1/documents` → `200 DocumentSummary[]` (workspace, newest `updated_at` first). Query `project=<uuid>` filters.
+- `POST /api/v1/projects/{project_id}/documents` body `{"title": string, "citation_style"?: "apa"|"ieee"}` → `201 Document` (empty doc, revision 1). Archived project → `400 project_archived`.
+- `GET /api/v1/documents/{id}` → `200 Document`.
+- `PATCH /api/v1/documents/{id}` body `{"base_revision": int, "title"?, "content"?, "citation_style"?, "keep_mine"?: bool}` → `200 DocumentSummary` with `revision = base_revision + 1`.
+  - The write is a compare-and-set on `revision`. If the stored revision ≠ `base_revision`: `409 revision_conflict`, `fields.current_revision: ["<n>"]`, nothing written. The client then offers *reload theirs* or *keep mine* (keep mine = re-PATCH with `base_revision` = the current revision and `keep_mine: true`; the server snapshots the version being overwritten first, kind `conflict`).
+  - Autosave uses this endpoint. A save at least 10 minutes after the latest snapshot also writes an `auto` snapshot of the new state.
+  - Citing a library item that is not yet linked to the document's project links it (document/source linkage, D-033).
+- `DELETE /api/v1/documents/{id}` → `204` (snapshots deleted with it).
+- `GET /api/v1/documents/{id}/snapshots` → `200 Snapshot[]` newest first: `{"id","revision","kind": "manual"|"auto"|"before_restore"|"conflict","label","word_count","created_at"}`. Max 50 `auto` kept per document (oldest pruned); other kinds are kept.
+- `POST /api/v1/documents/{id}/snapshots` body `{"label"?: string ≤ 120}` → `201 Snapshot` (manual, of the stored state).
+- `GET /api/v1/snapshots/{id}` → `200 Snapshot + {"title","content"}`.
+- `POST /api/v1/snapshots/{id}/restore` body `{"base_revision": int}` → `200 Document`. Snapshots the current state first (`before_restore`), then restores; same `409` rule.
+
+### Bibliography — `GET /api/v1/documents/{id}/bibliography?style=apa|ieee`
+Rendered on the server with **citeproc-py 0.13.1** (BSD) and the official CSL styles `apa.csl` (APA 7th) and `ieee.csl` from citation-style-language/styles (CC BY-SA 3.0, shipped unchanged). `style` defaults to the document's style.
+```json
+{"style": "apa", "style_title": "APA Style 7th edition", "engine": "citeproc-py 0.13.1",
+ "citations": [{"id": "<citation node id>", "text": "(Lewis & Perez, 2020)", "missing_item_ids": []}],
+ "entries": [{"item_id": "uuid", "text": "plain text", "html": "sanitized <i>…</i>"}],
+ "missing_item_ids": ["uuid"]}
+```
+`citations` follow document order. `html` allows only `i, b, span, sup, sub`. Items whose metadata can't be formatted are listed in `entries` with a plain fallback and never dropped.
+
+### Citation metadata correction (per workspace)
+- `GET /api/v1/library/items/{id}/citation-metadata` → `200 {"effective": CslFields, "overrides": CslFields(partial), "source": {field: "paper"|"override"}}`
+- `PUT /api/v1/library/items/{id}/citation-metadata` body `{"overrides": CslFields(partial)}` → `200` same shape. Empty object clears all corrections. The shared paper record is never changed.
+- `CslFields`: `type` (`article-journal`, `article`, `paper-conference`, `book`, `chapter`, `report`, `thesis`, `webpage`), `title`, `authors` (`[{"family","given"}]` or `[{"literal"}]`, ≤ 500), `year` (1000–2100), `container_title`, `volume`, `issue`, `page`, `publisher`, `doi`, `url`.
+
+### Export — `GET /api/v1/documents/{id}/export?format=markdown|html&style=apa|ieee`
+Attachment (`text/markdown` / `text/html`, UTF-8), filename from the title (ASCII-safe). Citations rendered as in-text text, then a `References` section. HTML is a complete page built from escaped text, passed through `nh3` with an allow-list, and carries a restrictive CSP `<meta>`; no script, style attributes or event handlers can survive.
+
+### Assistant in the editor
+None in this phase (owner decision 2026-12-14). The editor shows no AI controls.

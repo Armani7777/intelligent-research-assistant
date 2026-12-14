@@ -192,6 +192,344 @@
                 }
             }
         },
+        "/api/v1/documents": {
+            "get": {
+                "operationId": "documents_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "project",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DocumentSummary"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/documents/{id}": {
+            "get": {
+                "operationId": "documents_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Document"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "documents_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedDocumentPatchRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DocumentSummary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "documents_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/documents/{id}/bibliography": {
+            "get": {
+                "operationId": "documents_bibliography_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "style",
+                        "schema": {
+                            "enum": [
+                                "apa",
+                                "ieee"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `apa` - Apa\n* `ieee` - Ieee"
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Bibliography"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/documents/{id}/export": {
+            "get": {
+                "operationId": "documents_export_retrieve",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "format",
+                        "schema": {
+                            "enum": [
+                                "markdown",
+                                "html"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `markdown` - markdown\n* `html` - html",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "style",
+                        "schema": {
+                            "enum": [
+                                "apa",
+                                "ieee"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `apa` - Apa\n* `ieee` - Ieee"
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "text/markdown or text/html attachment"
+                    }
+                }
+            }
+        },
+        "/api/v1/documents/{id}/snapshots": {
+            "get": {
+                "operationId": "documents_snapshots_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Snapshot"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "documents_snapshots_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "documents"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SnapshotCreateRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Snapshot"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/files/{id}": {
             "get": {
                 "operationId": "files_retrieve",
@@ -1076,6 +1414,86 @@
                 }
             }
         },
+        "/api/v1/library/items/{item_id}/citation-metadata": {
+            "get": {
+                "operationId": "library_items_citation_metadata_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "item_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "library"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CitationMetadata"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "library_items_citation_metadata_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "item_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "library"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CitationMetadataPutRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CitationMetadata"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/library/items/{item_id}/files": {
             "get": {
                 "operationId": "library_items_files_list",
@@ -1902,6 +2320,52 @@
                 }
             }
         },
+        "/api/v1/projects/{project_id}/documents": {
+            "post": {
+                "operationId": "projects_documents_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "project_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "projects"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DocumentCreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Document"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/v1/recommendations": {
             "post": {
                 "operationId": "recommendations_create",
@@ -2000,6 +2464,88 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/PassageResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/snapshots/{id}": {
+            "get": {
+                "operationId": "snapshots_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "snapshots"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SnapshotDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/snapshots/{id}/restore": {
+            "post": {
+                "operationId": "snapshots_restore_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "snapshots"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RestoreRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Document"
                                 }
                             }
                         },
@@ -2106,6 +2652,65 @@
                     "name",
                     "orcid",
                     "position"
+                ]
+            },
+            "BibEntry": {
+                "type": "object",
+                "properties": {
+                    "item_id": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    },
+                    "html": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "html",
+                    "item_id",
+                    "text"
+                ]
+            },
+            "Bibliography": {
+                "type": "object",
+                "properties": {
+                    "style": {
+                        "$ref": "#/components/schemas/CitationStyleEnum"
+                    },
+                    "style_title": {
+                        "type": "string"
+                    },
+                    "engine": {
+                        "type": "string"
+                    },
+                    "citations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RenderedCitation"
+                        }
+                    },
+                    "entries": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BibEntry"
+                        }
+                    },
+                    "missing_item_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "citations",
+                    "engine",
+                    "entries",
+                    "missing_item_ids",
+                    "style",
+                    "style_title"
                 ]
             },
             "Budget": {
@@ -2225,6 +2830,54 @@
                 "type": "string",
                 "description": "* `retrieval` - retrieval\n* `recommendation` - recommendation"
             },
+            "CitationMetadata": {
+                "type": "object",
+                "properties": {
+                    "effective": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "overrides": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "source": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "enum": [
+                                "paper",
+                                "override"
+                            ],
+                            "type": "string",
+                            "description": "* `paper` - paper\n* `override` - override"
+                        }
+                    }
+                },
+                "required": [
+                    "effective",
+                    "overrides",
+                    "source"
+                ]
+            },
+            "CitationMetadataPutRequest": {
+                "type": "object",
+                "properties": {
+                    "overrides": {
+                        "$ref": "#/components/schemas/CslFieldsRequest"
+                    }
+                },
+                "required": [
+                    "overrides"
+                ]
+            },
+            "CitationStyleEnum": {
+                "enum": [
+                    "apa",
+                    "ieee"
+                ],
+                "type": "string",
+                "description": "* `apa` - Apa\n* `ieee` - Ieee"
+            },
             "Collection": {
                 "type": "object",
                 "properties": {
@@ -2301,6 +2954,202 @@
                 },
                 "required": [
                     "affected"
+                ]
+            },
+            "CslFieldsRequest": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "$ref": "#/components/schemas/TypeEnum"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                    },
+                    "authors": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CslNameRequest"
+                        }
+                    },
+                    "year": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "maximum": 2100,
+                        "minimum": 1000
+                    },
+                    "container_title": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "volume": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "issue": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "page": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "publisher": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "doi": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "url": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uri",
+                                "maxLength": 1000
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            "CslNameRequest": {
+                "type": "object",
+                "properties": {
+                    "family": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "given": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "literal": {
+                        "type": "string",
+                        "maxLength": 300
+                    }
+                }
+            },
+            "Document": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "project": {
+                        "$ref": "#/components/schemas/ProjectRef"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "citation_style": {
+                        "$ref": "#/components/schemas/CitationStyleEnum"
+                    },
+                    "word_count": {
+                        "type": "integer"
+                    },
+                    "citation_count": {
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "content": {}
+                },
+                "required": [
+                    "citation_count",
+                    "citation_style",
+                    "content",
+                    "created_at",
+                    "id",
+                    "project",
+                    "revision",
+                    "title",
+                    "updated_at",
+                    "word_count"
+                ]
+            },
+            "DocumentCreateRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "citation_style": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CitationStyleEnum"
+                            }
+                        ],
+                        "default": "apa"
+                    }
+                },
+                "required": [
+                    "title"
+                ]
+            },
+            "DocumentSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "project": {
+                        "$ref": "#/components/schemas/ProjectRef"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "citation_style": {
+                        "$ref": "#/components/schemas/CitationStyleEnum"
+                    },
+                    "word_count": {
+                        "type": "integer"
+                    },
+                    "citation_count": {
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "citation_count",
+                    "citation_style",
+                    "created_at",
+                    "id",
+                    "project",
+                    "revision",
+                    "title",
+                    "updated_at",
+                    "word_count"
                 ]
             },
             "FileSearchHit": {
@@ -2717,6 +3566,16 @@
                     "results",
                     "total"
                 ]
+            },
+            "KindEnum": {
+                "enum": [
+                    "manual",
+                    "auto",
+                    "before_restore",
+                    "conflict"
+                ],
+                "type": "string",
+                "description": "* `manual` - Manual\n* `auto` - Auto\n* `before_restore` - Before Restore\n* `conflict` - Conflict"
             },
             "LibraryItem": {
                 "type": "object",
@@ -3458,6 +4317,28 @@
                     }
                 }
             },
+            "PatchedDocumentPatchRequest": {
+                "type": "object",
+                "properties": {
+                    "base_revision": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "content": {},
+                    "citation_style": {
+                        "$ref": "#/components/schemas/CitationStyleEnum"
+                    },
+                    "keep_mine": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            },
             "PatchedHighlightPatchRequest": {
                 "type": "object",
                 "properties": {
@@ -3603,6 +4484,22 @@
                     "status",
                     "title",
                     "updated_at"
+                ]
+            },
+            "ProjectRef": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title"
                 ]
             },
             "ProjectRequest": {
@@ -3791,6 +4688,40 @@
                     "password"
                 ]
             },
+            "RenderedCitation": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    },
+                    "missing_item_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "id",
+                    "missing_item_ids",
+                    "text"
+                ]
+            },
+            "RestoreRequest": {
+                "type": "object",
+                "properties": {
+                    "base_revision": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                },
+                "required": [
+                    "base_revision"
+                ]
+            },
             "SaveItemRequest": {
                 "type": "object",
                 "properties": {
@@ -3890,6 +4821,88 @@
                 "type": "string",
                 "description": "* `openalex` - openalex\n* `local` - local"
             },
+            "Snapshot": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/KindEnum"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "word_count": {
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "id",
+                    "kind",
+                    "label",
+                    "revision",
+                    "word_count"
+                ]
+            },
+            "SnapshotCreateRequest": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 120
+                    }
+                }
+            },
+            "SnapshotDetail": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/KindEnum"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "word_count": {
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "content": {}
+                },
+                "required": [
+                    "content",
+                    "created_at",
+                    "id",
+                    "kind",
+                    "label",
+                    "revision",
+                    "title",
+                    "word_count"
+                ]
+            },
             "Summary": {
                 "type": "object",
                 "properties": {
@@ -3935,6 +4948,20 @@
                     "item_count",
                     "name"
                 ]
+            },
+            "TypeEnum": {
+                "enum": [
+                    "article-journal",
+                    "article",
+                    "paper-conference",
+                    "book",
+                    "chapter",
+                    "report",
+                    "thesis",
+                    "webpage"
+                ],
+                "type": "string",
+                "description": "* `article-journal` - article-journal\n* `article` - article\n* `paper-conference` - paper-conference\n* `book` - book\n* `chapter` - chapter\n* `report` - report\n* `thesis` - thesis\n* `webpage` - webpage"
             },
             "UploadRequest": {
                 "type": "object",

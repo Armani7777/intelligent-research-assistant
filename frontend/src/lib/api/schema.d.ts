@@ -116,6 +116,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["documents_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["documents_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["documents_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["documents_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/documents/{id}/bibliography": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["documents_bibliography_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["documents_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/documents/{id}/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["documents_snapshots_list"];
+        put?: never;
+        post: operations["documents_snapshots_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/{id}": {
         parameters: {
             query?: never;
@@ -322,6 +402,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["library_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/library/items/{item_id}/citation-metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_items_citation_metadata_retrieve"];
+        put: operations["library_items_citation_metadata_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/library/items/{item_id}/files": {
@@ -548,6 +644,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["projects_documents_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/recommendations": {
         parameters: {
             query?: never;
@@ -574,6 +686,38 @@ export interface paths {
         get: operations["retrieval_passages_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/snapshots/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["snapshots_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/snapshots/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["snapshots_restore_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -617,6 +761,19 @@ export interface components {
             position: number;
             orcid: string | null;
         };
+        BibEntry: {
+            item_id: string;
+            text: string;
+            html: string;
+        };
+        Bibliography: {
+            style: components["schemas"]["CitationStyleEnum"];
+            style_title: string;
+            engine: string;
+            citations: components["schemas"]["RenderedCitation"][];
+            entries: components["schemas"]["BibEntry"][];
+            missing_item_ids: string[];
+        };
         Budget: {
             provider: string;
             /** Format: double */
@@ -650,6 +807,26 @@ export interface components {
          * @enum {string}
          */
         CapabilityEnum: "retrieval" | "recommendation";
+        CitationMetadata: {
+            effective: {
+                [key: string]: unknown;
+            };
+            overrides: {
+                [key: string]: unknown;
+            };
+            source: {
+                [key: string]: "paper" | "override";
+            };
+        };
+        CitationMetadataPutRequest: {
+            overrides: components["schemas"]["CslFieldsRequest"];
+        };
+        /**
+         * @description * `apa` - Apa
+         *     * `ieee` - Ieee
+         * @enum {string}
+         */
+        CitationStyleEnum: "apa" | "ieee";
         Collection: {
             /** Format: uuid */
             readonly id: string;
@@ -676,6 +853,58 @@ export interface components {
         ColorEnum: "yellow" | "green" | "blue" | "pink";
         CountResponse: {
             affected: number;
+        };
+        CslFieldsRequest: {
+            type?: components["schemas"]["TypeEnum"];
+            title?: string;
+            authors?: components["schemas"]["CslNameRequest"][];
+            year?: number | null;
+            container_title?: string;
+            volume?: string;
+            issue?: string;
+            page?: string;
+            publisher?: string;
+            doi?: string;
+            url?: string;
+        };
+        CslNameRequest: {
+            family?: string;
+            given?: string;
+            literal?: string;
+        };
+        Document: {
+            /** Format: uuid */
+            id: string;
+            project: components["schemas"]["ProjectRef"];
+            title: string;
+            revision: number;
+            citation_style: components["schemas"]["CitationStyleEnum"];
+            word_count: number;
+            citation_count: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+            content: unknown;
+        };
+        DocumentCreateRequest: {
+            title: string;
+            /** @default apa */
+            citation_style: components["schemas"]["CitationStyleEnum"];
+        };
+        DocumentSummary: {
+            /** Format: uuid */
+            id: string;
+            project: components["schemas"]["ProjectRef"];
+            title: string;
+            revision: number;
+            citation_style: components["schemas"]["CitationStyleEnum"];
+            word_count: number;
+            citation_count: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
         };
         FileSearchHit: {
             page: number;
@@ -786,6 +1015,14 @@ export interface components {
             page: number;
             per_page: number;
         };
+        /**
+         * @description * `manual` - Manual
+         *     * `auto` - Auto
+         *     * `before_restore` - Before Restore
+         *     * `conflict` - Conflict
+         * @enum {string}
+         */
+        KindEnum: "manual" | "auto" | "before_restore" | "conflict";
         LibraryItem: {
             /** Format: uuid */
             id: string;
@@ -960,6 +1197,14 @@ export interface components {
             /** Format: uuid */
             parent_id?: string | null;
         };
+        PatchedDocumentPatchRequest: {
+            base_revision?: number;
+            title?: string;
+            content?: unknown;
+            citation_style?: components["schemas"]["CitationStyleEnum"];
+            /** @default false */
+            keep_mine: boolean;
+        };
         PatchedHighlightPatchRequest: {
             color?: components["schemas"]["ColorEnum"];
             comment?: string;
@@ -996,6 +1241,11 @@ export interface components {
             readonly updated_at: string;
             /** Format: date-time */
             readonly archived_at: string | null;
+        };
+        ProjectRef: {
+            /** Format: uuid */
+            id: string;
+            title: string;
         };
         ProjectRequest: {
             title: string;
@@ -1055,6 +1305,14 @@ export interface components {
             /** @default  */
             display_name: string;
         };
+        RenderedCitation: {
+            id: string;
+            text: string;
+            missing_item_ids: string[];
+        };
+        RestoreRequest: {
+            base_revision: number;
+        };
         SaveItemRequest: {
             /** Format: uuid */
             paper_id: string;
@@ -1084,6 +1342,32 @@ export interface components {
          * @enum {string}
          */
         SearchResponseSourceEnum: "openalex" | "local";
+        Snapshot: {
+            /** Format: uuid */
+            id: string;
+            revision: number;
+            kind: components["schemas"]["KindEnum"];
+            label: string;
+            word_count: number;
+            /** Format: date-time */
+            created_at: string;
+        };
+        SnapshotCreateRequest: {
+            /** @default  */
+            label: string;
+        };
+        SnapshotDetail: {
+            /** Format: uuid */
+            id: string;
+            revision: number;
+            kind: components["schemas"]["KindEnum"];
+            label: string;
+            word_count: number;
+            /** Format: date-time */
+            created_at: string;
+            title: string;
+            content: unknown;
+        };
         Summary: {
             total: number;
             by_status: {
@@ -1098,6 +1382,18 @@ export interface components {
             name: string;
             item_count: number;
         };
+        /**
+         * @description * `article-journal` - article-journal
+         *     * `article` - article
+         *     * `paper-conference` - paper-conference
+         *     * `book` - book
+         *     * `chapter` - chapter
+         *     * `report` - report
+         *     * `thesis` - thesis
+         *     * `webpage` - webpage
+         * @enum {string}
+         */
+        TypeEnum: "article-journal" | "article" | "paper-conference" | "book" | "chapter" | "report" | "thesis" | "webpage";
         UploadRequest: {
             /** Format: binary */
             file: string;
@@ -1257,6 +1553,199 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["User"];
+                };
+            };
+        };
+    };
+    documents_list: {
+        parameters: {
+            query?: {
+                project?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentSummary"][];
+                };
+            };
+        };
+    };
+    documents_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
+    documents_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    documents_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDocumentPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentSummary"];
+                };
+            };
+        };
+    };
+    documents_bibliography_retrieve: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `apa` - Apa
+                 *     * `ieee` - Ieee
+                 */
+                style?: "apa" | "ieee";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Bibliography"];
+                };
+            };
+        };
+    };
+    documents_export_retrieve: {
+        parameters: {
+            query: {
+                /**
+                 * @description * `markdown` - markdown
+                 *     * `html` - html
+                 */
+                format: "markdown" | "html";
+                /**
+                 * @description * `apa` - Apa
+                 *     * `ieee` - Ieee
+                 */
+                style?: "apa" | "ieee";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description text/markdown or text/html attachment */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    documents_snapshots_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"][];
+                };
+            };
+        };
+    };
+    documents_snapshots_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SnapshotCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
                 };
             };
         };
@@ -1760,6 +2249,52 @@ export interface operations {
             };
         };
     };
+    library_items_citation_metadata_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitationMetadata"];
+                };
+            };
+        };
+    };
+    library_items_citation_metadata_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CitationMetadataPutRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitationMetadata"];
+                };
+            };
+        };
+    };
     library_items_files_list: {
         parameters: {
             query?: never;
@@ -2224,6 +2759,31 @@ export interface operations {
             };
         };
     };
+    projects_documents_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentCreateRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
+                };
+            };
+        };
+    };
     recommendations_create: {
         parameters: {
             query?: never;
@@ -2268,6 +2828,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PassageResponse"];
+                };
+            };
+        };
+    };
+    snapshots_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SnapshotDetail"];
+                };
+            };
+        };
+    };
+    snapshots_restore_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Document"];
                 };
             };
         };
