@@ -11,6 +11,7 @@ import ErrorState from '@/components/ui/ErrorState.vue'
 import PaperMeta from './PaperMeta.vue'
 import SaveToLibrary from '@/features/library/SaveToLibrary.vue'
 import ItemNotes from '@/features/notes/ItemNotes.vue'
+import FileAttachments from '@/features/reader/FileAttachments.vue'
 import { ApiError } from '@/lib/api/client'
 import { getPaper, UUID_RX, type PaperDetail } from '@/lib/papers'
 import { paperById } from '@/lib/prototype'
@@ -70,6 +71,9 @@ const dash = (v: unknown) => (v === null || v === undefined || v === '' ? null :
         </dl>
         <h3 class="mt-5 text-sm font-semibold">{{ $t('discover.abstract') }}</h3>
         <p class="mt-2 font-serif text-[15px] leading-relaxed" :class="!paper.abstract && 'italic text-muted'">{{ paper.abstract ?? $t('discover.noAbstract') }}</p>
+      </section>
+      <section v-if="paper.library_item_id" class="rounded-lg border border-border bg-surface p-5">
+        <FileAttachments :item-id="paper.library_item_id" />
       </section>
       <section v-if="paper.library_item_id" class="rounded-lg border border-border bg-surface p-5">
         <ItemNotes :item-id="paper.library_item_id" />

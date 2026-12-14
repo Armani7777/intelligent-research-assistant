@@ -55,9 +55,13 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U ira" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
     env:
       DATABASE_URL: postgres://ira:ira@localhost:5432/ira
       PW_CHANNEL: chromium
+      IRA_PYTHON: python
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,5 +71,5 @@ jobs:
       - run: pip install -r backend/requirements.txt
       - run: npm ci && npx playwright install --with-deps chromium
         working-directory: frontend
-      - run: npx playwright test e2e/flow.spec.ts e2e/shell.spec.ts
+      - run: npx playwright test
         working-directory: frontend

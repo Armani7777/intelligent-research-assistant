@@ -84,6 +84,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["files_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["files_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["files_content_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/highlights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["files_highlights_list"];
+        put?: never;
+        post: operations["files_highlights_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/reparse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["files_reparse_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/files/{id}/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["files_search_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/highlights/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["highlights_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["highlights_partial_update"];
+        trace?: never;
+    };
     "/api/v1/library/collections": {
         parameters: {
             query?: never;
@@ -194,6 +290,22 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["library_items_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/library/items/{item_id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["library_items_files_list"];
+        put?: never;
+        post: operations["library_items_files_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/library/items/bulk": {
@@ -468,8 +580,25 @@ export interface components {
             /** Format: uuid */
             parent_id?: string | null;
         };
+        /**
+         * @description * `yellow` - Yellow
+         *     * `green` - Green
+         *     * `blue` - Blue
+         *     * `pink` - Pink
+         * @enum {string}
+         */
+        ColorEnum: "yellow" | "green" | "blue" | "pink";
         CountResponse: {
             affected: number;
+        };
+        FileSearchHit: {
+            page: number;
+            snippet: string;
+            chunk_id: number;
+        };
+        FileSearchResponse: {
+            results: components["schemas"]["FileSearchHit"][];
+            total: number;
         };
         /**
          * @description * `bibtex` - bibtex
@@ -478,6 +607,30 @@ export interface components {
          * @enum {string}
          */
         FormatEnum: "bibtex" | "ris" | "csv";
+        Highlight: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly file_id: string;
+            page: number;
+            rects: number[][];
+            quote: string;
+            color?: components["schemas"]["ColorEnum"];
+            /** @default  */
+            comment: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        HighlightRequest: {
+            page: number;
+            rects: number[][];
+            quote: string;
+            color?: components["schemas"]["ColorEnum"];
+            /** @default  */
+            comment: string;
+        };
         Identifier: {
             scheme: string;
             value: string;
@@ -534,6 +687,13 @@ export interface components {
             skipped: number;
             item_ids: string[];
         };
+        ItemFile: {
+            /** Format: uuid */
+            id: string;
+            filename: string;
+            status: string;
+            page_count: number | null;
+        };
         ItemListResponse: {
             results: components["schemas"]["LibraryItem"][];
             total: number;
@@ -549,6 +709,7 @@ export interface components {
             tags: components["schemas"]["Ref"][];
             readonly projects: components["schemas"]["Ref"][];
             readonly note_count: number;
+            files: components["schemas"]["ItemFile"][];
             /** Format: date-time */
             added_at: string;
             /** Format: date-time */
@@ -630,6 +791,34 @@ export interface components {
             readonly language: string | null;
             readonly references: string[] | null;
         };
+        PaperFile: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly library_item_id: string;
+            filename: string;
+            /** Format: int64 */
+            size_bytes: number;
+            sha256: string;
+            page_count?: number | null;
+            text_pages?: number | null;
+            status?: components["schemas"]["PaperFileStatusEnum"];
+            readonly status_detail: string | null;
+            readonly parser: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            parsed_at?: string | null;
+        };
+        /**
+         * @description * `queued` - Queued
+         *     * `processing` - Processing
+         *     * `ready` - Ready
+         *     * `no_text` - No Text
+         *     * `failed` - Failed
+         * @enum {string}
+         */
+        PaperFileStatusEnum: "queued" | "processing" | "ready" | "no_text" | "failed";
         PaperSummary: {
             /** Format: uuid */
             id: string;
@@ -655,6 +844,10 @@ export interface components {
             name?: string;
             /** Format: uuid */
             parent_id?: string | null;
+        };
+        PatchedHighlightPatchRequest: {
+            color?: components["schemas"]["ColorEnum"];
+            comment?: string;
         };
         PatchedItemPatchRequest: {
             status?: components["schemas"]["ReadingStatusEnum"];
@@ -768,6 +961,10 @@ export interface components {
             id: string;
             name: string;
             item_count: number;
+        };
+        UploadRequest: {
+            /** Format: binary */
+            file: string;
         };
         User: {
             /** Format: uuid */
@@ -886,6 +1083,204 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["User"];
+                };
+            };
+        };
+    };
+    files_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperFile"];
+                };
+            };
+        };
+    };
+    files_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    files_content_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description application/pdf */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
+    files_highlights_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Highlight"][];
+                };
+            };
+        };
+    };
+    files_highlights_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HighlightRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Highlight"];
+                };
+            };
+        };
+    };
+    files_reparse_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperFile"];
+                };
+            };
+        };
+    };
+    files_search_retrieve: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FileSearchResponse"];
+                };
+            };
+        };
+    };
+    highlights_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    highlights_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHighlightPatchRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Highlight"];
                 };
             };
         };
@@ -1187,6 +1582,60 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LibraryItem"];
+                };
+            };
+        };
+    };
+    library_items_files_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperFile"][];
+                };
+            };
+        };
+    };
+    library_items_files_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["UploadRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperFile"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaperFile"];
                 };
             };
         };

@@ -5,6 +5,7 @@ import Button from '@/components/ui/Button.vue'
 import Badge from '@/components/ui/Badge.vue'
 import ConfirmDialog from '@/components/ui/ConfirmDialog.vue'
 import ItemNotes from '@/features/notes/ItemNotes.vue'
+import FileAttachments from '@/features/reader/FileAttachments.vue'
 import { deleteItem, READING_STATUSES, updateItem, useLibraryStore, type LibraryItem } from '@/lib/library'
 import { useProjectsStore } from '@/lib/projects'
 import { toast } from '@/lib/toast'
@@ -90,6 +91,8 @@ async function remove() {
       <p v-if="!projects.active.length" class="mt-1 text-xs text-muted">{{ $t('overview.emptyTitle') }}</p>
       <label v-for="p in projects.active" :key="p.id" class="mt-1 flex items-center gap-2 text-sm"><input type="checkbox" class="size-4 accent-[var(--primary)]" :checked="item.projects.some((x) => x.id === p.id)" @change="toggleIn('project_ids', p.id, ($event.target as HTMLInputElement).checked)" />{{ p.title }}</label>
     </fieldset>
+
+    <FileAttachments :item-id="item.id" />
 
     <ItemNotes :item-id="item.id" />
 

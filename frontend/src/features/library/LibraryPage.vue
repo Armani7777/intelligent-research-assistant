@@ -267,7 +267,7 @@ const treeBtn = 'flex w-full items-center gap-2 whitespace-nowrap rounded-md px-
                 <td v-if="!compact" class="px-3 py-2 text-muted">{{ authorLine(it.paper, 2) || '—' }}</td>
                 <td class="px-3 py-2 tabular-nums">{{ it.paper.year ?? '—' }}</td>
                 <td v-if="!compact" class="px-3 py-2"><div class="flex flex-wrap gap-1"><Badge v-for="tg in it.tags" :key="tg.id">{{ tg.name }}</Badge></div></td>
-                <td class="px-3 py-2"><Badge :tone="statusTone[it.status]">{{ $t(`library.status.${it.status}`) }}</Badge></td>
+                <td class="whitespace-nowrap px-3 py-2"><Badge :tone="statusTone[it.status]">{{ $t(`library.status.${it.status}`) }}</Badge></td>
                 <td v-if="!compact" class="whitespace-nowrap px-3 py-2 text-muted tabular-nums">{{ d(new Date(it.added_at), 'short') }}</td>
               </tr>
             </tbody>

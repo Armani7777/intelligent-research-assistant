@@ -139,6 +139,343 @@
                 }
             }
         },
+        "/api/v1/files/{id}": {
+            "get": {
+                "operationId": "files_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaperFile"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "files_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/files/{id}/content": {
+            "get": {
+                "operationId": "files_content_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": "application/pdf"
+                    }
+                }
+            }
+        },
+        "/api/v1/files/{id}/highlights": {
+            "get": {
+                "operationId": "files_highlights_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Highlight"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "files_highlights_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HighlightRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Highlight"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/files/{id}/reparse": {
+            "post": {
+                "operationId": "files_reparse_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaperFile"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/files/{id}/search": {
+            "get": {
+                "operationId": "files_search_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "files"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FileSearchResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/highlights/{id}": {
+            "patch": {
+                "operationId": "highlights_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "highlights"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedHighlightPatchRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Highlight"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "highlights_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "highlights"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/v1/library/collections": {
             "get": {
                 "operationId": "library_collections_list",
@@ -682,6 +1019,99 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/library/items/{item_id}/files": {
+            "get": {
+                "operationId": "library_items_files_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "item_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "library"
+                ],
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PaperFile"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "library_items_files_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "item_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "library"
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UploadRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaperFile"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaperFile"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -1624,6 +2054,16 @@
                     "name"
                 ]
             },
+            "ColorEnum": {
+                "enum": [
+                    "yellow",
+                    "green",
+                    "blue",
+                    "pink"
+                ],
+                "type": "string",
+                "description": "* `yellow` - Yellow\n* `green` - Green\n* `blue` - Blue\n* `pink` - Pink"
+            },
             "CountResponse": {
                 "type": "object",
                 "properties": {
@@ -1635,6 +2075,43 @@
                     "affected"
                 ]
             },
+            "FileSearchHit": {
+                "type": "object",
+                "properties": {
+                    "page": {
+                        "type": "integer"
+                    },
+                    "snippet": {
+                        "type": "string"
+                    },
+                    "chunk_id": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "chunk_id",
+                    "page",
+                    "snippet"
+                ]
+            },
+            "FileSearchResponse": {
+                "type": "object",
+                "properties": {
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FileSearchHit"
+                        }
+                    },
+                    "total": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "results",
+                    "total"
+                ]
+            },
             "FormatEnum": {
                 "enum": [
                     "bibtex",
@@ -1643,6 +2120,114 @@
                 ],
                 "type": "string",
                 "description": "* `bibtex` - bibtex\n* `ris` - ris\n* `csv` - csv"
+            },
+            "Highlight": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "file_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "page": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "rects": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "format": "double",
+                                "maximum": 1,
+                                "minimum": 0
+                            },
+                            "maxItems": 4,
+                            "minItems": 4
+                        },
+                        "maxItems": 50,
+                        "minItems": 1
+                    },
+                    "quote": {
+                        "type": "string",
+                        "maxLength": 5000
+                    },
+                    "color": {
+                        "$ref": "#/components/schemas/ColorEnum"
+                    },
+                    "comment": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 5000
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "file_id",
+                    "id",
+                    "page",
+                    "quote",
+                    "rects",
+                    "updated_at"
+                ]
+            },
+            "HighlightRequest": {
+                "type": "object",
+                "properties": {
+                    "page": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "rects": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "format": "double",
+                                "maximum": 1,
+                                "minimum": 0
+                            },
+                            "maxItems": 4,
+                            "minItems": 4
+                        },
+                        "maxItems": 50,
+                        "minItems": 1
+                    },
+                    "quote": {
+                        "type": "string",
+                        "maxLength": 5000
+                    },
+                    "color": {
+                        "$ref": "#/components/schemas/ColorEnum"
+                    },
+                    "comment": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 5000
+                    }
+                },
+                "required": [
+                    "page",
+                    "quote",
+                    "rects"
+                ]
             },
             "Identifier": {
                 "type": "object",
@@ -1852,6 +2437,33 @@
                     "skipped"
                 ]
             },
+            "ItemFile": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "filename": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "page_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "filename",
+                    "id",
+                    "page_count",
+                    "status"
+                ]
+            },
             "ItemListResponse": {
                 "type": "object",
                 "properties": {
@@ -1914,6 +2526,12 @@
                         "type": "integer",
                         "readOnly": true
                     },
+                    "files": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ItemFile"
+                        }
+                    },
                     "added_at": {
                         "type": "string",
                         "format": "date-time"
@@ -1926,6 +2544,7 @@
                 "required": [
                     "added_at",
                     "collections",
+                    "files",
                     "id",
                     "note_count",
                     "paper",
@@ -2266,6 +2885,101 @@
                     "year"
                 ]
             },
+            "PaperFile": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "library_item_id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "filename": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "size_bytes": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64"
+                    },
+                    "sha256": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "page_count": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "maximum": 2147483647,
+                        "minimum": 0
+                    },
+                    "text_pages": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "maximum": 2147483647,
+                        "minimum": 0
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PaperFileStatusEnum"
+                    },
+                    "status_detail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "parser": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "parsed_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "filename",
+                    "id",
+                    "library_item_id",
+                    "parser",
+                    "sha256",
+                    "size_bytes",
+                    "status_detail"
+                ]
+            },
+            "PaperFileStatusEnum": {
+                "enum": [
+                    "queued",
+                    "processing",
+                    "ready",
+                    "no_text",
+                    "failed"
+                ],
+                "type": "string",
+                "description": "* `queued` - Queued\n* `processing` - Processing\n* `ready` - Ready\n* `no_text` - No Text\n* `failed` - Failed"
+            },
             "PaperSummary": {
                 "type": "object",
                 "properties": {
@@ -2409,6 +3123,18 @@
                             "null"
                         ],
                         "format": "uuid"
+                    }
+                }
+            },
+            "PatchedHighlightPatchRequest": {
+                "type": "object",
+                "properties": {
+                    "color": {
+                        "$ref": "#/components/schemas/ColorEnum"
+                    },
+                    "comment": {
+                        "type": "string",
+                        "maxLength": 5000
                     }
                 }
             },
@@ -2794,6 +3520,18 @@
                     "id",
                     "item_count",
                     "name"
+                ]
+            },
+            "UploadRequest": {
+                "type": "object",
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary"
+                    }
+                },
+                "required": [
+                    "file"
                 ]
             },
             "User": {

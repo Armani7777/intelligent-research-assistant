@@ -68,7 +68,8 @@ Consequence: the cloud container can build and test the frontend prototype (Phas
 | 2026-12-13 | Phase 1 | Prototype complete; approved by owner (decision card). |
 | 2026-12-13 | Phase 2 | Foundation complete; owner approved and asked to continue ("do everything necessary", 00:22 local). |
 | 2026-12-13 | Phase 3 | Metadata + search complete, checks pass (see Phase 3 handoff). Continuing to Phase 4. |
-| 2026-12-14 | Phase 4 — **MVP-A gate** | Library, notes, import/export complete; find → save → organise → export persists after reload (e2e). **Stopped for owner approval.** |
+| 2026-12-14 | Phase 4 — **MVP-A gate** | Library, notes, import/export complete; find → save → organise → export persists after reload (e2e). Approved by owner (decision card). |
+| 2026-12-14 | Phase 5 | PDF reading complete: real PDF read/annotate/reopen, failed and text-less parses visible, cross-user access denied (e2e with a real Celery worker). **Stopped for owner approval.** |
 
 ---
 
@@ -226,3 +227,33 @@ Real OpenAlex spend tonight: **$0.004 of the $0.10 keyless daily budget** (meter
 | No prototype data on MVP-A screens | Overview, Projects, Discover, Paper details (real ids), Library, Notes all read the API; remaining prototypes carry the Prototype badge |
 
 **Owner inputs still open:** B3 machine specs / Docker (to verify Compose), B4 optional OpenAlex key, B5 optional Crossref email, B6 LLM provider for Phase 6.
+
+
+---
+
+# Phase 5 handoff — PDF reading
+
+**Gate:** real PDF read / annotate / reopen; failed parse visible; cross-user file access denied.
+
+**Implemented**
+- Backend `apps/files`: upload to a library item (≤ 50 MB, `.pdf`, `%PDF-` header, pypdf must open it; password-protected rejected), SHA-256 content-addressed private storage outside any served directory, idempotent re-upload, authorised streaming (`private, no-store`, `CSP: sandbox`, `nosniff`), delete (bytes removed with the last reference). Exact schemas in `docs/API.md`.
+- Celery worker (Redis broker only) parses after commit with pypdf 7.3.1: page-aware ~1,200-character chunks with page and character offsets and parser version (the provenance Phase 6 needs). Statuses queued → processing → ready / no_text / failed; automatic retry on DB/IO errors, manual retry endpoint. **Scans are reported as "No text layer — OCR is not available"; no OCR is attempted.** Pages without text in an otherwise readable PDF are counted and shown.
+- Search over extracted text (per-passage, with page and snippet). Highlights (page, normalised rectangles, quote, 4 colours, comment).
+- Frontend: Attach PDF on the library side panel and Paper details (status polled until parsed, errors shown inline); real Reader with PDF.js 6.5 (lazy-loaded chunk): canvas + selectable text layer per page, rendered on demand while scrolling, page input/prev/next, zoom and fit-to-width (automatic on narrow screens), find (jumps to the first page, marks matching lines), select text → Highlight (button or H), highlight list with colour and comment, paper notes tab, parse-status banner with retry; the page number is kept in the URL. The Phase 1 reader mockup is removed.
+- Compose gains `redis` and `worker` services and a `files` volume; CI e2e job gains a Redis service and runs the whole Playwright suite.
+
+**Commands run and actual results** (2026-12-14, cloud container: PostgreSQL 16.15, Redis 7, Python 3.13.18, Node 22, Chrome)
+| Command | Result |
+|---|---|
+| `pytest` | **129 passed, 1 skipped** (live OpenAlex). New 28: extraction of text / scan / encrypted / non-PDF, chunk boundaries cover pages without gaps, upload → parse → serve with exact bytes and headers, content-addressed storage, idempotent re-upload, `no_text` for the scan, 3 upload rejections + size limit, parser crash → `failed` with reason → retry → `ready`, search snippets, delete removes bytes, highlight CRUD and validation, **11-case cross-user isolation (meta, content, search, highlights, reparse, delete, upload target) + anonymous denied** |
+| `ruff`, `makemigrations --check`, `spectacular --validate --fail-on-warn`, fresh-DB `migrate` | pass |
+| `pip-audit` / `npm audit --omit=dev` | 0 / 0 vulnerabilities (new: celery 5.7.0, redis 8.2.0, pypdf 7.3.1, cryptography 51.0.1, pdfjs-dist 6.5.438) |
+| `vue-tsc`, `eslint`, `vitest`, `vite build` | pass, pass, 5/5, pass (pdf.js only in the Reader chunk) |
+| Playwright against real Django + Postgres + **a real Celery worker** | **17 passed**. New: upload synthetic PDF → "Text ready" from the worker → reader shows 3 pages, canvas actually drawn, zoom, find (6 passages), select text on page 2 → highlight → comment → colour → axe 0 serious/critical → **reopen: highlight, comment and colour persist and are drawn on page 2**; non-PDF rejected with message, scan → "No text layer" + banner, still readable, find disabled; **second user gets "PDF not found" and 404 on the content URL** |
+| `SHOTS=1 SHOTS_DIR=phase5` | 24 screenshots in `docs/screenshots/phase5/` (highlights made by real text selection) |
+
+**Not verified:** Docker Compose (no Docker daemon here), GitHub Actions (not run yet), very large or complex real-world PDFs (tests use synthetic PDFs generated by `backend/tests/fixtures/pdfs/make_pdfs.py`; please try a few of your own papers).
+
+**Known limits:** no OCR; find marks whole text lines, not exact characters; highlights cannot span two pages; no thumbnails/outline panel yet; one worker process in e2e.
+
+**Owner inputs still open:** B3 machine/Docker, B4 OpenAlex key (optional), B5 Crossref email (optional), **B6 LLM provider + monthly cap + consent — needed for Phase 6 (grounded assistant)**; without it Phase 6 can build retrieval and the recommendation baseline but must mark AI answers as unverified.
