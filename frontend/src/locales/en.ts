@@ -159,8 +159,14 @@ export default {
   },
   recs: {
     find: 'Find related papers', refresh: 'Refresh', how: 'Uses the words of your seed papers to rank the local corpus. Papers already in your library are left out.',
-    none: 'No related papers found', noneBody: 'The local corpus has no paper sharing enough terms with these seeds.', shares: 'Shares:',
+    none: 'No related papers found', noneBody: 'The local corpus has no paper sharing enough terms with these seeds.', noneBodyOpenAlex: 'OpenAlex found no linked or matching papers outside your library. Papers it does not know (for example private imports) cannot be used as seeds.', shares: 'Shares:',
     meta: '{n} papers from the local corpus, {seeds} seed papers · {id} v{v}', tab: 'Related', similar: 'Related papers',
+    algorithm: 'Method', default: 'default', paper2Connected: 'Paper 2 model connected',
+    alg: { 'lexical-seed': 'Shared terms (local corpus)', recency: 'Newest with shared terms (local corpus)', 'text-graph-ppr': 'Text + citation graph (paper 2 model)' },
+    howGraph: 'Uses the project description and the citation links of the project papers in OpenAlex (a few cached OpenAlex requests). Papers already in your library are left out.',
+    metaOpenAlex: '{n} papers from OpenAlex, {seeds} project papers as seeds · {id} v{v}',
+    offTopicTitle: 'Possibly off-topic project papers', reliability: 'reliability {p}',
+    offTopicBody: 'These papers are weakly connected to the rest of the project in the citation graph. Nothing was removed; check them yourself.',
   },
   notes: {
     title: 'Notes', subtitle: 'Your notes on papers and projects. Stored as plain text.', empty: 'No notes yet', emptyHint: 'Write a note here, on a paper in your library, or in a project.',

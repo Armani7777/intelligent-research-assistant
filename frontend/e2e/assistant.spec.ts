@@ -25,7 +25,7 @@ test('assistant: consent, grounded answer citing a PDF page, reload; evidence fi
   await msg.getByTestId('source-chip').first().click()
   await expect(msg.getByTestId('source-detail')).toContainText(/PDF · page [123]/)
   await expect(msg.getByTestId('message-meta')).toContainText('claude-opus-5-5 ·')
-  await expect(page.getByTestId('budget')).toContainText('This month: $0.0')
+  await expect(page.getByTestId('budget')).toContainText(/This month: \$\d+\.\d{4} of \$1000\.00/)
   await page.reload()
   await expect(page.getByTestId('messages').getByRole('listitem')).toHaveCount(1)
   await msg.getByTestId('source-chip').first().click()
@@ -78,4 +78,26 @@ test('recommendations: project tab and library panel; saving one removes it from
   await page.getByTestId('library-table').getByRole('button').first().click()
   await page.getByTestId('item-panel').getByTestId('run-recommendations').click()
   await expect(page.getByTestId('item-panel').getByTestId('rec-list').getByRole('listitem')).toHaveCount(5)
+})
+
+test('paper 2 model: connected badge, recommendations from the recorded OpenAlex neighbourhood with reasons', async ({ page }) => {
+  test.setTimeout(120_000)
+  test.skip(process.env.IRA_E2E_OPENALEX === 'live', 'uses the local fake provider')
+  await signUp(page)
+  const csrf = (await page.context().cookies()).find((c) => c.name === 'csrftoken')!.value
+  const h = { 'X-CSRFToken': csrf }
+  const project = await (await page.request.post('/api/v1/projects', { data: { title: 'Retrieval for open-domain QA', description: 'Dense passage retrieval and BM25 for open-domain question answering.' }, headers: h })).json()
+  const dpr = (await (await page.request.get('/api/v1/papers/search?source=local&q=Dense%20Passage%20Retrieval%20Open-Domain&per_page=10')).json()).results.find((x: { title: string }) => x.title.startsWith('Dense Passage Retrieval'))
+  await page.request.post('/api/v1/library/items/bulk-save', { data: { paper_ids: [dpr.id], project_id: project.id }, headers: h })
+
+  await page.goto(`/app/projects/${project.id}?tab=related`)
+  await page.getByTestId('rec-algorithm').selectOption('text-graph-ppr')
+  await expect(page.getByTestId('paper2-connected')).toHaveText('Paper 2 model connected')
+  await page.getByTestId('run-recommendations').click()
+  const list = page.getByTestId('rec-list')
+  await expect(list.getByRole('listitem').first()).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByTestId('rec-meta')).toContainText('from OpenAlex, 1 project papers as seeds · text-graph-ppr v1')
+  await expect(list.getByText(/^Linked to your papers: Dense Passage Retrieval/).first()).toBeVisible()
+  await expect(list.getByRole('link', { name: /^Dense Passage Retrieval for Open-Domain/ })).toHaveCount(0)
+  await page.screenshot({ path: '../docs/screenshots/paper2/related-tab-1440.png', fullPage: true })
 })

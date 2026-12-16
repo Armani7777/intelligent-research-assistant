@@ -40,6 +40,8 @@ class RecommendationRequest:
     workspace_id: UUID
     seed_paper_ids: tuple[UUID, ...]
     k: int = 20
+    # Optional project text (title, question, description). Algorithms that do not use it ignore it.
+    manuscript: str = ""
 
 
 @dataclass(frozen=True)

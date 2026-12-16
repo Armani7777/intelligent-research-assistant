@@ -1,5 +1,6 @@
 """Maps (capability, algorithm id) to an implementation and version. The default comes from settings, never the UI."""
 
+import hashlib
 import time
 from dataclasses import asdict, dataclass
 
@@ -75,6 +76,9 @@ def run(capability: str, algorithm_id: str | None, workspace, request, method: s
     }
     if isinstance(params.get("seed_paper_ids"), str):
         params["seed_paper_ids"] = [str(x) for x in request.seed_paper_ids]
+    if "manuscript" in params:  # private project text: log its size and hash, not the text
+        text = getattr(request, "manuscript", "") or ""
+        params["manuscript"] = {"chars": len(text), "sha256": hashlib.sha256(text.encode()).hexdigest()[:16]}
     log = AlgorithmRun(
         workspace=workspace,
         capability=capability,
@@ -85,15 +89,19 @@ def run(capability: str, algorithm_id: str | None, workspace, request, method: s
         corpus_snapshot=corpus_snapshot(),
     )
     t0 = time.perf_counter()
+    impl = reg.factory()
     try:
-        result = getattr(reg.factory(), method)(request)
+        result = getattr(impl, method)(request)
     except Exception as exc:
         log.error = f"{type(exc).__name__}: {exc}"[:300]
+        log.stats = getattr(impl, "stats", {}) or {}
         log.latency_ms = int((time.perf_counter() - t0) * 1000)
         log.save()
         raise
     items = result[0] if isinstance(result, tuple) else result
     log.result_count = len(items)
+    log.stats = getattr(impl, "stats", {}) or {}
     log.latency_ms = int((time.perf_counter() - t0) * 1000)
     log.save()
+    log.impl = impl  # not saved: lets the view read optional outputs such as seed warnings
     return reg, log, result

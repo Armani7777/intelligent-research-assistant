@@ -11,8 +11,9 @@ export async function searchPassages(query: { q: string; project?: string; item?
 export async function recommend(body: { seed_item_ids?: string[]; project_id?: string; k?: number; algorithm?: string }) {
   return unwrap(await api.POST('/api/v1/recommendations', { body: { k: 20, ...body } }))
 }
-export async function assistantStatus() {
-  return unwrap(await api.GET('/api/v1/assistant/status'))
+export type Algorithm = components['schemas']['Algorithm']
+export async function listAlgorithms() {
+  return unwrap(await api.GET('/api/v1/algorithms'))
 }
 
 /** Split text around case-insensitive occurrences of query words, for safe <mark> rendering (no v-html). */

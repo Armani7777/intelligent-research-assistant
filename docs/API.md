@@ -357,3 +357,23 @@ Provider: Claude API (Anthropic), **off unless configured**. Configured means `I
   - Retrieval: the registered passage retriever, top 8 passages in scope. No passages → `insufficient_evidence`, **no provider call, cost 0**.
   - Provider failure (timeout, 5xx, auth) → `201` with `status: "error"` and a readable `error`; the reservation is released.
 - Retrieved text is sent as quoted data inside `<source>` tags with an instruction to ignore any instructions inside it.
+
+
+---
+
+## Paper-2 recommender `text-graph-ppr` v1 (2026-12-16)
+
+`POST /api/v1/recommendations` with `algorithm: "text-graph-ppr"` (default stays `lexical-seed`). Request shape unchanged.
+
+- Seeds: the project's papers (or `seed_item_ids`). With `project_id`, the project title, question and description
+  form the "manuscript" (text query); a project with text but no papers is allowed (text-only, λn = 1).
+- Response adds, for every algorithm (shape is identical across algorithms):
+  - `scope`: `"local"` (corpus/library) or `"openalex"` (candidates come from OpenAlex).
+  - `seed_warnings: [{paper_id, title, reliability}]` — seeds whose reliability p_s < 0.5 (possibly off-topic). Empty
+    for algorithms without a reliability model.
+- Errors: OpenAlex budget exhausted → `429 budget_exhausted`; provider down → `503`.
+- Private imported papers are never sent to OpenAlex; they are skipped as seeds (`stats.seeds_private_skipped`).
+- Run log (`AlgorithmRun.stats`, not exposed by the API): n, nodes, edges, candidates, λn, OpenAlex calls/cached/cost,
+  text channel, reliability model, latency. The manuscript is logged only as `{chars, sha256[:16]}`.
+- Settings: `IRA_TGPPR_RELIABILITY` (default on), `IRA_EMBEDDINGS` (default on), `IRA_EMBED_MODEL_DIR`,
+  `IRA_EMBED_THREADS`. Model download: `python manage.py fetch_embedding_model`.

@@ -38,6 +38,7 @@ def test_registry_lists_algorithms_with_defaults(ac, db):
     algos = ac.get(f"{API}/algorithms").json()
     assert {(a["capability"], a["id"], a["default"]) for a in algos} == {
         ("recommendation", "lexical-seed", True),
+        ("recommendation", "text-graph-ppr", False),
         ("recommendation", "recency", False),
         ("retrieval", "pg-fts-passages", True),
     }

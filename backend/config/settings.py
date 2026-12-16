@@ -163,6 +163,12 @@ PRIVATE_MEDIA_ROOT = Path(os.environ.get("IRA_PRIVATE_MEDIA_ROOT", BASE_DIR / "v
 PDF_MAX_BYTES = int(os.environ.get("IRA_PDF_MAX_BYTES", str(50 * 1024 * 1024)))
 
 # ---- Algorithm layer: defaults are chosen here, never by UI code (D-032)
+# text-graph-ppr: learned seed-reliability weights (stage 9 lr-loo); off = uniform weights, the paper's main model.
+# text-graph-ppr (paper 2). Reliability weighting is on by default, as in the paper ("Ours" = lr-all, gamma 1).
+IRA_TGPPR_RELIABILITY = os.environ.get("IRA_TGPPR_RELIABILITY", "1").lower() in ("1", "true", "yes")
+IRA_EMBEDDINGS = os.environ.get("IRA_EMBEDDINGS", "1").lower() in ("1", "true", "yes")
+IRA_EMBED_MODEL_DIR = os.environ.get("IRA_EMBED_MODEL_DIR", str(BASE_DIR / ".models" / "bge-small-en-v1.5"))
+IRA_EMBED_THREADS = int(os.environ.get("IRA_EMBED_THREADS", str(min(4, os.cpu_count() or 1))))
 IRA_ALGORITHM_DEFAULTS = {
     "retrieval": os.environ.get("IRA_RETRIEVAL_ALGORITHM", "pg-fts-passages"),
     "recommendation": os.environ.get("IRA_RECOMMENDATION_ALGORITHM", "lexical-seed"),

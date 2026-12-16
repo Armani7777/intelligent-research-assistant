@@ -412,3 +412,13 @@ To switch off again, empty `IRA_AI_PROVIDER` and restart. Estimated cost per que
 | `SHOTS=1 SHOTS_DIR=phase-b6` | 8 screenshots (consent, answer; 1440/390; light/dark). They show the test stand-in's fixed answer and the e2e cap of $1000, not real output |
 
 **Known limits:** **live integration unverified** (no key yet) → MVP not complete; no streaming or cancel (each answer arrives in one piece; response time not measured without a key); no follow-up context (each question is answered on its own, history is shown but not sent); selecting individual papers is in the API but not yet in the UI; PDF and abstract passages are ranked by full-text search, not embeddings, so a question phrased very differently from the paper can miss evidence; the answer quality has not been evaluated.
+
+# Paper-2 recommender connected (2026-12-16)
+
+- `text-graph-ppr` v1 is registered next to `lexical-seed` (default) and `recency`. Project → Related tab → Method "Text + citation graph (paper 2 model)" shows the badge **Paper 2 model connected**. Details and deviations: D-041; API: API.md "Paper-2 recommender".
+- Checks run: backend 208 tests passed, 1 skipped (incl. 18 for this method: hand-checked PPR/RRF/λ/BM25, lr-loo and lr-all formulas, features, recorded real OpenAlex neighbourhood, determinism, library exclusion, private papers not sent, 429 budget, isolation, real bge model); ruff, schema validation; vue-tsc, eslint, Vitest 15 passed; Playwright 24 passed (38 screenshot specs skipped), including a new browser test of this method.
+- Live timing (real OpenAlex, this container, 4 CPU threads, paper-2 abstract as project text):
+  - Project A, n = 5 seeds: 576 nodes, 4,553 edges, 571 candidates, 13 OpenAlex calls ($0.0019). Fully cold 50.9 s (embedding cache empty, 2 threads); OpenAlex cached but embeddings cold 25.9 s (4 threads); warm 0.48 s median, 0.50 s p90 (6 runs); new process with database embedding cache 0.88 s.
+  - Project B, n = 3 seeds: 402 nodes, 4,738 edges, 397 candidates, 9 calls ($0.0008). Cold 24.1 s; warm 0.50 s median, 0.53 s p90 (5 runs).
+  - Cold time is almost all CPU embedding of 400–600 new abstracts; each work is encoded once per installation.
+- Not verified: numerical parity of the ONNX embeddings with the paper's sentence-transformers vectors; recommendation quality inside the app.

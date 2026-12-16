@@ -6704,6 +6704,12 @@
                     },
                     "scope": {
                         "type": "string"
+                    },
+                    "seed_warnings": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SeedWarning"
+                        }
                     }
                 },
                 "required": [
@@ -6711,6 +6717,7 @@
                     "results",
                     "run_id",
                     "scope",
+                    "seed_warnings",
                     "seeds"
                 ]
             },
@@ -7170,6 +7177,27 @@
                 ],
                 "type": "string",
                 "description": "* `openalex` - openalex\n* `local` - local"
+            },
+            "SeedWarning": {
+                "type": "object",
+                "properties": {
+                    "paper_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "reliability": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                },
+                "required": [
+                    "paper_id",
+                    "reliability",
+                    "title"
+                ]
             },
             "Sentence": {
                 "type": "object",

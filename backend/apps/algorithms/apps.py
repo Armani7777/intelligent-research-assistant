@@ -6,4 +6,4 @@ class AlgorithmsConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self):
-        from . import recommendation, retrieval  # noqa: F401 - registers the implementations
+        from . import recommendation, retrieval, textgraph  # noqa: F401 - registers the implementations

@@ -1815,6 +1815,7 @@ export interface components {
             run_id: number;
             seeds: number;
             scope: string;
+            seed_warnings: components["schemas"]["SeedWarning"][];
         };
         Ref: {
             /** Format: uuid */
@@ -1945,6 +1946,13 @@ export interface components {
          * @enum {string}
          */
         SearchResponseSourceEnum: "openalex" | "local";
+        SeedWarning: {
+            /** Format: uuid */
+            paper_id: string;
+            title: string;
+            /** Format: double */
+            reliability: number;
+        };
         Sentence: {
             text: string;
             sources: string[];

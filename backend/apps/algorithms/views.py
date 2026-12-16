@@ -4,8 +4,10 @@ from drf_spectacular.utils import extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.errors import envelope
 from apps.library import services as library
 from apps.papers.models import Paper
+from apps.papers.providers.base import ProviderError
 from apps.papers.serializers import PaperSummarySerializer
 
 from . import registry
@@ -51,13 +53,17 @@ class RecommendationsView(APIView):
         b = s.RecommendationRequestSerializer(data=request.data)
         b.is_valid(raise_exception=True)
         d = b.validated_data
+        reg = registry.resolve("recommendation", d.get("algorithm"))
+        manuscript = ""
         if d.get("project_id"):
             project = library.get_project(ws, d["project_id"])
             seed_papers = list(library.items_for(ws).filter(projects=project).values_list("paper_id", flat=True))
+            manuscript = "\n".join(x for x in (project.title, project.question, project.description) if x)
         else:
             items = library._owned(library.LibraryItem, ws, d["seed_item_ids"])
             seed_papers = [i.paper_id for i in items]
-        if not seed_papers:
+        manuscript_only = getattr(reg.factory, "accepts_no_seeds", False) and manuscript.strip()
+        if not seed_papers and not manuscript_only:
             return Response(
                 {
                     "error": {
@@ -69,8 +75,13 @@ class RecommendationsView(APIView):
                 },
                 status=400,
             )
-        req = RecommendationRequest(workspace_id=ws.id, seed_paper_ids=tuple(sorted(seed_papers, key=str)), k=d["k"])
-        reg, log, recs = registry.run("recommendation", d.get("algorithm"), ws, req, "recommend")
+        req = RecommendationRequest(
+            workspace_id=ws.id, seed_paper_ids=tuple(sorted(seed_papers, key=str)), k=d["k"], manuscript=manuscript
+        )
+        try:
+            reg, log, recs = registry.run("recommendation", d.get("algorithm"), ws, req, "recommend")
+        except ProviderError as e:
+            return Response(envelope(e.code, str(e)), status=e.status)
         papers = {
             p.id: p
             for p in Paper.objects.filter(id__in=[r.paper_id for r in recs]).prefetch_related(
@@ -90,6 +101,7 @@ class RecommendationsView(APIView):
                 "algorithm": {"id": reg.id, "version": reg.version},
                 "run_id": log.id,
                 "seeds": len(seed_papers),
-                "scope": "local-corpus",
+                "scope": getattr(reg.factory, "scope", "local-corpus"),
+                "seed_warnings": getattr(log.impl, "seed_warnings", []),
             }
         )

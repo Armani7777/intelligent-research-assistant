@@ -15,3 +15,6 @@ cryptography==51.0.1  # pypdf AES decryption (Apache-2.0/BSD)
 citeproc-py==0.13.1
 nh3==0.3.8
 anthropic==2.20.0
+numpy==2.5.5
+onnxruntime==1.32.0  # MIT
+tokenizers==0.23.3  # Apache-2.0

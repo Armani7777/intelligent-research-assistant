@@ -63,9 +63,16 @@ class RecommendationSerializer(serializers.Serializer):
     reasons = serializers.ListField(child=serializers.CharField())
 
 
+class SeedWarningSerializer(serializers.Serializer):
+    paper_id = serializers.UUIDField()
+    title = serializers.CharField()
+    reliability = serializers.FloatField()
+
+
 class RecommendationResponseSerializer(serializers.Serializer):
     results = RecommendationSerializer(many=True)
     algorithm = AlgorithmRefSerializer()
     run_id = serializers.IntegerField()
     seeds = serializers.IntegerField()
     scope = serializers.CharField()
+    seed_warnings = SeedWarningSerializer(many=True)

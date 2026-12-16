@@ -10,3 +10,6 @@ staticfiles/
 .ruff_cache/
 backend/var/
 test-results/
+
+# Downloaded ML models (fetch_embedding_model)
+backend/.models/
