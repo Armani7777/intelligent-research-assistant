@@ -39,7 +39,7 @@ export default {
   },
   paper: { details: 'Paper details', type: 'Type', identifiers: 'Identifiers', retrieved: 'retrieved', openAccess: 'Open access', openAccessLink: 'Open-access version',
     venueUnknown: 'venue unknown', citations: '{n} citations', notFound: 'Paper not found', notFoundBody: 'The link may be wrong, or the paper was never retrieved.',
-    missingField: { doi: 'DOI', venue: 'venue', citation_count: 'citation count', abstract: 'abstract', year: 'year' }, venue: 'Venue', doi: 'DOI', published: 'Published', categories: 'Categories', provenance: 'Provenance', links: 'Links', references: 'References', referencesUnavailable: 'Reference lists arrive with the citation graph (V1).', openAbs: 'arXiv abstract page', openPdf: 'PDF at arXiv', save: 'Save to library', citedBy: 'Cited by' },
+    missingField: { doi: 'DOI', venue: 'venue', citation_count: 'citation count', abstract: 'abstract', year: 'year' }, venue: 'Venue', doi: 'DOI', published: 'Published', categories: 'Categories', provenance: 'Provenance', links: 'Links', references: 'References', referencesUnavailable: 'See the citation map in Explore: what this paper cites and who cites it.', openAbs: 'arXiv abstract page', openPdf: 'PDF at arXiv', save: 'Save to library', citedBy: 'Cited by' },
   library: {
     title: 'Library', collections: 'Collections', allItems: 'All items', unfiled: 'Unfiled', tags: 'Tags', readingStatus: 'Reading status',
     status: { to_read: 'To read', reading: 'Reading', read: 'Read' }, removeFromCollection: 'Remove from collection', deleteEntry: 'Delete from library',
