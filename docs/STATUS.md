@@ -422,3 +422,6 @@ To switch off again, empty `IRA_AI_PROVIDER` and restart. Estimated cost per que
   - Project B, n = 3 seeds: 402 nodes, 4,738 edges, 397 candidates, 9 calls ($0.0008). Cold 24.1 s; warm 0.50 s median, 0.53 s p90 (5 runs).
   - Cold time is almost all CPU embedding of 400–600 new abstracts; each work is encoded once per installation.
 - Not verified: numerical parity of the ONNX embeddings with the paper's sentence-transformers vectors; recommendation quality inside the app.
+
+# Demo data (2026-12-19)
+`python manage.py seed_demo [--reset] [--no-pdfs]` creates demo@example.com / Demo-predefence-2026 with the thesis project (paper-2 title and abstract), 11 real papers (OpenAlex, CC0), tags, a collection, 2 notes, 4 arXiv PDFs, a review (included / maybe / excluded with reason, a "Signal" column) and an IEEE draft with citations. Checked here: all 4 PDFs parsed; paper-2 recommendations for the project: 1,033 nodes, 9,549 edges, 18 OpenAlex calls, 27 s cold, citation-recommendation papers on top. The off-topic AlphaFold seed was not flagged (p ≥ 0.5), so the demo does not claim it.
